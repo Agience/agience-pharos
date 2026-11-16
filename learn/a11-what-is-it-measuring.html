@@ -191,7 +191,7 @@ table.tab td.dim{opacity:0.62}
 <h1>What Is This Number Measuring?</h1>
 <p class="lede">Every read on this course returns a number. This unit is the three questions that
 establish what one of them measures, and all three are answered the same way:
-<strong>vary something that should not matter, and read again.</strong></p>
+vary something that should not matter, and read again.</p>
 <table class="tab"><thead><tr><th>test</th><th>what you vary</th><th>what it catches</th>
 </tr></thead><tbody>
 <tr><td><strong>one</strong></td><td>the amount of record</td><td>a number that is reporting how
@@ -203,8 +203,8 @@ from a difference nobody matched</td></tr>
 </tbody></table>
 <p>The course's front page names three readings that were correct, repeated on every run, and
 measured a different quantity from the one they were read as: a shortage of data in
-<strong>A5</strong>, a stopping rule in <strong>D2</strong>, a choice of null in
-<strong>A7</strong>. One of these three tests finds each of them.</p>
+A5, a stopping rule in D2, a choice of null in
+A7. One of these three tests finds each of them.</p>
 <p class="note cool">All three run on the two records this course has carried the whole way down,
 and every figure on these slides was measured here. The arithmetic in each case was already
 right &mdash; which is why these tests exist at all.</p>
@@ -213,19 +213,19 @@ right &mdash; which is why these tests exist at all.</p>
 <section class="slide" data-act="measuring">
 <h2>Test one: halve the record</h2>
 <p>The EEG, read the way every unit in this course reads it &mdash; 4 columns, same instrument,
-same settings. The only thing that changes down this table is <strong>how many rows the read is
-given</strong>.</p>
+same settings. The only thing that changes down this table is how many rows the read is
+given.</p>
 <table class="tab"><thead><tr><th>rows</th><th>K<sub>signal</sub></th><th>contrast</th>
 <th>attenuation</th><th>what the read says</th></tr></thead><tbody>
 <tr><td>100</td><td class="dim">0</td><td>0.9151</td><td>0.000000</td><td>nothing stands up</td></tr><tr><td>200</td><td class="dim">0</td><td>0.9642</td><td>0.000000</td><td>nothing stands up</td></tr><tr><td>400</td><td class="hit">1</td><td>1.1260</td><td>0.118664</td><td>one mode stands up</td></tr><tr class="hi"><td>800</td><td class="hit">1</td><td>1.3194</td><td>0.277159</td><td>one mode stands up</td></tr>
 </tbody></table>
-<p>At <strong>200</strong> rows the read returns <strong>0</strong>, and at <strong>400</strong> it
-returns <strong>1</strong>. Both are correct arithmetic on the record they were given. The zero is
+<p>At 200 rows the read returns 0, and at 400 it
+returns 1. Both are correct arithmetic on the record they were given. The zero is
 a measurement of <em>how much record there was</em>.</p>
-<p>Attenuation says the same thing along its own scale: <strong>0.000000</strong> at the two short
-lengths, then <strong>0.277159</strong> at 800 rows. A read that returns exact zero has found nothing to
+<p>Attenuation says the same thing along its own scale: 0.000000 at the two short
+lengths, then 0.277159 at 800 rows. A read that returns exact zero has found nothing to
 measure, and at 200 rows there was nothing it could resolve.</p>
-<p class="note cool">This is unit <strong>A10</strong>'s question &mdash; how much record does a
+<p class="note cool">This is unit A10's question &mdash; how much record does a
 read need before its answer means anything &mdash; as a test each read answers for itself. Halve
 the record. If the answer changes, the answer was partly about the length.</p>
 </section>
@@ -247,12 +247,12 @@ together</p>
 the record. A reader who says <em>"the EEG is far above the line and the market's changes are not"</em>
 is saying something that held on every one of these eight reads.</p>
 <p class="note">Which is what the test is for. It does not tell you a number is wrong. It tells you
-<strong>which part of the number to carry away</strong>, and that part is the part that survived.</p>
+which part of the number to carry away, and that part is the part that survived.</p>
 </section>
 
 <section class="slide" data-act="measuring">
 <h2>Test two: check the null destroys what the read measures</h2>
-<p>A <strong>null</strong> is a version of the record with the thing you are looking for taken out,
+<p>A null is a version of the record with the thing you are looking for taken out,
 so the read has something to be compared against. Take the standard one &mdash; shuffle the rows
 into a random order. Every number survives; only the sequence is destroyed.</p>
 <p>Now run <em>two</em> reads against that one null, on the same record, at 5 seeds:</p>
@@ -265,16 +265,16 @@ into a random order. Every number survives; only the sequence is destroyed.</p>
 <tr><td>contrast &mdash; the columns</td><td>1.319376</td><td>1.319376 at every seed</td>
 <td>untouched</td></tr>
 </tbody></table>
-<p><strong>The same six digits at all 5 seeds</strong>, and the agreement runs far past six: the
-widest any shuffle departs from the record is <strong>9e-16</strong>, which is the last bit of a
+<p>The same six digits at all 5 seeds, and the agreement runs far past six: the
+widest any shuffle departs from the record is 9e-16, which is the last bit of a
 double and comes from adding the same numbers in a different order. A row permutation reorders the
 rows and changes no column's relationship to any other, so the column covariance comes back
-numerically identical &mdash; checked here, and it does: <strong>identical</strong>.</p>
+numerically identical &mdash; checked here, and it does: identical.</p>
 <p>So one null does two different jobs. For the ordered read it removes exactly what the read
 measures, which is what makes it a null. For the column read it removes nothing the read can see,
 so comparing against it establishes what a reader already knew.</p>
-<p class="note cool">The test in one line: <strong>apply your null and read again. The number should
-collapse.</strong> If it comes back unchanged, the null and the read are measuring different things,
+<p class="note cool">The test in one line: apply your null and read again. The number should
+collapse. If it comes back unchanged, the null and the read are measuring different things,
 and the comparison between them is a comparison of the record with itself.</p>
 </section>
 
@@ -298,18 +298,18 @@ reasonable, and the comparison between them is not:</p>
 <tr class="hi"><td><strong>the margin</strong></td><td></td>
 <td class="hit"><strong>0.0594</strong></td></tr>
 </tbody></table>
-<p>The margin falls from <strong>0.9009</strong> to <strong>0.0594</strong>. Most of what looked like a
-difference between two records was a difference between <strong>4 columns and 8</strong>, and unit
-<strong>D8</strong> is where the same bytes at different widths are read side by side.</p>
-<p class="note cool">This is the shape of the benchmark result in unit <strong>D2</strong>, recorded
+<p>The margin falls from 0.9009 to 0.0594. Most of what looked like a
+difference between two records was a difference between 4 columns and 8, and unit
+D8 is where the same bytes at different widths are read side by side.</p>
+<p class="note cool">This is the shape of the benchmark result in unit D2, recorded
 in that benchmark's own notes: one side kept about 1.2 items where the other kept about 3.6, and
-the reported margin was the difference in how many were kept. <strong>A comparison is a claim about
-two things alike in every way but one.</strong> Test three is how you find out how many ways there
+the reported margin was the difference in how many were kept. A comparison is a claim about
+two things alike in every way but one. Test three is how you find out how many ways there
 actually were.</p>
 </section>
 
 <section class="slide" data-act="measuring">
-<h2>The three tests, on one card</h2>
+<h2>The three tests, in one view</h2>
 <table class="tab"><thead><tr><th>test</th><th>what you do</th><th>what it looks like here</th>
 </tr></thead><tbody>
 <tr><td><strong>one</strong></td><td>halve the record and read again</td>
@@ -334,9 +334,9 @@ two records differ in, each difference is a candidate for what the margin measur
 </ul>
 <p class="note">Run these three on your own read before quoting it. They cost three lines each, and
 every one of the three findings the course's front page carries would have been caught by one of
-them &mdash; <strong>A5</strong> by test one, <strong>A7</strong> by test two,
-<strong>D2</strong> by test three.</p>
-<p class="note cool">And when the read is one you have never used, unit <strong>A16</strong> is the
+them &mdash; A5 by test one, A7 by test two,
+D2 by test three.</p>
+<p class="note cool">And when the read is one you have never used, unit A16 is the
 question to ask first: how far is its answer from what a record with nothing in it would give?</p>
 </section>
 

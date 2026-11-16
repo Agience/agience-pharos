@@ -1,6 +1,6 @@
 # 02 — An assistant you message from your phone
 
-**For:** anyone who wants to ask about, add to, and be reminded from their own record without
+For: anyone who wants to ask about, add to, and be reminded from their own record without
 opening an app.
 
 ## The story
@@ -14,7 +14,7 @@ and be messaged first when something needs him.
 - A messaging adapter turns each message into a request on his behalf, on a key he issued to it.
 - Questions are answered by recall over his workspaces, with the artifacts the answer came from.
 - "Add" writes an artifact into the list's collection.
-- A **Timer** and the **Inbox** decide what is worth messaging him about, and when.
+- A Timer and the Inbox decide what is worth messaging him about, and when.
 
 ## What it uses today
 

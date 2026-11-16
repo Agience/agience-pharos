@@ -200,19 +200,19 @@ p.formula{font-family:"IBM Plex Mono",monospace; font-size:18px; color:var(--amb
 a count of modes that stand above it. This one reads a record that has no measurements in it at
 all: a row of <em>symbols</em>. Letters. Up, flat, down. There is nothing to take a square root of.</p>
 <p>The question changes with the data. Not <em>how many modes stand above the floor</em>, but:
-<strong>how much of the next symbol does the past already fix?</strong></p>
+how much of the next symbol does the past already fix?</p>
 <p class="note">Two records, carried the whole way down, as in every unit before this one.</p>
 </section>
 
 <section class="slide">
 <h2>The two records</h2>
 <p><span class="exA">record A</span> &mdash; real English. 17404 characters of the entroptics paper,
-lower-cased, letters and spaces kept. An alphabet of <strong>28</strong> symbols.</p>
+lower-cased, letters and spaces kept. An alphabet of 28 symbols.</p>
 <pre class="rec">entroptics reading any d signal as a finite optical aperture at its own entropymatched resolutionikailo john sessford ikailo inc johnikailocompreprint july  abstractwe treat any t&hellip;</pre>
-<p><span class="exB">record B</span> &mdash; <strong>the same closing prices unit A1 opened
-with</strong>, reduced to three symbols. Each month is <code>U</code> if the price rose more than
+<p><span class="exB">record B</span> &mdash; the same closing prices unit A1 opened
+with, reduced to three symbols. Each month is <code>U</code> if the price rose more than
 1&percnt;, <code>D</code> if it fell more than 1&percnt;, <code>F</code> if it sat between.
-<strong>70</strong> months, an alphabet of <strong>3</strong>.</p>
+70 months, an alphabet of 3.</p>
 <pre class="rec">D U U U U D D D U D D U U F F U D F D D F U U U D U D U U U F D U U D U D F F U&hellip;</pre>
 <p class="note">The 1&percnt; is a choice, and it is the only one in this unit. It is here so three
 symbols fit on a slide. Whether anything downstream depends on that choice is a
@@ -226,13 +226,13 @@ reports what moved.</p>
 surprised should you be? Count how often each symbol appears, turn the counts into shares, and add
 up one term per symbol.</p>
 <p class="formula">H<sub>1</sub> &nbsp;=&nbsp; &minus;&nbsp;&Sigma;&nbsp;p&nbsp;&times;&nbsp;log<sub>2</sub>&nbsp;p</p>
-<p><strong>&Sigma;</strong> is the Greek capital letter <strong>sigma</strong>. It is said
+<p><strong>&Sigma;</strong> is the Greek capital letter sigma. It is said
 <em>SIG-ma</em>, and it means <em>add up everything that follows</em> &mdash; one term for each
-symbol in the alphabet, all summed. <strong>H</strong> is the entropy, measured in
-<strong>bits</strong>. <strong>p</strong> is one symbol's share of the record, a number between 0
-and 1. <strong>log<sub>2</sub></strong> asks &ldquo;two to what power?&rdquo;</p>
-<p>A bit is a yes/no question. <strong>H<sub>1</sub> is how many yes/no questions you would need,
-on average, to pin down one symbol</strong> if you knew nothing but how common each one is.</p>
+symbol in the alphabet, all summed. H is the entropy, measured in
+bits. p is one symbol's share of the record, a number between 0
+and 1. log<sub>2</sub> asks &ldquo;two to what power?&rdquo;</p>
+<p>A bit is a yes/no question. H<sub>1</sub> is how many yes/no questions you would need,
+on average, to pin down one symbol if you knew nothing but how common each one is.</p>
 <div class="two">
 <div><span class="exA">record A</span><p class="big">4.126 bits</p><p class="note">of a possible
 log<sub>2</sub>&nbsp;28 = 4.807, if all 28 symbols were equally common. They are not &mdash; <code>e</code>
@@ -248,10 +248,10 @@ log<sub>2</sub>&nbsp;3 = 1.585. Close to the ceiling: the three months are used 
 <code>t</code>&nbsp;<code>h</code>, the next letter is very often <code>e</code>. So count
 <em>blocks</em> of length n, and get H<sub>n</sub> &mdash; the entropy of
 a whole block.</p>
-<p>The useful number is the <strong>difference</strong> between consecutive blocks:</p>
+<p>The useful number is the difference between consecutive blocks:</p>
 <p class="formula">h<sub>n</sub> &nbsp;=&nbsp; H<sub>n+1</sub> &nbsp;&minus;&nbsp; H<sub>n</sub></p>
-<p>That is <strong>how much the next symbol still costs you once you already know the n
-before it</strong> &mdash; the surprise the past has <em>not</em> already paid for. Small
+<p>That is how much the next symbol still costs you once you already know the n
+before it &mdash; the surprise the past has <em>not</em> already paid for. Small
 h<sub>n</sub> means the past nearly determines what comes next.</p>
 <p class="note">Read it off the table below and the subtraction is visible: the n&nbsp;=&nbsp;1 row
 carries H&nbsp;=&nbsp;4.126, the n&nbsp;=&nbsp;2 row carries 7.525, and the difference &mdash;
@@ -266,7 +266,7 @@ because a longer block always holds more. The <em>increment</em> collapses.</p>
 <section class="slide">
 <h2>English gives itself away</h2>
 <svg class="fig-bars" viewBox="0 0 560 232" width="560" height="232" role="img" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block"><text x="8.0" y="14.0" font-family="'Libre Franklin',system-ui,sans-serif" font-size="12.5" font-weight="600" fill="var(--ink,#1b1d22)" text-anchor="start">record A — bits the next letter still costs</text><rect x="41.0" y="28" width="457.0" height="16" fill="var(--teal,#20635f)" opacity="0.45"/><text x="33.0" y="40.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">n = 1</text><text x="504.0" y="40.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">3.399</text><rect x="41.0" y="53" width="327.0" height="16" fill="var(--teal,#20635f)" opacity="0.45"/><text x="33.0" y="65.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">n = 2</text><text x="504.0" y="65.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">2.432</text><rect x="41.0" y="78" width="190.6" height="16" fill="var(--teal,#20635f)" opacity="0.45"/><text x="33.0" y="90.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">n = 3</text><text x="504.0" y="90.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">1.418</text><rect x="41.0" y="103" width="112.8" height="16" fill="var(--teal,#20635f)" opacity="0.45"/><text x="33.0" y="115.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">n = 4</text><text x="504.0" y="115.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.839</text><rect x="41.0" y="128" width="75.1" height="16" fill="var(--teal,#20635f)" opacity="0.45"/><text x="33.0" y="140.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">n = 5</text><text x="504.0" y="140.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.558</text><rect x="41.0" y="153" width="52.9" height="16" fill="var(--teal,#20635f)" opacity="0.45"/><text x="33.0" y="165.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">n = 6</text><text x="504.0" y="165.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.394</text><rect x="41.0" y="178" width="34.5" height="16" fill="var(--teal,#20635f)" opacity="0.45"/><text x="33.0" y="190.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">n = 7</text><text x="504.0" y="190.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.256</text><rect x="41.0" y="203" width="23.7" height="16" fill="var(--amber,#a5620c)" opacity="1.0"/><text x="33.0" y="215.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="end">n = 8</text><text x="504.0" y="215.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="start" opacity="0.9">0.177</text></svg>
-<p>From <strong>3.399 bits</strong> with one letter of context down to <strong>0.177 bits</strong>
+<p>From 3.399 bits with one letter of context down to 0.177 bits
 with 8. By eight letters of context the next letter is nearly <em>determined</em> &mdash; you are
 paying about a fifth of one yes/no question for it.</p>
 <p class="note">This is Claude Shannon's 1951 experiment, reproduced by the library on a file you
@@ -276,16 +276,16 @@ can open. He got it by asking people to guess the next letter; here it is counte
 <section class="slide">
 <h2>And so does the market&hellip;?</h2>
 <svg class="fig-bars" viewBox="0 0 560 232" width="560" height="232" role="img" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block"><text x="8.0" y="14.0" font-family="'Libre Franklin',system-ui,sans-serif" font-size="12.5" font-weight="600" fill="var(--ink,#1b1d22)" text-anchor="start">record B — the same read, same axis</text><rect x="48.0" y="28" width="450.0" height="16" fill="var(--teal,#20635f)" opacity="0.45"/><text x="33.0" y="40.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">n = 1</text><text x="504.0" y="40.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">1.482</text><rect x="48.0" y="53" width="402.8" height="16" fill="var(--teal,#20635f)" opacity="0.45"/><text x="33.0" y="65.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">n = 2</text><text x="504.0" y="65.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">1.326</text><rect x="48.0" y="78" width="311.4" height="16" fill="var(--teal,#20635f)" opacity="0.45"/><text x="33.0" y="90.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">n = 3</text><text x="504.0" y="90.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">1.025</text><rect x="48.0" y="103" width="136.4" height="16" fill="var(--teal,#20635f)" opacity="0.45"/><text x="33.0" y="115.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">n = 4</text><text x="504.0" y="115.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.449</text><rect x="48.0" y="128" width="57.6" height="16" fill="var(--teal,#20635f)" opacity="0.45"/><text x="33.0" y="140.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">n = 5</text><text x="504.0" y="140.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.190</text><rect x="48.0" y="153" width="2.6" height="16" fill="var(--teal,#20635f)" opacity="0.45"/><text x="33.0" y="165.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">n = 6</text><text x="504.0" y="165.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.008</text><rect x="41.1" y="178" width="6.9" height="16" fill="var(--teal,#20635f)" opacity="0.45"/><text x="33.0" y="190.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">n = 7</text><text x="504.0" y="190.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">-0.023</text><rect x="41.0" y="203" width="7.0" height="16" fill="var(--amber,#a5620c)" opacity="1.0"/><text x="33.0" y="215.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="end">n = 8</text><text x="504.0" y="215.5" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="start" opacity="0.9">-0.023</text><line x1="48.0" y1="24" x2="48.0" y2="224" stroke="var(--rule,#d2d5d0)" stroke-width="1"/></svg>
-<p>From <strong>1.482</strong> down to <strong>-0.023</strong> bits. Steeper than English, in fact
+<p>From 1.482 down to -0.023 bits. Steeper than English, in fact
 &mdash; it finishes closer to zero. Read this chart the way we just read the last one and the
-conclusion is obvious: <strong>the market is even more predictable than English.</strong></p>
+conclusion is obvious: the market is even more predictable than English.</p>
 <p class="warn">It is not. This chart is an artefact, and the next slide is how you find that out
 without knowing anything about markets.</p>
 </section>
 
 <section class="slide">
 <h2>Shuffle it and see</h2>
-<p>Take the record and <strong>shuffle the symbols into a random order</strong>. Every symbol still
+<p>Take the record and shuffle the symbols into a random order. Every symbol still
 appears exactly as often as before &mdash; only the <em>order</em> is destroyed. Then measure the
 block entropies again, 200 times, and ask: is the real record's H<sub>n</sub> lower than a shuffled
 one's?</p>
@@ -297,20 +297,20 @@ the shuffled average. If it does not, the two agree.</p>
 <tr><th>real</th><th>shuffled</th><th>z</th><th>real</th><th>shuffled</th><th>z</th></tr></thead>
 <tbody><tr><td>2</td><td>7.525</td><td>8.223</td><td class='hit'>-470.5</td><td>3.002</td><td>2.999</td><td class=''>+0.10</td></tr><tr><td>3</td><td>9.957</td><td>11.870</td><td class='hit'>-362.4</td><td>4.328</td><td>4.323</td><td class=''>+0.06</td></tr><tr><td>4</td><td>11.374</td><td>13.709</td><td class='hit'>-391.3</td><td>5.353</td><td>5.254</td><td class=''>+0.90</td></tr><tr><td>5</td><td>12.213</td><td>14.052</td><td class='hit'>-807.0</td><td>5.802</td><td>5.722</td><td class=''>+0.78</td></tr><tr><td>6</td><td>12.772</td><td>14.084</td><td class='hit'>-2143.7</td><td>5.992</td><td>5.909</td><td class=''>+1.12</td></tr><tr><td>7</td><td>13.165</td><td>14.086</td><td class='hit'>-5552.7</td><td>6.000</td><td>5.960</td><td class=''>+0.88</td></tr><tr><td>8</td><td>13.422</td><td>14.087</td><td class='hit'>-14220.8</td><td>5.977</td><td>5.964</td><td class=''>+0.47</td></tr></tbody></table>
 <p><span class="exA">A</span>: real is far below shuffled at every length, z from
-<strong>-470</strong> to <strong>-14221</strong>. Structure detected from block length
-<strong>2</strong> onward.</p>
+-470 to -14221. Structure detected from block length
+2 onward.</p>
 <p><span class="exB">B</span>: real and shuffled agree to three decimals. Largest z is
-<strong>+1.12</strong>. Structure detected: <strong>none, at any length.</strong></p>
++1.12. Structure detected: none, at any length.</p>
 </section>
 
 <section class="slide">
 <h2>Why record B's fall was fake</h2>
-<p>Count the blocks. Record B has <strong>70</strong> symbols, so it contains
-<strong>63</strong> blocks of length 8. The number of blocks of length 8 that
+<p>Count the blocks. Record B has 70 symbols, so it contains
+63 blocks of length 8. The number of blocks of length 8 that
 <em>could</em> exist is</p>
 <p class="formula">3<sup>8</sup> &nbsp;=&nbsp; 6,561</p>
-<p>You are trying to estimate how often each of <strong>6,561</strong> possible blocks occurs, from
-<strong>63</strong> examples. Almost every block appears once or not at all &mdash; so every block
+<p>You are trying to estimate how often each of 6,561 possible blocks occurs, from
+63 examples. Almost every block appears once or not at all &mdash; so every block
 looks unique, and &ldquo;unique&rdquo; measures as &ldquo;perfectly predictable from its
 predecessor&rdquo;.</p>
 <p><strong>The estimator ran out of data, and a shortage of data reads exactly like structure.</strong>
@@ -324,10 +324,10 @@ of 8 more than once. Same instrument, same threshold, different amount of eviden
 <h2>Two numbers that survive the test</h2>
 <svg class="fig-bars" viewBox="0 0 520 92" width="520" height="92" role="img" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block"><text x="8.0" y="14.0" font-family="'Libre Franklin',system-ui,sans-serif" font-size="12.5" font-weight="600" fill="var(--ink,#1b1d22)" text-anchor="start">redundancy — the share the past already pays</text><rect x="113.6" y="28" width="344.4" height="21" fill="var(--amber,#a5620c)" opacity="1.0"/><text x="105.6" y="43.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="end">English</text><text x="464.0" y="43.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="start" opacity="0.9">0.2753</text><rect x="113.6" y="58" width="1.0" height="21" fill="var(--teal,#20635f)" opacity="0.45"/><text x="105.6" y="73.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">market direction</text><text x="464.0" y="73.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.0000</text></svg>
 <p><strong>Redundancy</strong> is the share of the record that its own past already accounts for.
-English: <strong>0.2753</strong> &mdash; better than a quarter of the text is not carrying anything
-new. The market's direction: <strong>0.0000</strong>, exactly zero, because nothing survived the
+English: 0.2753 &mdash; better than a quarter of the text is not carrying anything
+new. The market's direction: 0.0000, exactly zero, because nothing survived the
 control.</p>
-<p>Turn that into a length. <strong>Effective length</strong> is how long the record would be if
+<p>Turn that into a length. Effective length is how long the record would be if
 every symbol carried its full share:</p>
 <div class="two">
 <div><span class="exA">record A</span><p class="big">12,612 of 17,404</p>
@@ -337,15 +337,15 @@ neighbours.</p></div>
 <p class="note">Nothing is implied by anything. Every month is its own news.</p></div>
 </div>
 <p class="note">This is the same sentence units one to three ended on, reached without a single
-measurement: <strong>the record is narrower than it looks</strong> &mdash; when it is.</p>
+measurement: the record is narrower than it looks &mdash; when it is.</p>
 </section>
 
 <section class="slide">
 <h2>Two routes to the same &ldquo;no structure&rdquo;</h2>
-<p>The instrument answered <strong>&ldquo;no structure&rdquo;</strong> for the market's direction,
+<p>The instrument answered &ldquo;no structure&rdquo; for the market's direction,
 and that agrees with what unit A4 found on the same prices by a completely different route: the
-coherence z-score of the monthly <em>returns</em> is <strong>+0.13</strong>, indistinguishable from
-noise, while the <em>price levels</em> read <strong>+9.30</strong>.</p>
+coherence z-score of the monthly <em>returns</em> is +0.13, indistinguishable from
+noise, while the <em>price levels</em> read +9.30.</p>
 <p>Two instruments &mdash; one spectral, one symbolic &mdash; that share no code path, reaching the
 same verdict on the same record. That agreement is worth more than either reading alone.</p>
 <table class="tab"><thead><tr><th></th><th class="exA">English</th><th class="exB">market</th></tr></thead>
@@ -358,8 +358,8 @@ same verdict on the same record. That agreement is worth more than either readin
 <tr><td>Lempel&ndash;Ziv rate</td><td>3.4837</td><td>2.1890</td></tr>
 </tbody></table>
 <p class="warn">The lesson is not &ldquo;markets are random&rdquo;. It is that
-<strong>h<sub>n</sub> falling is not evidence of anything until you have shuffled the record and
-watched it fall the same way.</strong> Both charts sloped down. Only one meant it.</p>
+h<sub>n</sub> falling is not evidence of anything until you have shuffled the record and
+watched it fall the same way. Both charts sloped down. Only one meant it.</p>
 </section>
 
 <section class="slide">
@@ -371,9 +371,9 @@ every other slide used.</p>
 <th>structure onset</th></tr></thead><tbody><tr><td>0.5&percnt;</td><td>35 / 9 / 26</td><td>0.0000</td><td>8</td></tr><tr><td>0.8&percnt;</td><td>33 / 14 / 23</td><td>0.0000</td><td>none</td></tr><tr class="hi"><td>1.0&percnt;</td><td>32 / 15 / 23</td><td>0.0000</td><td>none</td></tr><tr><td>1.5&percnt;</td><td>30 / 18 / 22</td><td>0.0000</td><td>none</td></tr><tr><td>2.0&percnt;</td><td>27 / 21 / 22</td><td>0.0000</td><td>none</td></tr></tbody></table>
 <p><strong>Redundancy is exactly 0.0000 at every band.</strong> The verdict this unit reaches does not
 move when the choice moves, which is what makes it a reading of the record.</p>
-<p class="warn">One row is not like the others, and it is worth the space. At <strong>0.5&percnt;
-</strong> the surrogate test reports an onset at block <strong>8</strong>. That is the narrowest
-band, where the flat symbol has nearly gone &mdash; <strong>9</strong> of <strong>70</strong>
+<p class="warn">One row is not like the others, and it is worth the space. At 0.5&percnt;
+ the surrogate test reports an onset at block 8. That is the narrowest
+band, where the flat symbol has nearly gone &mdash; 9 of 70
 months &mdash; so the alphabet is close to two symbols and the block counts are at their thinnest.
 Redundancy still reads zero there, because the control falls with it. The onset is reported, and
 reporting it is the point: this is the unit that exists to say a falling curve becomes a finding

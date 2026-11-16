@@ -189,20 +189,20 @@ button.nb:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
 </style>
 <section class="slide on" data-act="constant">
 <h1>The Constant in Front</h1>
-<p class="lede">An instrument reads a <strong>width</strong>. A physicist asks for a
-<strong>gap</strong>. One number stands between them, and that number is fixed by the
+<p class="lede">An instrument reads a width. A physicist asks for a
+gap. One number stands between them, and that number is fixed by the
 <em>shape</em> of the decay alone &mdash; the same way a telescope's resolution carries a 1.22 that
 belongs to the circle alone.</p>
 <p class="formula">&Delta; = g &times; a<sub>&delta;</sub></p>
 <p><strong>Reading the symbols.</strong> The width an instrument reports is written
-<strong>a<sub>&delta;</sub></strong>, said <em>a-delta</em>. A decay is written against
-<strong>&tau;</strong>, said <em>tau</em>, which counts how far apart along the record two points
+a<sub>&delta;</sub>, said <em>a-delta</em>. A decay is written against
+&tau;, said <em>tau</em>, which counts how far apart along the record two points
 sit. The tick mark
-<strong>&radic;</strong> in the table below is a <em>square root</em>, and <strong>e</strong> is the
+&radic; in the table below is a <em>square root</em>, and e is the
 number 2.718&hellip;, the one that turns up whenever something falls by the same fraction each
 step.</p>
-<p>Unit <strong>B5</strong> measured a<sub>&delta;</sub> on eight records. This unit measures
-<strong>g</strong>. It is one line of the mass-gap argument, and the four <strong>D5</strong> units
+<p>Unit B5 measured a<sub>&delta;</sub> on eight records. This unit measures
+g. It is one line of the mass-gap argument, and the four D5 units
 that come later will each use it. Here it is worked out.</p>
 <table class="tab shape"><thead><tr><th>the decay's shape</th><th>g, measured</th>
 <th>what it is</th></tr></thead><tbody>
@@ -221,8 +221,8 @@ decimals; the seventh slide measures what it takes to recover one from real data
 <section class="slide" data-act="constant">
 <h2>A shape whose constant is one</h2>
 <p>Start with the simplest decay there is: the correlation holds at full strength out to a width
-<strong>W</strong>, and beyond W it is finished. Two lengths can be read off it.
-<strong>&xi;</strong> is how far the correlation reaches, added up. <strong>a<sub>&delta;</sub></strong>
+W, and beyond W it is finished. Two lengths can be read off it.
+&xi; is how far the correlation reaches, added up. a<sub>&delta;</sub>
 is the width the instrument reports. Multiply them:</p>
 <table class="tab shape"><thead><tr><th>W</th><th>a<sub>&delta;</sub></th><th>&xi;</th>
 <th>&xi; &times; a<sub>&delta;</sub></th></tr></thead><tbody>
@@ -231,19 +231,19 @@ is the width the instrument reports. Multiply them:</p>
 <p><strong>One, at every width, to fifteen decimal places.</strong> Double W and a<sub>&delta;</sub>
 halves, &xi; doubles, and the product holds. The instrument is reporting exactly the reach that is
 there.</p>
-<p>This is the anchor for everything that follows. A shape whose constant is <strong>1</strong> is a
+<p>This is the anchor for everything that follows. A shape whose constant is 1 is a
 shape where the reported width <em>is</em> the reach. Every other shape is read against this one.</p>
 <p class="note">The instrument publishes this product as <code>rayleigh_shape_factor</code>. Unit
-<strong>B5</strong> checked that it equals <code>xi * a_delta</code> on two real records, agreeing to
+B5 checked that it equals <code>xi * a_delta</code> on two real records, agreeing to
 nine decimals. Here the same product is evaluated on a shape whose answer can be worked out by
 hand.</p>
 </section>
 
 <section class="slide" data-act="constant">
 <h2>The same number at every width</h2>
-<p>Now a bell-shaped decay, <strong>exp(&minus;(&tau;&divide;s)<sup>2</sup>)</strong>, measured at
-three widths. The width <strong>s</strong> runs from 20 to 80 &mdash; a factor of
-<strong>4</strong>. Watch a<sub>&delta;</sub> follow it, and watch the last column hold
+<p>Now a bell-shaped decay, exp(&minus;(&tau;&divide;s)<sup>2</sup>), measured at
+three widths. The width s runs from 20 to 80 &mdash; a factor of
+4. Watch a<sub>&delta;</sub> follow it, and watch the last column hold
 still:</p>
 <table class="tab shape same"><thead><tr><th>s</th><th>a<sub>&delta;</sub></th>
 <th>1 &divide; (s &times; a<sub>&delta;</sub>)</th></tr></thead><tbody>
@@ -254,7 +254,7 @@ factor of four, and the constant held at every decimal shown.</p>
 <p><strong>This is what makes it a shape factor.</strong> It carries the shape, and it holds at
 every size. Give the instrument a bell twice as wide and it reports a width twice as
 large, and the number connecting the two is the same number. That is why a single measurement of
-<strong>g</strong> is worth having: once, for a shape, and it holds for every record with that
+g is worth having: once, for a shape, and it holds for every record with that
 shape.</p>
 <p class="note cool">Three widths, because one width shows a number and two show a coincidence.
 A quantity that claims to ignore the scale gets tested across the scale.</p>
@@ -263,19 +263,19 @@ A quantity that claims to ignore the scale gets tested across the scale.</p>
 <section class="slide" data-act="constant">
 <h2>The plain decay gives e</h2>
 <p>A decay that falls by the same fraction every step &mdash;
-<strong>exp(&minus;D&tau;)</strong> &mdash; is the shape a gap produces. <strong>D</strong> is the
+exp(&minus;D&tau;) &mdash; is the shape a gap produces. D is the
 gap. Hand the shape to the instrument and divide:</p>
 <table class="tab shape"><thead><tr><th>D</th><th>a<sub>&delta;</sub></th>
 <th>D &divide; a<sub>&delta;</sub></th><th>distance from e</th></tr></thead><tbody>
 <tr class="hi"><td>0.01</td><td>0.00367892</td><td class="hit"><strong>2.718191</strong></td><td>0.0033%</td></tr><tr><td>0.02</td><td>0.00735857</td><td class="hit"><strong>2.717920</strong></td><td>0.0133%</td></tr><tr><td>0.05</td><td>0.01840928</td><td class="hit"><strong>2.716021</strong></td><td>0.0832%</td></tr><tr><td>0.10</td><td>0.03690992</td><td class="hit"><strong>2.709299</strong></td><td>0.3305%</td></tr>
 </tbody></table>
 <p class="formula">e = 2.718282</p>
-<p><strong>2.718191 against 2.718282</strong> &mdash; agreement to <strong>0.0033%</strong>. The number that
-turns this instrument's width into a gap is <strong>e</strong>, the base of the natural logarithm,
+<p><strong>2.718191 against 2.718282</strong> &mdash; agreement to 0.0033%. The number that
+turns this instrument's width into a gap is e, the base of the natural logarithm,
 arriving out of a measurement handed one decay curve.</p>
 <p><strong>Why this row is the one that matters.</strong> A ladder of evenly spaced energy levels,
 warm, decays exactly this way. So for the system the mass-gap argument is about, the gap is the
-instrument's width times e. Unit <strong>D5c</strong> reads a<sub>&delta;</sub> off a real field;
+instrument's width times e. Unit D5c reads a<sub>&delta;</sub> off a real field;
 this is the number it is multiplied by.</p>
 <p class="note">The agreement is closest at the smallest D and widens as D grows: at D = 0.10 the
 decay falls by 9.5% in a single step, and a curve read at whole steps carries that coarseness. The
@@ -286,7 +286,7 @@ sits.</p>
 <section class="slide" data-act="constant">
 <h2>Write the shape two ways, and the constant moves</h2>
 <p>Here is the same bell, written the two ways it is usually written. Both are Gaussians. Both call
-their width <strong>s</strong>:</p>
+their width s:</p>
 <table class="tab shape"><thead><tr><th>written</th><th>a<sub>&delta;</sub> at s = 20</th>
 <th>g</th><th>what it is</th></tr></thead><tbody>
 <tr><td>exp(&minus;(&tau;&divide;s)<sup>2</sup>)</td><td>0.02419707</td>
@@ -294,12 +294,12 @@ their width <strong>s</strong>:</p>
 <tr class="hi"><td>exp(&minus;&tau;<sup>2</sup> &divide; 2s<sup>2</sup>)</td><td>0.01710991</td>
 <td class="hit"><strong>2.922282</strong></td><td>&radic;(&pi;e)</td></tr>
 </tbody></table>
-<p class="formula">2.922282 &divide; 2.066366 = <strong>1.41421356</strong>
+<p class="formula">2.922282 &divide; 2.066366 = 1.41421356
 &nbsp;&nbsp;&middot;&nbsp;&nbsp; &radic;2 = 1.41421356</p>
 <p><strong>The ratio is &radic;2, to eight decimals.</strong> The two formulas describe one curve at
 two different values of s: putting a 2 under the square changes what the letter s names, and the
 constant carries that change exactly.</p>
-<p><strong>So a shape factor travels with its convention.</strong> Quote <strong>g</strong> and
+<p><strong>So a shape factor travels with its convention.</strong> Quote g and
 quote the formula the width was defined by, and any reader reproduces the number. Both rows above
 are correct, and they are answers to two different questions about the same bell.</p>
 <p class="note cool">Every entry in the mass-gap paper's shape table appears in this measurement:
@@ -312,9 +312,9 @@ follows from how that calculation writes its width.</p>
 <p>Every optics text gives the resolution of a round telescope as</p>
 <p class="formula">&theta; = 1.22 &times; &lambda; &divide; D</p>
 <p><strong>&theta;</strong>, said <em>theta</em>, is the angle between two points just far enough
-apart to arrive as two. <strong>&lambda;</strong>, said <em>lambda</em>, is the wavelength of the
-light, and <strong>D</strong> is the width of the opening.</p>
-<p>and the 1.22 is a shape factor. It belongs to the <strong>circle</strong>. Light through a round
+apart to arrive as two. &lambda;, said <em>lambda</em>, is the wavelength of the
+light, and D is the width of the opening.</p>
+<p>and the 1.22 is a shape factor. It belongs to the circle. Light through a round
 opening lands in a bright disc whose first dark ring sits where a particular function first reaches
 zero, and the constant is that zero divided by &pi;:</p>
 <table class="tab shape"><thead><tr><th>quantity</th><th>value</th></tr></thead><tbody>
@@ -327,14 +327,14 @@ a different number. A slit gives a different number again. The wavelength and th
 in the formula as &lambda; and D; the 1.22 is the <em>circle</em>, on its own.</p>
 <p><strong>The four constants on the previous slides are the same kind of number.</strong> A decay
 shape stands where the circle stands, a<sub>&delta;</sub> stands where &lambda;&divide;D stands, and
-<strong>g</strong> stands where 1.22 stands. Unit <strong>B5</strong> called a<sub>&delta;</sub> the
+g stands where 1.22 stands. Unit B5 called a<sub>&delta;</sub> the
 oldest number in optics; this is the constant that has always travelled in front of it.</p>
 </section>
 
 <section class="slide" data-act="constant">
 <h2>Taking it to a record</h2>
 <p>The six slides above hand the instrument an exact shape. A real measurement hands it a
-<strong>record</strong>, and the record's decay is estimated from the columns it carries. Here is
+record, and the record's decay is estimated from the columns it carries. Here is
 the same plain decay, D = 0.05, built as a record and read back at six column counts:</p>
 <table class="tab shape"><thead><tr><th>columns</th><th>a<sub>&delta;</sub></th>
 <th>D &divide; a<sub>&delta;</sub></th></tr></thead><tbody>
@@ -343,13 +343,13 @@ the same plain decay, D = 0.05, built as a record and read back at six column co
 <p><strong>The reading settles as the columns arrive:</strong> 4.8472 at 4 columns, 1.5882 at 64, and
 1.4995 by 1024, where it has been stable for two doublings.</p>
 <p><strong>The instrument states this requirement itself.</strong> Its documentation gives the
-numbers for a record whose answer is exactly 1: it returns <strong>0.43, 0.70, 0.90, 0.97</strong>
-and <strong>0.99</strong> at 4, 16, 64, 256 and 1024 columns. The decay is summed across the
+numbers for a record whose answer is exactly 1: it returns 0.43, 0.70, 0.90, 0.97
+and 0.99 at 4, 16, 64, 256 and 1024 columns. The decay is summed across the
 columns, so the scatter left in it falls as the count rises, and a wider record buys a tighter
 read.</p>
-<p><strong>This slide exists because the first attempt at this unit used four columns</strong> and
-read the plain decay's constant as <strong>4.85</strong>. Unit <strong>A12</strong> counts how many
-columns of a record are working and unit <strong>A13</strong> measures how much of a decay is the
+<p>This slide exists because the first attempt at this unit used four columns and
+read the plain decay's constant as 4.85. Unit A12 counts how many
+columns of a record are working and unit A13 measures how much of a decay is the
 record's own scatter. Both of those are the reading to take before this one.</p>
 <p class="note cool">A shape factor is exact and a measurement of it is a measurement. The exact
 constants sit on the slides above, taken from the shape; this table is what it costs to recover one
@@ -372,15 +372,15 @@ from data.</p>
 <td>D = 0.01 to 0.10</td></tr>
 </tbody></table>
 <p><strong>Where it goes next.</strong> A warm ladder of evenly spaced levels decays by the fourth
-row, so its gap is <strong>e</strong> times the width the instrument reads. That single sentence is
-what units <strong>D5c</strong>, <strong>D5d</strong> and <strong>D5e</strong> carry from a
+row, so its gap is e times the width the instrument reads. That single sentence is
+what units D5c, D5d and D5e carry from a
 measured width to a stated gap, and it is section 4 of the paper those units walk.</p>
 <p><strong>What to do with a new shape.</strong> Write the decay down, hand it to
 <code>diffraction_limit</code>, divide, and check the answer at three widths. Fifteen lines of the
 work above is the whole recipe, and it applies to any decay a reader can write.</p>
-<p class="note">The one thing to carry alongside <strong>g</strong> is the formula the width was
+<p class="note">The one thing to carry alongside g is the formula the width was
 defined by. Writing the same bell the two usual ways moves the constant by exactly
-<strong>1.41421356</strong>.</p>
+1.41421356.</p>
 </section>
 
 </div></main>

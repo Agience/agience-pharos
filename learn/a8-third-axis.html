@@ -195,24 +195,24 @@ ul.pieces{line-height:1.85}
 <p class="lede">Every unit so far has read a flat grid &mdash; rows going down, features going
 across. That is what a screen is, and it is only ever two axes.</p>
 <p>Most real records are not flat. A video has height, width and time. A scan has three spatial
-axes. A trial-based experiment has trials, steps and channels. <strong>The moment a third axis
-appears, there is no longer one reading.</strong></p>
+axes. A trial-based experiment has trials, steps and channels. The moment a third axis
+appears, there is no longer one reading.</p>
 <p class="note">This unit is about what to do then, and about how easily the obvious answer is
 wrong.</p>
 </section>
 
 <section class="slide">
 <h2>A field, and a decision nobody records</h2>
-<p>The EEG carried through units A3, A4, A6 and B3 is stored as <strong>800 &times; 4</strong>
+<p>The EEG carried through units A3, A4, A6 and B3 is stored as 800 &times; 4
 &mdash; 800 readings, one after another, from 4 electrodes. Flat.</p>
 <p>But readings usually come in <em>runs</em>. So it can equally be read as
-<strong>100 trials &times; 8 steps &times; 4 electrodes</strong>, and every unit below does exactly
+100 trials &times; 8 steps &times; 4 electrodes, and every unit below does exactly
 that.</p>
 <p class="warn"><strong>Nothing in the file says that is true.</strong> The trial length was chosen
 &mdash; here, so the numbers divide neatly. A different choice gives a different field, and
 the instrument will answer just as confidently either way.</p>
-<p>That decision is the subject here. <strong>Where the third axis comes from is settled outside
-the data</strong>, and it usually goes unrecorded, because it is made by whoever wrote the loading
+<p>That decision is the subject here. Where the third axis comes from is settled outside
+the data, and it usually goes unrecorded, because it is made by whoever wrote the loading
 code and it looks like plumbing.</p>
 </section>
 
@@ -232,15 +232,15 @@ not prefer one.</p>
 
 <section class="slide">
 <h2>Seven answers to one question</h2>
-<p>Take the simplest read in the whole curriculum &mdash; the fill fraction, <strong>&phi;</strong>
-(the Greek letter <strong>phi</strong>, said <em>FYE</em>), which unit A2 used to say how much of a
+<p>Take the simplest read in the whole curriculum &mdash; the fill fraction, &phi;
+(the Greek letter phi, said <em>FYE</em>), which unit A2 used to say how much of a
 screen a signal occupies. Ask it of this one field, seven ways:</p>
 <svg class="fig-bars" viewBox="0 0 560 200" width="560" height="200" role="img" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block"><text x="8.0" y="14.0" font-family="'Libre Franklin',system-ui,sans-serif" font-size="12.5" font-weight="600" fill="var(--ink,#1b1d22)" text-anchor="start">one read, one field, seven reductions</text><rect x="265.4" y="28" width="122.8" height="15" fill="var(--teal,#20635f)" opacity="0.45"/><text x="257.4" y="40.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">over planes: each trial is a plane of s</text><text x="504.0" y="40.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.5009</text><rect x="265.4" y="52" width="82.4" height="15" fill="var(--teal,#20635f)" opacity="0.45"/><text x="257.4" y="64.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">over planes: each electrode is a plane </text><text x="504.0" y="64.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.3362</text><rect x="265.4" y="76" width="74.2" height="15" fill="var(--teal,#20635f)" opacity="0.45"/><text x="257.4" y="88.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">pool: ordered axis 0</text><text x="504.0" y="88.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.3027</text><rect x="265.4" y="100" width="97.2" height="15" fill="var(--teal,#20635f)" opacity="0.45"/><text x="257.4" y="112.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">pool: ordered axis 1</text><text x="504.0" y="112.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.3967</text><rect x="265.4" y="124" width="176.3" height="15" fill="var(--teal,#20635f)" opacity="0.45"/><text x="257.4" y="136.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">pool: ordered axis 2</text><text x="504.0" y="136.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.7192</text><rect x="265.4" y="148" width="74.2" height="15" fill="var(--amber,#a5620c)" opacity="1.0"/><text x="257.4" y="160.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="end">bare reshape: flatten to 100 &amp;times; 32</text><text x="504.0" y="160.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="start" opacity="0.9">0.3027</text><rect x="265.4" y="172" width="232.6" height="15" fill="var(--amber,#a5620c)" opacity="1.0"/><text x="257.4" y="184.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="end">bare reshape: flatten to 800 &amp;times; 4</text><text x="504.0" y="184.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="start" opacity="0.9">0.9490</text></svg>
 <table class="tab"><thead><tr><th>reduction</th><th></th><th>screen</th><th>&phi;</th></tr></thead>
 <tbody><tr><td>over planes</td><td>each trial is a plane of steps &times; electrodes</td><td>&mdash;</td><td class=''>0.500898</td></tr><tr><td>over planes</td><td>each electrode is a plane of trials &times; steps</td><td>&mdash;</td><td class=''>0.336184</td></tr><tr><td>pool</td><td>ordered axis 0 (trials)</td><td>100 &times; 32</td><td class=''>0.302704</td></tr><tr><td>pool</td><td>ordered axis 1 (steps)</td><td>8 &times; 400</td><td class=''>0.396682</td></tr><tr><td>pool</td><td>ordered axis 2 (electrodes)</td><td>4 &times; 800</td><td class=''>0.719235</td></tr><tr><td class='hit'>bare reshape</td><td>flatten to 100 &times; 32</td><td>100 &times; 32</td><td class='hit'>0.302704</td></tr><tr><td class='hit'>bare reshape</td><td>flatten to 800 &times; 4</td><td>800 &times; 4</td><td class='hit'>0.949016</td></tr></tbody></table>
-<p>The principled reductions land between <strong>0.3027</strong> and <strong>0.7192</strong>. The last
+<p>The principled reductions land between 0.3027 and 0.7192. The last
 row &mdash; a plain reshape back to the shape the file was stored in &mdash; reads
-<strong>0.9490</strong>, well above all of them.</p>
+0.9490, well above all of them.</p>
 <p class="warn">Every number in that column is the same function, applied to the same bytes. The
 only thing that changed is how three axes were folded into two.</p>
 </section>
@@ -259,9 +259,9 @@ screen, and states which reads each one is correct for:</p>
 must stay intact. An ordered read asks how a quantity evolves along one axis, and every other
 position is another independent witness of that same evolution &mdash; so pooling them gathers
 information.</p>
-<p class="warn">The module's own words: getting these backwards <strong>changes the answer</strong>,
+<p class="warn">The module's own words: getting these backwards changes the answer,
 and a naive flatten <em>&ldquo;destroys the within-plane correlation and can silently invert a
-read&rdquo;</em>. The module's word is <strong>invert</strong>, and it means what it says: the
+read&rdquo;</em>. The module's word is invert, and it means what it says: the
 answer can come back pointing the other way.</p>
 </section>
 
@@ -272,11 +272,11 @@ answer can come back pointing the other way.</p>
 <tr><td>flatten to 100 &times; 32</td><td>0.302704</td><td class="hit">the same array as pool on ordered axis 0 &mdash; the file's own ordering</td></tr>
 <tr><td>flatten to 800 &times; 4</td><td>0.949016</td><td class="hit">no principled reduction gives this</td></tr>
 </tbody></table>
-<p>One of them <strong>is</strong> a correct reduction, element for element: the file already
+<p>One of them is a correct reduction, element for element: the file already
 stores the numbers in that order, so flattening to that shape and pooling that axis produce the same
 array. The other has a shape no pooling produces &mdash; pooling the electrode axis gives
 4&nbsp;&times;&nbsp;800, and the reshape gives 800&nbsp;&times;&nbsp;4, transposed.</p>
-<p class="warn">So a bare reshape is not reliably wrong. <strong>It is unpredictably right</strong>,
+<p class="warn">So a bare reshape is not reliably wrong. It is unpredictably right,
 which is worse: it works, you stop checking, and then the field's shape changes by one axis and it
 silently stops working with no error and no visible difference in the code.</p>
 <p class="note">A method
@@ -287,14 +287,14 @@ method that is correct.</p>
 <section class="slide">
 <h2>The fold is a choice as well</h2>
 <p>Everything so far varies the <em>reduction</em> and holds the field fixed at
-<strong>100 &times; 8 &times; 4</strong>. But nothing in the file says that fold is the right one.
+100 &times; 8 &times; 4. But nothing in the file says that fold is the right one.
 The record is 3,200 numbers; 800 rows divide several ways, and each one is as legal as the one this
 unit picked. So: the same reductions, every legal fold, nothing else changed.</p>
 <table class="tab"><thead><tr><th>fold</th><th>planes, by trial</th><th>planes, by electrode</th><th>pool axis 0</th><th>pool axis 1</th></tr></thead><tbody><tr class='hi'><td>100 &times; 8 &times; 4</td><td>0.5009</td><td>0.3362</td><td>0.3027</td><td>0.3967</td></tr><tr><td>200 &times; 4 &times; 4</td><td>0.4031</td><td>0.4331</td><td>0.4029</td><td>0.4792</td></tr><tr><td>50 &times; 16 &times; 4</td><td>0.5766</td><td>0.2905</td><td>0.2834</td><td>0.3192</td></tr><tr><td>400 &times; 2 &times; 4</td><td>0.5000</td><td>0.6225</td><td>0.5882</td><td>0.5000</td></tr><tr><td>25 &times; 32 &times; 4</td><td>0.6568</td><td>0.2794</td><td>0.5878</td><td>0.2609</td></tr>
 <tr class="sep"><td><strong>widest spread</strong></td><td>0.2537</td><td>0.3431</td><td>0.3048</td><td>0.2391</td></tr></tbody></table>
 <p class="warn">Reading down any column: choosing the fold moves the answer by up to
-<strong>0.3431</strong>. Reading across the earlier table, choosing the reduction moves it by
-<strong>0.4165</strong>. <strong>The two choices cost about the same</strong>, and the reader makes
+0.3431. Reading across the earlier table, choosing the reduction moves it by
+0.4165. The two choices cost about the same, and the reader makes
 both.</p>
 <p>Neither is recorded in the number that comes out. A figure like &ldquo;0.5009&rdquo; is the answer
 to <em>this reduction of this fold</em>, and a reader handed the figure alone cannot recover either.
@@ -310,14 +310,14 @@ are decisions a reader makes and a figure forgets.</p>
 <p>If a third axis makes a record harder to read, it also makes one <em>richer</em> &mdash; and a
 flat record can be given one deliberately.</p>
 <p>Take each moment together with the few that follow it. That stack of short windows is a third
-axis, built out of the record's own history: <strong>800 &times; 4</strong> becomes
-<strong>797 &times; 4 &times; 4</strong>, with the new axis being <em>how far back</em>.</p>
+axis, built out of the record's own history: 800 &times; 4 becomes
+797 &times; 4 &times; 4, with the new axis being <em>how far back</em>.</p>
 <p>Now all three can be read at once, giving one set of directions per axis:</p>
 <table class="tab"><thead><tr><th>directions</th><th>strengths (largest first)</th></tr></thead>
 <tbody><tr><td>along time</td><td>69.170 &middot; 59.811 &middot; 51.839 &middot; 42.922</td></tr><tr><td>across electrodes</td><td>77.812 &middot; 64.555 &middot; 55.914 &middot; 47.519</td></tr><tr><td>across lags</td><td>113.261 &middot; 46.944 &middot; 21.142 &middot; 11.300</td></tr></tbody></table>
-<p>The whole record compresses into a core of <strong>8 &times; 4 &times; 4</strong> numbers plus
+<p>The whole record compresses into a core of 8 &times; 4 &times; 4 numbers plus
 those three sets of directions &mdash; and rebuilding from it recovers the original to
-<strong>0.9608</strong> of itself, returning to exactly its original <strong>800 &times; 4</strong>.</p>
+0.9608 of itself, returning to exactly its original 800 &times; 4.</p>
 <p class="note">Which is unit A1's idea &mdash; a few strong patterns carry most of a record &mdash;
 running in three directions at once.</p>
 </section>
@@ -338,8 +338,8 @@ reduction exactly, by accident of memory layout.</li>
 </ul>
 <p class="warn">The same dependence shows up wherever the instrument is pointed. Unit A7: the answer
 depends on what you call nothing. Unit A10: on how much record you have. Here: on how you fold the
-axes. <strong>The arithmetic is exact in every case, and the number carries the choice that produced
-it.</strong></p>
+axes. The arithmetic is exact in every case, and the number carries the choice that produced
+it.</p>
 </section>
 
 </div></main>

@@ -13,7 +13,7 @@ was previously wrong, which is content worth keeping.
 A document belongs to the tree that matches it: `design/` and `features/` for what exists,
 `vision/` for what is intended and not built. A change that moves a thing from intended to built
 moves the document too, and a document describing a partly-built surface ends with a
-**What is still outstanding** table rather than burying the gap in prose.
+What is still outstanding table rather than burying the gap in prose.
 
 ## Claims and measurements
 

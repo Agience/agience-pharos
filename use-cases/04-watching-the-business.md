@@ -1,6 +1,6 @@
 # 04 — Watching the business: cash, pipeline and campaigns
 
-**For:** the owner of a small company who cannot watch every number every day.
+For: the owner of a small company who cannot watch every number every day.
 
 ## The story
 
@@ -11,7 +11,7 @@ a week of spreadsheet work.
 ## How the platform does it
 
 - Connectors read accounting, CRM and campaign figures on keys the owner issues, as dated artifacts.
-- A **Timer** reads them on a schedule; a change outside its usual range becomes an **Inbox** item,
+- A Timer reads them on a schedule; a change outside its usual range becomes an Inbox item,
   with the figures it came from.
 - A board update is assembled from the period's artifacts, each figure linked to its source.
 

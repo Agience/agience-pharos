@@ -216,8 +216,8 @@ A6 and B3.</p>
 <tr><td class="exA">transfer</td><td>If the left side sends its beam at the right, how much <em>arrives</em>?</td></tr>
 </tbody></table>
 <p>Each is a real thing you might want to know, and each is a different thing. The first is about
-<strong>overlap</strong>. The second is about <strong>agreement</strong>. The third is about
-<strong>delivery</strong>, which depends on the first and on something else besides.</p>
+overlap. The second is about agreement. The third is about
+delivery, which depends on the first and on something else besides.</p>
 <p class="warn">Watch what happens to the numbers. Two of them turn out to be <em>exactly</em> the
 same quantity wearing different names, and the third &mdash; the one that sounds most like the
 others &mdash; is off by more than four times.</p>
@@ -225,18 +225,18 @@ others &mdash; is off by more than four times.</p>
 
 <section class="slide">
 <h2>Projection &mdash; what lies inside</h2>
-<p>Take the directions the right side actually resolves (here, <strong>1</strong> of a possible
+<p>Take the directions the right side actually resolves (here, 1 of a possible
 2), and split the left side's frame against them. Everything that lands inside is
-<strong>absorbed</strong>; everything else is <strong>transmitted</strong> and carries on.</p>
+absorbed; everything else is transmitted and carries on.</p>
 <svg class="fig-bars" viewBox="0 0 560 96" width="560" height="96" role="img" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block"><text x="8.0" y="14.0" font-family="'Libre Franklin',system-ui,sans-serif" font-size="12.5" font-weight="600" fill="var(--ink,#1b1d22)" text-anchor="start">projection splits the beam in two, and loses nothing</text><rect x="272.0" y="28" width="193.5" height="23" fill="var(--amber,#a5620c)" opacity="1.0"/><text x="264.0" y="44.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="end">absorbed — lands in the other&#x27;s subspace</text><text x="504.0" y="44.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="start" opacity="0.9">735.96</text><rect x="272.0" y="60" width="226.0" height="23" fill="var(--teal,#20635f)" opacity="0.45"/><text x="264.0" y="76.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">transmitted — carries on</text><text x="504.0" y="76.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">859.36</text></svg>
 <table class="tab"><thead><tr><th></th><th>energy</th><th>share</th></tr></thead><tbody>
 <tr><td>going in</td><td>1595.32</td><td>1.000000</td></tr>
 <tr><td class="hit">absorbed</td><td class="hit">735.96</td><td class="hit">0.461326</td></tr>
 <tr><td>transmitted</td><td>859.36</td><td>0.538674</td></tr>
 </tbody></table>
-<p>The two parts add back to the whole with a relative error of <strong>1.43e-16</strong> &mdash; that
+<p>The two parts add back to the whole with a relative error of 1.43e-16 &mdash; that
 is the machine's rounding. The projection is
-<strong>orthogonal</strong>, and orthogonal projections conserve exactly. Nothing is lost and
+orthogonal, and orthogonal projections conserve exactly. Nothing is lost and
 nothing is invented.</p>
 <p class="note">That exactness is load-bearing later: it is what lets a piece of the platform use
 &ldquo;is the leftover bigger than float round-off?&rdquo; as a real test, with no threshold anyone
@@ -257,9 +257,9 @@ answer is a signed number between &minus;1 and +1, tested against a null that re
 <tr><td class="exA">projection &mdash; share lying inside</td><td class="hit">0.461326</td></tr>
 <tr><td class="exB">comparison &mdash; strength</td><td>0.102309</td></tr>
 </tbody></table>
-<p class="warn">A factor of <strong>4.5</strong> between them, on the same pair, in the same
-instant. Neither is wrong. <strong>Nearly half the left side lives in directions the right side can
-resolve &mdash; and yet the two records only move together about a tenth of the way.</strong></p>
+<p class="warn">A factor of 4.5 between them, on the same pair, in the same
+instant. Neither is wrong. Nearly half the left side lives in directions the right side can
+resolve &mdash; and yet the two records only move together about a tenth of the way.</p>
 <p>Lying in someone's subspace is not the same as agreeing with them. A choir and a single voice can
 occupy the same range and sing different notes.</p>
 </section>
@@ -269,7 +269,7 @@ occupy the same range and sing different notes.</p>
 <p>Delivery needs two things to go right, and projection only checks the first.</p>
 <p class="formula">delivered &nbsp;=&nbsp; energy &times; participation &times; &tau;</p>
 <p><strong>Participation</strong> is the share with somewhere to land &mdash; can the receiver
-resolve these directions at all? <strong>&tau;</strong> is the Greek letter <strong>tau</strong>,
+resolve these directions at all? &tau; is the Greek letter tau,
 said <em>TOW</em>: how much <em>room</em> the receiver has, relative to the sender, capped at 1.</p>
 <table class="tab"><thead><tr><th>step</th><th>value</th><th>what it asks</th></tr></thead><tbody>
 <tr><td>participation</td><td>0.461326</td><td>is there anywhere for it to land?</td></tr>
@@ -277,7 +277,7 @@ said <em>TOW</em>: how much <em>room</em> the receiver has, relative to the send
 <tr><td class="hit">delivered, as a share</td><td class="hit">0.455956</td><td class="hit">both, together</td></tr>
 </tbody></table>
 <p>Here &tau; is nearly 1, so almost everything that could land does. When the receiver is the
-smaller instrument &tau; falls, and the difference is <strong>reflected</strong> &mdash; coupled, but
+smaller instrument &tau; falls, and the difference is reflected &mdash; coupled, but
 turned back for want of room.</p>
 <p class="note">The two gates are independent. A perfect overlap into a tiny receiver delivers
 little; a poor overlap into a large one delivers little for the opposite reason. Only their product
@@ -291,15 +291,15 @@ is the answer.</p>
 <div><span class="exA">projection &mdash; share absorbed</span><p class="big">0.461326228</p></div>
 <div><span class="exA">transfer &mdash; participation</span><p class="big">0.461326224</p></div>
 </div>
-<p>Not similar. <strong>The same</strong> &mdash; they differ by <strong>4.08e-09</strong>, which is
+<p>Not similar. The same &mdash; they differ by 4.08e-09, which is
 floating-point dust.</p>
-<p class="warn">So <strong>transfer's first gate <em>is</em> projection</strong>, and transfer is
+<p class="warn">So transfer's first gate <em>is</em> projection, and transfer is
 projection plus one more independent thing that projection knows nothing about. That relationship is
 worth holding onto:</p>
 <ul class="pieces">
-<li>Ask <strong>projection</strong> when you want to know what <em>fits</em>.</li>
-<li>Ask <strong>transfer</strong> when you want to know what <em>gets through</em>.</li>
-<li>Ask <strong>comparison</strong> when you want to know whether they <em>agree</em> &mdash; a
+<li>Ask projection when you want to know what <em>fits</em>.</li>
+<li>Ask transfer when you want to know what <em>gets through</em>.</li>
+<li>Ask comparison when you want to know whether they <em>agree</em> &mdash; a
 question neither of the others answers, which is why its number was four times off.</li>
 </ul>
 <p class="note">Three names, two operations, and one derived quantity. Knowing which you asked for
@@ -325,7 +325,7 @@ is actually made of. If it moves when you change units, it is an amount. If it d
 proportion.</p>
 <p class="warn">It also settles which axis the split runs along. Participation is every bit as
 invariant as comparison, so the split is not between the three reads. It is between
-<strong>shares and amounts</strong>, and it cuts <em>across</em> them: projection reports an
+shares and amounts, and it cuts <em>across</em> them: projection reports an
 absorbed energy and an absorbed share, transfer reports a delivered energy and a delivered share,
 and only the units test tells which is which.</p>
 </section>
@@ -340,15 +340,15 @@ return absorbed if k else None          <span class="cm"># k == 0 is silence: no
 <blockquote>&ldquo;<code>None</code> is silence: nothing resolved (the null, for free); <strong>silence
 stays silence, never a synthesised answer.</strong>&rdquo;</blockquote>
 <p>When nothing couples, the component returns nothing. It does not return its best guess, or the
-closest thing it had, or an empty-but-valid-looking result. <strong>The absence of a signal is
-itself a finding</strong>, and the code is built so that finding survives to the caller.</p>
+closest thing it had, or an empty-but-valid-looking result. The absence of a signal is
+itself a finding, and the code is built so that finding survives to the caller.</p>
 <p class="note">You have now seen this decision three times: a redundancy of exactly zero in A5, a
 coupling strength of zero in A6, and silence here. Unit B3 makes it four, with an attenuation
 constant of zero. It is the same design choice each time, made deliberately &mdash; but
-<strong>they are not equally strong</strong>. A5&rsquo;s zero is a property of one fixed record.
+they are not equally strong. A5&rsquo;s zero is a property of one fixed record.
 A6&rsquo;s is a rate: exactly zero in 192 of 200 shuffles &mdash; and so is the silence on this
-page, as the controls slide measures. <strong>Knowing which kind of zero you are quoting is the
-point</strong>, and the unit after next sets the difference out in full.</p>
+page, as the controls slide measures. Knowing which kind of zero you are quoting is the
+point, and the unit after next sets the difference out in full.</p>
 </section>
 
 <section class="slide">
@@ -369,35 +369,35 @@ sources do not carry. No threshold was tuned, and none can drift.</p>
 <em>after</em> the structural checks, deliberately: <em>&ldquo;asking for the instrument earlier
 would turn &lsquo;the observer stated nothing&rsquo; into &lsquo;this host cannot measure&rsquo;,
 which are different statements.&rdquo;</em></p>
-<p class="note">Three kinds of no, kept apart: <strong>nothing was said</strong>,
-<strong>nothing coupled</strong>, and <strong>nothing could be measured</strong>.</p>
+<p class="note">Three kinds of no, kept apart: nothing was said,
+nothing coupled, and nothing could be measured.</p>
 </section>
 
 <section class="slide">
 <h2>Three questions, or one question three ways?</h2>
 <p>Everything so far is one pair giving three numbers &mdash; which is what three genuinely
 different reads would do, and also what three <em>scalings of the same quantity</em> would do. To
-tell those apart you need pairs where the reads disagree about the <strong>order</strong>. Here are
+tell those apart you need pairs where the reads disagree about the order. Here are
 six, all on records this course already carries:</p>
 <table class="tab"><thead><tr><th>pair</th><th>projection</th><th>comparison</th><th>transfer</th>
 </tr></thead><tbody><tr class='hi'><td>EEG: electrodes 1,2 against 3,4</td><td>0.461326</td><td class=''>0.102309</td><td>0.455956</td></tr><tr><td>EEG: the same pair, one side row-shuffled</td><td>0.461326</td><td class='hit'>0.000000</td><td>0.455956</td></tr><tr><td>EEG: a half against itself</td><td>0.000000</td><td class=''>1.000000</td><td>0.000000</td></tr><tr><td>EEG: a half against noise</td><td>0.000000</td><td class='hit'>0.000000</td><td>0.000000</td></tr><tr><td>market: four firms against the other four</td><td>0.723682</td><td class=''>0.818888</td><td>0.223357</td></tr><tr><td>market: the same eight as monthly changes</td><td>0.448569</td><td class=''>0.547152</td><td>0.260679</td></tr></tbody></table>
 <p class="warn">Read the second row against the first. Shuffling the rows of one side takes
-comparison from <strong>0.102309</strong> to an <strong>exact zero</strong> &mdash; and leaves
+comparison from 0.102309 to an exact zero &mdash; and leaves
 projection and transfer <em>completely unmoved</em>, to all six places. Same two records, one
 operation, and one read collapses while the other two do not notice. Row order is the whole of what
 comparison asks about, and none of what projection does.</p>
-<p class="warn">Now the fifth row. Projection <strong>0.723682</strong> and comparison
-<strong>0.818888</strong> are both high, and transfer is <strong>0.223357</strong> &mdash; a third of
+<p class="warn">Now the fifth row. Projection 0.723682 and comparison
+0.818888 are both high, and transfer is 0.223357 &mdash; a third of
 either. Transfer is projection <em>and</em> a second gate, and here the second gate is what
 decides.</p>
 <p class="note cool">The third row is the sharpest of all, and it is not a paradox. A half of the
-EEG against <em>itself</em> compares at <strong>1.000000</strong> &mdash; perfect agreement, as it must
-&mdash; and projects at <strong>0.000000</strong>. Because <code>principal_directions</code> resolves
-<strong>0</strong> modes in a two-column record: there is no subspace to lie inside, so nothing
+EEG against <em>itself</em> compares at 1.000000 &mdash; perfect agreement, as it must
+&mdash; and projects at 0.000000. Because <code>principal_directions</code> resolves
+0 modes in a two-column record: there is no subspace to lie inside, so nothing
 can. Perfectly aligned, and nowhere to land.</p>
 <p>Two rows of that table are <em>controls</em> &mdash; the shuffle and the noise &mdash; and both
 were a single draw. A single draw says what that permutation, or that sample, happened to do. It
-does not say what the operation does. Each was run <strong>100</strong> times:</p>
+does not say what the operation does. Each was run 100 times:</p>
 <table class="tab"><thead><tr><th>control, over 100 draws</th><th>reads an exact zero</th>
 <th>loudest comparison</th></tr></thead><tbody>
 <tr class="hi"><td>row order destroyed (permutation)</td><td>95 of 100</td><td>0.075487</td></tr>
@@ -405,14 +405,14 @@ does not say what the operation does. Each was run <strong>100</strong> times:</
 </tbody></table>
 <p class="note cool"><strong>Neither control is unanimous.</strong> The single permutation in the
 table above read an exact zero, and one draw reading zero looks like a law. It is a rate:
-<strong>95</strong> of 100 permutations, and <strong>97</strong> of 100 noise draws. On the draws
-where comparison resolves something, it reaches <strong>0.075487</strong> and <strong>0.058099</strong>
-respectively &mdash; against the recorded pair's <strong>0.102309</strong> in the first row, which is
-only <strong>1.36&times;</strong> the loudest thing a null produced.</p>
+95 of 100 permutations, and 97 of 100 noise draws. On the draws
+where comparison resolves something, it reaches 0.075487 and 0.058099
+respectively &mdash; against the recorded pair's 0.102309 in the first row, which is
+only 1.36&times; the loudest thing a null produced.</p>
 <p>Two things follow, and the second is the useful one. First, comparison is the read with the
 least headroom on this pair: the record clears both nulls, and it clears them by a margin a null
 can nearly reach. Projection and transfer are not close &mdash; they read zero on noise in
-<strong>100</strong> and <strong>100</strong> draws out of 100, with nothing above the floor.</p>
+100 and 100 draws out of 100, with nothing above the floor.</p>
 <p>Second, a few percent of nulls resolving is not a fault in the controls. It is the
 <code>cutoff</code> doing what a cutoff does. A threshold that admitted <em>no</em> null would be a
 threshold set so high that it read zero on real structure too, and unit A7 measures exactly where this
@@ -429,8 +429,8 @@ never will.</p>
 <tr><td>energy delivered</td><td>727.40</td><td>no &mdash; an amount</td><td>how much of it</td></tr>
 </tbody></table>
 <p class="warn">The practical rule is short, and it is the reason getting these confused is
-expensive. <strong>Ask which question you meant before you quote a
-number</strong> &mdash; on the pairs above, a row-shuffle that leaves one read exactly where it was
+expensive. Ask which question you meant before you quote a
+number &mdash; on the pairs above, a row-shuffle that leaves one read exactly where it was
 takes another to zero, and a pair that overlaps and agrees still delivers a third of what it holds.
 Each of those is a different sentence about the same two records.</p>
 <p class="note">And an amount is not a share. The last row is energy, which scales with the record

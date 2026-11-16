@@ -192,21 +192,21 @@ table.tab td.dim{opacity:0.62}
 <p class="lede">Every unit in this course reads <span class="mono">K<sub>signal</sub></span> and
 reports it as a number of modes. This one opens it: a count needs a line, and the evidence the line
 is drawn through is published per mode.</p>
-<p>For every singular value the instrument gives a <strong>deviate</strong> &mdash; how far it
-stands above what noise alone produces &mdash; and a <strong>tail probability</strong>, the chance
+<p>For every singular value the instrument gives a deviate &mdash; how far it
+stands above what noise alone produces &mdash; and a tail probability, the chance
 noise alone would reach it. It publishes both together as <code>significance</code>, one row per
 mode. Here they are for the EEG read as 8 columns:</p>
 <table class="tab"><thead><tr><th>mode</th><th>deviate</th><th>p</th><th></th></tr></thead><tbody>
 <tr><td>mode 1</td><td>+55.66</td><td>1.32e-94</td><td>inside every line below</td></tr><tr><td>mode 2</td><td>+29.51</td><td>1.31e-43</td><td>inside every line below</td></tr><tr><td>mode 3</td><td>+15.58</td><td>1.21e-19</td><td>inside every line below</td></tr><tr class="hi"><td>mode 4</td><td>+2.95</td><td>1.83e-03</td><td>inside 0.05, outside K<sub>signal</sub>'s</td></tr><tr><td>mode 5</td><td>-25.07</td><td>1.00e+00</td><td>outside every line</td></tr><tr><td>mode 6</td><td>-27.68</td><td>1.00e+00</td><td>outside every line</td></tr>
 </tbody></table>
 <p>The first three are past any line anyone would draw: a tail probability of 1e-19 means noise would
-produce that mode about once in every 8,287,338,414,761,033,728 tries. <strong>The fourth is the one to look at.</strong>
-Its p is <strong>1.83e-03</strong> &mdash; inside the library's documented false-alarm level of
+produce that mode about once in every 8,287,338,414,761,033,728 tries. The fourth is the one to look at.
+Its p is 1.83e-03 &mdash; inside the library's documented false-alarm level of
 <span class="mono">0.05</span>, and outside the count K<sub>signal</sub> reports.</p>
 <p class="formula">K<sub>signal</sub> = 3 &nbsp;&middot;&nbsp; modes with p &lt; 0.05 = 4</p>
 <p class="note cool">Both are correct, and they answer two questions. A count needs a line;
-K<sub>signal</sub> draws one and <strong>the evidence is published so a reader can draw their
-own</strong>. On every record in this unit K<sub>signal</sub> is at least as strict as the
+K<sub>signal</sub> draws one and the evidence is published so a reader can draw their
+own. On every record in this unit K<sub>signal</sub> is at least as strict as the
 documented level &mdash; it never reports more modes than p &lt; 0.05 does.</p>
 </section>
 
@@ -222,11 +222,11 @@ at any level on this table, which is the property that lets a reader trust the a
 here</em> without knowing where the line was.</p>
 <p><strong>On a record with something in it, the count moves.</strong> The terrain grid reads 13,
 13 or 15 modes; the EEG reads 1 or 2; the EEG at eight columns reads 3 or 4. The most any
-record moves across every line on this table is <strong>2</strong>.</p>
+record moves across every line on this table is 2.</p>
 <p class="note cool">So the verdict survives the choice and the count does not. Unit
-<strong>A11</strong> reaches that distinction by varying the amount of record; unit
-<strong>A12</strong> reaches it by varying a gain. This is a third route to it, and what varies
-here is <strong>the reader</strong>: the record is the same in every column.</p>
+A11 reaches that distinction by varying the amount of record; unit
+A12 reaches it by varying a gain. This is a third route to it, and what varies
+here is the reader: the record is the same in every column.</p>
 </section>
 
 <section class="slide" data-act="line">
@@ -247,7 +247,7 @@ taken from it is the conservative one.</li>
 </ul>
 <p class="formula">deviate and p per mode &nbsp;&rarr;&nbsp; a line &nbsp;&rarr;&nbsp;
 K<sub>signal</sub></p>
-<p class="note">Unit <strong>A7</strong> asked what nothing looks like and found the answer depends
+<p class="note">Unit A7 asked what nothing looks like and found the answer depends
 on the null. This is the same question one step later: given the null, and given the evidence it
 produces, the count still depends on where a reader draws a line. Both are choices, both are
 recorded, and neither is hidden &mdash; the evidence for every mode is one call away.</p>

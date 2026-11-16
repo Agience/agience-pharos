@@ -206,28 +206,28 @@ signal, just a quieter one.</p>
 <section class="slide">
 <h2>One observation, one curve</h2>
 <p>When something is observed it is not filed as a fact. It is put on the screen with an energy, and
-from then on its <strong>amplitude</strong> is that energy multiplied by how much of it survives the
+from then on its amplitude is that energy multiplied by how much of it survives the
 time since:</p>
 <p class="formula">amplitude(&Delta;t) &nbsp;=&nbsp; energy &times; C(&Delta;t)</p>
-<p><strong>&Delta;</strong> is the Greek letter <strong>delta</strong>, meaning &ldquo;the change
-in&rdquo;, so <strong>&Delta;t</strong> is simply how long ago. <strong>C</strong> is the survival
+<p><strong>&Delta;</strong> is the Greek letter delta, meaning &ldquo;the change
+in&rdquo;, so &Delta;t is simply how long ago. C is the survival
 curve &mdash; the same shape unit A3 measured as a point-spread function, now doing a job.</p>
 <p>Read that formula again, because of what is <em>missing</em>. There is no
 <code>is_current</code> field. Nothing is marked as expired, and nothing is deleted on a schedule. An
 observation from a year ago and one from a second ago are the same kind of object, at different
 heights on the same curve.</p>
 <p class="warn">Which raises the obvious question, and it is the one this unit is about:
-<strong>where does the curve come from?</strong> If somebody picks it, all the machinery above is
+where does the curve come from? If somebody picks it, all the machinery above is
 just a timeout wearing a costume.</p>
 </section>
 
 <section class="slide">
 <h2>Nobody picks the curve</h2>
-<p>The screen fits it from what it has already seen. Here it has watched <strong>24</strong>
+<p>The screen fits it from what it has already seen. Here it has watched 24
 observations go by, and from those alone it reconstructs how quickly things fade:</p>
 <svg class="fig-decay" viewBox="0 0 545 220" width="545" height="220" role="img" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block"><text x="50.0" y="14.0" font-family="'Libre Franklin',system-ui,sans-serif" font-size="12.5" font-weight="600" fill="var(--ink,#1b1d22)" text-anchor="start">the survival curve, fitted from the screen&#x27;s own history</text><line x1="50" y1="190.0" x2="527" y2="190.0" stroke="var(--rule,#d2d5d0)" stroke-width="1"/><path d="M 50.0 24.0 L 58.0 83.6 L 65.9 160.6 L 73.8 169.6 L 89.8 169.6 L 129.5 171.9 L 137.4 180.0 L 209.0 188.1 L 240.8 189.7 L 368.0 190.0 L 527.0 190.0" fill="none" stroke="var(--teal,#20635f)" stroke-width="2.1"/><text x="42.0" y="28.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="10" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end" opacity="0.65">1</text><text x="42.0" y="194.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="10" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end" opacity="0.65">0</text><g transform="translate(13,107.0) rotate(-90)"><text x="0.0" y="0.0" font-family="'Libre Franklin',system-ui,sans-serif" font-size="10" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="middle" opacity="0.72">C(Δt)</text></g><text x="288.5" y="212.0" font-family="'Libre Franklin',system-ui,sans-serif" font-size="10" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="middle" opacity="0.72">how long ago (Δt)</text></svg>
 <table class="tab"><thead><tr><th>&Delta;t</th><th>C(&Delta;t)</th></tr></thead><tbody><tr><td>0</td><td>1.000000</td></tr><tr><td>1</td><td>0.640684</td></tr><tr><td>2</td><td>0.177320</td></tr><tr><td>3</td><td>0.122714</td></tr><tr><td>5</td><td>0.122714</td></tr><tr><td>10</td><td>0.108764</td></tr><tr><td>11</td><td>0.060384</td></tr><tr><td>20</td><td>0.011459</td></tr><tr><td>24</td><td>0.001668</td></tr><tr><td>40</td><td>0.000114</td></tr><tr><td>60</td><td>0.000001</td></tr></tbody></table>
-<p>The fit reports its own status as <strong>measured</strong> &mdash; not &ldquo;assumed&rdquo;,
+<p>The fit reports its own status as measured &mdash; not &ldquo;assumed&rdquo;,
 &ldquo;defaulted&rdquo; or &ldquo;configured&rdquo;. If it had not had enough to work from it would
 say so, and the control further on &mdash; a screen given nothing to fit &mdash; shows what happens
 then.</p>
@@ -245,9 +245,9 @@ asked:</p>
 <p>Take all the amplitudes currently on the screen, sort them, and find where they stop looking like
 one group and start looking like a tail &mdash; exactly the instrument units A1 and A2 used to
 decide how many modes stand above the floor. Everything at or above that break is
-<strong>&ldquo;is&rdquo;</strong>. Everything below is <strong>&ldquo;was&rdquo;</strong>.</p>
-<p class="warn">So the present is not a duration. <strong>It is a property of the whole bag of
-amplitudes on the screen right now</strong> &mdash; and the bag changes as things cool, so the
+&ldquo;is&rdquo;. Everything below is &ldquo;was&rdquo;.</p>
+<p class="warn">So the present is not a duration. It is a property of the whole bag of
+amplitudes on the screen right now &mdash; and the bag changes as things cool, so the
 answer changes with it. That is the claim.</p>
 </section>
 
@@ -256,10 +256,10 @@ answer changes with it. That is the claim.</p>
 <svg class="fig-bars" viewBox="0 0 500 172" width="500" height="172" role="img" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block"><text x="8.0" y="14.0" font-family="'Libre Franklin',system-ui,sans-serif" font-size="12.5" font-weight="600" fill="var(--ink,#1b1d22)" text-anchor="start">how many observations count as &#x27;now&#x27;</text><rect x="60.8" y="28" width="94.3" height="19" fill="var(--teal,#20635f)" opacity="0.45"/><text x="52.8" y="42.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">now = 23</text><text x="444.0" y="42.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">2</text><rect x="60.8" y="56" width="377.2" height="19" fill="var(--amber,#a5620c)" opacity="1.0"/><text x="52.8" y="70.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="end">now = 26</text><text x="444.0" y="70.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="start" opacity="0.9">8</text><rect x="60.8" y="84" width="188.6" height="19" fill="var(--teal,#20635f)" opacity="0.45"/><text x="52.8" y="98.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">now = 30</text><text x="444.0" y="98.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">4</text><rect x="60.8" y="112" width="188.6" height="19" fill="var(--teal,#20635f)" opacity="0.45"/><text x="52.8" y="126.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">now = 40</text><text x="444.0" y="126.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">4</text><rect x="60.8" y="140" width="188.6" height="19" fill="var(--teal,#20635f)" opacity="0.45"/><text x="52.8" y="154.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">now = 60</text><text x="444.0" y="154.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">4</text></svg>
 <table class="tab"><thead><tr><th>now</th><th>the break</th><th>is</th><th>was</th><th>which</th></tr></thead>
 <tbody><tr><td>23</td><td>6.406840e-01</td><td class='hit'>2</td><td>22</td><td>the last 2</td></tr><tr><td>26</td><td>1.087638e-01</td><td class='hit'>8</td><td>16</td><td>the last 8</td></tr><tr><td>30</td><td>1.087638e-01</td><td class='hit'>4</td><td>20</td><td>the last 4</td></tr><tr><td>40</td><td>1.145867e-02</td><td class='hit'>4</td><td>20</td><td>the last 4</td></tr><tr><td>60</td><td>1.137507e-04</td><td class='hit'>4</td><td>20</td><td>the last 4</td></tr></tbody></table>
-<p>At <strong>now = 23</strong> the present is <strong>2</strong> observations deep. Three ticks
-later, at <strong>now = 26</strong>, it is <strong>8</strong> deep &mdash; the present got
-<em>longer</em> as time passed. By <strong>now = 30</strong> it has settled back to
-<strong>4</strong>.</p>
+<p>At now = 23 the present is 2 observations deep. Three ticks
+later, at now = 26, it is 8 deep &mdash; the present got
+<em>longer</em> as time passed. By now = 30 it has settled back to
+4.</p>
 <p class="warn">Nothing was reconfigured between those rows. What happened is that the freshest
 observations cooled into the flat part of the curve, so the biggest gap in the sorted amplitudes
 moved &mdash; and the biggest gap <em>is</em> the boundary. A fixed window of &ldquo;the last five
@@ -271,16 +271,16 @@ burst, too long during a quiet spell.</p>
 <h2>The control: a screen that never measured</h2>
 <p>Everything above depends on the curve being real. So take the same 24 observations, give the
 screen no way to measure them, and ask it the same question &mdash; at
-<strong>now = 10,000</strong>, far beyond anything it saw.</p>
+now = 10,000, far beyond anything it saw.</p>
 <table class="tab"><thead><tr><th></th><th>result</th></tr></thead><tbody>
 <tr><td>fit status</td><td class="hit">unmeasured</td></tr>
 <tr><td>the break</td><td>1.0</td></tr>
 <tr><td>&ldquo;is&rdquo;</td><td class="hit">24</td></tr>
 <tr><td>&ldquo;was&rdquo;</td><td class="hit">0</td></tr>
 </tbody></table>
-<p>Everything is still present. <strong>Nothing has been forgotten, ten thousand ticks later</strong>,
+<p>Everything is still present. Nothing has been forgotten, ten thousand ticks later,
 because nothing was ever measured &mdash; and the screen reports its state as
-<strong>unmeasured</strong>, which is a reading a caller can act on.</p>
+unmeasured, which is a reading a caller can act on.</p>
 <p class="warn">A screen with no measured curve reports <em>unmeasured</em> and says why. A
 fallback to a reasonable-looking default decay would be indistinguishable from a real measurement
 at the point of use.</p>
@@ -293,17 +293,17 @@ point there is not enough of it to fit anything &mdash; so where is that point? 
 same planted system, only the number of ticks changing:</p>
 <table class="tab"><thead><tr><th>ticks observed</th><th>decay source</th><th>state</th>
 </tr></thead><tbody><tr><td>2</td><td class='hit'>unmeasured</td><td>unmeasured</td></tr><tr><td>3</td><td class=''>measured</td><td>measured</td></tr><tr><td>4</td><td class=''>measured</td><td>measured</td></tr><tr><td>6</td><td class=''>measured</td><td>measured</td></tr><tr><td>8</td><td class=''>measured</td><td>measured</td></tr><tr><td>24</td><td class=''>measured</td><td>measured</td></tr></tbody></table>
-<p class="warn">At <strong>2 ticks</strong> the screen reports <strong>unmeasured</strong> &mdash; and
+<p class="warn">At 2 ticks the screen reports unmeasured &mdash; and
 that is a <em>word</em>, not a small number. It does not fit a fast decay to two points and hand
 back a rate; it says the rate was never measured, and the state says the same thing. From
-<strong>3</strong> ticks on it fits.</p>
-<p>So the boundary is <strong>three ticks</strong>, which is where it should be: two points define
+3 ticks on it fits.</p>
+<p>So the boundary is three ticks, which is where it should be: two points define
 a line through any pair, and the third is the first one that can disagree with it.</p>
 <p class="note cool">This slide exists because the unit was carrying an unmeasured claim. It said an
 earlier survey had reported this boundary, that the planted system &ldquo;still fitted cleanly at 8
 ticks&rdquo;, and that the behaviour was therefore not reproduced and not taught. Eight is nowhere
-near the boundary. <strong>The test was run at one value, above the edge, and read as evidence about
-the edge.</strong></p>
+near the boundary. The test was run at one value, above the edge, and read as evidence about
+the edge.</p>
 </section>
 
 <section class="slide">
@@ -312,7 +312,7 @@ the edge.</strong></p>
 That is easy to claim and easy to violate later &mdash; one plausible constant slipped in during a
 fix and the whole design quietly becomes a timeout again.</p>
 <p>So it is checked mechanically. A test reads the module's own source, walks its syntax tree, and
-collects every decimal number the code contains. Across <strong>1,112</strong> lines, the complete
+collects every decimal number the code contains. Across 1,112 lines, the complete
 list is:</p>
 <p class="formula">0.0 &middot; 1.0</p>
 <p>Zero and one. Nothing else. No half-lives, no fudge factors, no <code>0.95</code> that someone
@@ -328,18 +328,18 @@ ones, so a run that read nothing fails.</p>
 point-spread function. This unit is that same curve deciding what a running system still treats as
 happening. It is the clearest case in the whole programme of an instrument read <em>doing a job</em>.</p>
 <ul class="pieces">
-<li><strong>Tense is a height on a curve</strong>, not a flag. Present and past are one read at two
+<li>Tense is a height on a curve, not a flag. Present and past are one read at two
 bands, so nothing has to be migrated from one state to another and no update can be missed.</li>
 <li><strong>The boundary is measured, and it moves.</strong> It is the biggest gap in the current
 amplitudes &mdash; the same &ldquo;how many are signal&rdquo; question as everywhere else &mdash; so
 it responds to what is actually on the screen.</li>
 <li><strong>Unmeasured means unforgetting</strong>, loudly. No default curve is substituted.</li>
-<li><strong>Two decimal numbers in the whole module</strong>, enforced by a test that cannot pass
+<li>Two decimal numbers in the whole module, enforced by a test that cannot pass
 vacuously.</li>
 </ul>
 <p class="note">That closes the four tiers. Signal made the numbers, the aperture read them, the
 substrate keeps them, and the observer decides what is still true. Every one of them was built on
-the same instinct: <strong>derive it, and land on zero when the record cannot answer.</strong></p>
+the same instinct: derive it, and land on zero when the record cannot answer.</p>
 </section>
 
 </div></main>

@@ -200,7 +200,7 @@ Jacksboro fault</td></tr>
 <tr><td>spacing</td><td>0.000833 degrees per cell, in both directions</td></tr>
 </tbody></table>
 <p>It arrives with its own axes named &mdash; <code>dx</code>, <code>dy</code>, <code>xmin</code>,
-<code>xmax</code>, <code>ymin</code>, <code>ymax</code>. Unit <strong>D8</strong> is about what a
+<code>xmax</code>, <code>ymin</code>, <code>ymax</code>. Unit D8 is about what a
 file leaves unsaid; this one says more than most, and the four steps below still have work to do.</p>
 <table class="tab"><thead><tr><th>step</th><th>the question</th><th>the unit it comes from</th>
 </tr></thead><tbody>
@@ -223,14 +223,14 @@ floor</td></tr>
 <tr><td>attenuation</td><td>0.801221</td><td>how fast influence falls off across the grid</td></tr>
 <tr><td>coherence z</td><td>+43.3901</td><td>order along the axis running down the page</td></tr>
 </tbody></table>
-<p>Every one of those is a large number, and <strong>a large number is where a reader should slow
-down</strong>. So ask the question unit <strong>A4</strong> exists for: is that order in the land,
+<p>Every one of those is a large number, and a large number is where a reader should slow
+down. So ask the question unit A4 exists for: is that order in the land,
 or does the instrument produce it on anything?</p>
 <p>Shuffle the rows into a random order. Every elevation survives; only the arrangement is
 destroyed. At 5 seeds:</p>
-<p class="formula">on the land <strong>+43.3901</strong> &nbsp;&middot;&nbsp; on a shuffle
-<strong>-0.8112 to +0.9120</strong></p>
-<p class="note cool">The order is the record's. <strong>A null is the first thing to run.</strong>
+<p class="formula">on the land +43.3901 &nbsp;&middot;&nbsp; on a shuffle
+-0.8112 to +0.9120</p>
+<p class="note cool">The order is the record's. A null is the first thing to run.
 Every number on the table above would have looked just as convincing on a record with nothing in
 it, and one shuffle settled which of the two this is.</p>
 </section>
@@ -244,10 +244,10 @@ amount changing:</p>
 <tr><td>43</td><td class="hit">4</td><td>8.5628</td><td>0.250111</td><td>+12.818</td><td>above 2</td></tr><tr><td>86</td><td class="hit">8</td><td>11.4212</td><td>0.493142</td><td>+18.506</td><td>above 2</td></tr><tr><td>172</td><td class="hit">10</td><td>23.4262</td><td>1.052502</td><td>+33.829</td><td>above 2</td></tr><tr class="hi"><td>344</td><td class="hit">13</td><td>32.9328</td><td>0.801221</td><td>+43.390</td><td>above 2</td></tr>
 </tbody></table>
 <p><strong>The verdict holds at every length.</strong> Even on 43 rows &mdash; an eighth of the
-grid &mdash; the coherence reads <strong>+12.818</strong>, far above the line. A reader who takes
+grid &mdash; the coherence reads +12.818, far above the line. A reader who takes
 away <em>"this land is strongly ordered"</em> is taking away something that held on all four reads.</p>
 <p><strong>The mode count does not.</strong> K<sub>signal</sub> runs 4, 8, 10, 13 as the rows grow. Thirteen
-modes is what 344 rows of this grid resolve; 43 rows resolve 4. Unit <strong>A11</strong>'s first
+modes is what 344 rows of this grid resolve; 43 rows resolve 4. Unit A11's first
 test, on a record it was not derived from.</p>
 <p class="warn">And attenuation turns around: 0.250111, 0.493142, 1.052502, 0.801221. It climbs, then comes back down. A number that
 reverses under a variation you expected to run one way is a number to carry with the read that
@@ -265,11 +265,11 @@ the <em>column</em> reads against that same null, on the same 5 shuffles:</p>
 <tr><td>K<sub>signal</sub></td><td>13</td><td>13 at every seed</td><td>untouched</td></tr>
 <tr><td>contrast</td><td>32.932842</td><td>32.932842 at every seed</td><td>untouched</td></tr>
 </tbody></table>
-<p>The widest any shuffle departs from the record's contrast is <strong>3e-14</strong> &mdash; the
+<p>The widest any shuffle departs from the record's contrast is 3e-14 &mdash; the
 last bit of a double, from adding the same numbers in a different order.</p>
-<p>This is exactly what unit <strong>A11</strong> measured on the EEG, and it lands the same way
-here for the same reason: <strong>reordering the rows changes no column's relationship to any
-other</strong>. So the shuffle is a null for the read that looks down the page, and it takes nothing
+<p>This is exactly what unit A11 measured on the EEG, and it lands the same way
+here for the same reason: reordering the rows changes no column's relationship to any
+other. So the shuffle is a null for the read that looks down the page, and it takes nothing
 away from the reads that look across it.</p>
 <p class="note cool">Which is the step people skip. The null was correct for the first read, it was
 already written, and reusing it for the second one would have compared this land against itself and
@@ -280,7 +280,7 @@ called the result a finding.</p>
 <h2>Step four: which direction are you asking about?</h2>
 <p>Every read so far has looked <em>down the page</em> &mdash; along the axis the file happens to
 store first. On the EEG that axis is time and the columns are sensors, so the shape carries a
-meaning somebody chose. <strong>On a piece of land, both directions are directions.</strong></p>
+meaning somebody chose. On a piece of land, both directions are directions.</p>
 <p>So read the same elevations the other way, and nothing about the land has changed:</p>
 <table class="tab"><thead><tr><th>down the page</th><th>shape</th><th>K<sub>signal</sub></th>
 <th>contrast</th><th>attenuation</th><th>z</th></tr></thead><tbody>
@@ -294,11 +294,11 @@ is the same in both directions and every magnitude moved: 13 modes against 11, z
 +59.976.</p>
 <p>Neither reading is the correct one. They are answers to two questions &mdash; <em>how does
 elevation vary as you walk north</em>, and <em>as you walk east</em> &mdash; and a fault line is
-exactly the kind of thing that would make those differ. Unit <strong>D8</strong> reads one file at
+exactly the kind of thing that would make those differ. Unit D8 reads one file at
 several shapes and finds the same lesson from the other end: the shape is a choice, made by
 whoever loaded the record.</p>
-<p class="note">The practical rule: <strong>report which direction you read, alongside the
-number.</strong> A mode count with no direction attached is an answer with the question thrown
+<p class="note">The practical rule: report which direction you read, alongside the
+number. A mode count with no direction attached is an answer with the question thrown
 away.</p>
 </section>
 
@@ -327,8 +327,8 @@ measures and leaves the across-page reads numerically identical, to 3e-14.</li>
 different questions.</li>
 </ul>
 <p class="note">What this unit establishes is what the instrument returns on this grid, and which
-of those returns survive the four checks. <strong>Whether 13 modes tells a geologist anything about
-a fault is a geologist's question</strong>, and it sits outside every measurement on these slides.
+of those returns survive the four checks. Whether 13 modes tells a geologist anything about
+a fault is a geologist's question, and it sits outside every measurement on these slides.
 Reading a record and understanding the ground are two different jobs, and the first one is the only
 one done here.</p>
 </section>

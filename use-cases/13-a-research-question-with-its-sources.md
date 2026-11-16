@@ -1,6 +1,6 @@
 # 13 — A research question answered with its sources
 
-**For:** researchers and analysts who need an answer they can defend, with every claim traced to
+For: researchers and analysts who need an answer they can defend, with every claim traced to
 where it came from.
 
 ## The story
@@ -26,7 +26,7 @@ person connected when invoked.
 
 ## To build
 
-- A composed answer: `synthesize` handing its cited extracts to an **LLM connection** artifact the
+- A composed answer: `synthesize` handing its cited extracts to an LLM connection artifact the
   person names, so the model writes sentences that each cite the extracts they rest on. The artifact
   itself can be invoked today: it sends a conversation to the model it names (Anthropic, OpenAI or
   Mistral) with the key it points at, only to the provider's own address. A connection is shared

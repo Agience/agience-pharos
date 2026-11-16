@@ -1,6 +1,6 @@
 # 10 — Specifications that emerge from the work
 
-**For:** software teams moving fast with coding tools, whose written specification falls behind the
+For: software teams moving fast with coding tools, whose written specification falls behind the
 code within a week.
 
 ## The story

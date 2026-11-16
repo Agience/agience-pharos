@@ -1,16 +1,15 @@
 # Information Model (Content / Context / Transform)
 
-Status: **Reference** — design spec
-Date: 2026-03-15
+Status: Reference — design spec
 
 Agience's information substrate has a unifying vocabulary:
 
 - **Artifacts are addressable Information**
-- Information is described by a triangle: **Content**, **Context**, **Operator**
+- Information is described by a triangle: Content, Context, Operator
 - Workspaces and Collections hold versioned artifacts; every artifact is stored `live`, and a superseded version is `archived`
-- **Cards** are UI components that present artifacts to humans
+- In the UI, a person sees each artifact through its view: the on-screen form that presents it
 
-> **Design principle**: Humans look at Cards. Agents look at Artifacts.
+> **Design principle**: Humans look at an artifact's view. Agents read the artifact.
 
 The model is conceptual and implementation-driving. Where the code has since settled on a
 different name for something described here, this document uses the code's name. What remains
@@ -27,7 +26,7 @@ external database to provision, linking to its peers by signed sync. There is no
 
 An "artifact" is the universal unit for:
 - storing knowledge,
-- presenting knowledge (via cards in the UI),
+- presenting knowledge (through its view in the UI),
 - invoking computation,
 - linking provenance,
 - and, in the design, joining the record to the degree observers agree on it.
@@ -71,33 +70,33 @@ Information is described by three orthogonal components:
 - **Context**: *Where it fits* (ontology + metadata + provenance + trust)
 - **Transform**: *How it is produced / used / transformed* (operator semantics)
 
-The code's word for the third leg is **Operator**, and the artifact type is
+The code's word for the third leg is Operator, and the artifact type is
 `application/vnd.agience.operator+json`. `application/vnd.agience.transform+json` is its
 predecessor and still ships; its type definition records that operator supersedes it. Both names
 are used below where they name different things in the code.
 
 ### 2.1 Definitions
 
-**Content** (payload)
+Content (payload)
 - Human-facing text (notes, summaries, claims)
 - Media references (uploads, streams) and extracted text
 - Structured objects (JSON specs, transform definitions)
 
-**Context** (placement + meaning)
+Context (placement + meaning)
 - Ontology/classification: type, membership, semantic kind
 - Provenance: sources, evidence, tool runs
 - Access boundaries: tenant, grants/permissions, intended audience
 - Identity: stable identifiers and version lineage
 
-**Transform** (operational semantics)
+Transform (operational semantics)
 - A reproducible *operational meaning* for how information is processed.
-- An operator's body is **addressed rather than carried inline**: the pattern goes to the CAS and
+- An operator's body is addressed rather than carried inline: the pattern goes to the CAS and
   the artifact row keeps `content_ref = cas/<sha256>`. Every *use* of an operator is likewise a
   reference — a typed `operator` edge, or an `operator_id` in a workflow step.
 
 Transform can be represented either as:
-- an **executable operator** (an external or internal process that maps inputs → outputs given context), or
-- a **workflow** (a graph/sequence that composes multiple operators).
+- an executable operator (an external or internal process that maps inputs → outputs given context), or
+- a workflow (a graph/sequence that composes multiple operators).
 
 In both cases, Transform is about "how we compute":
 - gathers Resources,
@@ -110,17 +109,17 @@ In both cases, Transform is about "how we compute":
 
 The triangle is a practical completeness model.
 
-- If you have **Content + Context**, you can *predict Transform*:
+- If you have Content + Context, you can *predict Transform*:
   - "Given this decision + its sources, what verification or extraction workflow should we run next?"
 
-- If you have **Content + Transform**, you can *predict Context*:
+- If you have Content + Transform, you can *predict Context*:
   - "This output came from a Jira extractor workflow; classify it as `action` and attach source pointers."
 
-- If you have **Context + Transform**, you can *predict Content*:
+- If you have Context + Transform, you can *predict Content*:
   - "This is a 'meeting intel' transform; produce the expected artifacts (agenda, decisions, actions)."
 
 Important practical nuance:
-- Prediction is **suggestion**, not silent mutation.
+- Prediction is suggestion, not silent mutation.
 - Agience should not overwrite authored content as a side-effect of inference.
 
 ### 2.3 Recommended completeness levels (operational)
@@ -140,15 +139,15 @@ This avoids edge cases where Transform-first artifacts exist (templates/workflow
 
 Agience relies on this invariant:
 
-- **Everything is an artifact** at the data layer. Containers are artifacts too — a workspace, a
+- Everything is an artifact at the data layer. Containers are artifacts too — a workspace, a
   collection and a context are roles an artifact plays, discriminated by `content_type`.
-- **Everything is a card** at the UI layer (cards display artifacts to humans).
-- Behavior is driven by **content type** and a type registry. `content_type` is a field on the
+- At the UI layer, every artifact is shown through its view, which presents it to a person.
+- Behaviour is driven by content type and a type registry. `content_type` is a field on the
   artifact and is mirrored into `context.content_type` when the artifact is created. A type
   definition is itself an artifact (`application/vnd.agience.type+json`); servers self-register
   the types they own, and Mantle persists them so a restart needs no round trip back. Each
   definition carries a `context_schema`, an `operations` map (with `requires_grant` and a
-  `dispatch` block), and a `ui` block naming the viewer, modes and tile styling the cards use.
+  `dispatch` block), and a `ui` block naming the viewer, modes and tile styling its views use.
 
 The Information Triangle slots into this:
 
@@ -168,7 +167,7 @@ Design rule:
 
 ## 4) Transform as Operator + Workflow (making it concrete)
 
-"Transform" becomes implementation-friendly when we treat **Operator** as the core primitive, and treat **Workflow** as one common way an operator is defined (decomposed) or invoked.
+"Transform" becomes implementation-friendly when we treat Operator as the core primitive, and treat Workflow as one common way an operator is defined (decomposed) or invoked.
 
 High-level model:
 
@@ -186,7 +185,7 @@ $$
 $$
 
 Key rule:
-- **Connections to an operator are first-class** (bindings/wiring are explicit data).
+- Connections to an operator are first-class (bindings/wiring are explicit data).
 
 The schema is concrete. An operator definition carries `id` (namespaced `op.*`), `content_type`,
 `offer` (the transformation it advertises), `needs` (capability kinds it requires), the pattern
@@ -212,17 +211,17 @@ tool, a secret, another operator), or a literal.
 - A directed graph of Steps.
 - Has inputs (Information references) and outputs (new Information).
 
-In this model, a workflow is an operator whose implementation is **decomposed into steps**.
+In this model, a workflow is an operator whose implementation is decomposed into steps.
 
 **Step**
 - One of:
-  - **Tool call** (MCP tool invocation)
-  - **Resource fetch** (MCP resource read/import)
-  - **LLM transform** (prompted transform; ideally represented as a tool)
-  - **Human action** (approval/edit/labeling)
+  - Tool call (MCP tool invocation)
+  - Resource fetch (MCP resource read/import)
+  - LLM transform (prompted transform; ideally represented as a tool)
+  - Human action (approval/edit/labelling)
 
 Recommended unification:
-- Treat each Step as an **Operator invocation** plus optional wiring (Connection/Host selection).
+- Treat each Step as an Operator invocation plus optional wiring (Connection/Host selection).
 
 A workflow step names the operator it invokes (`operator_id`), with a `name`, a `key` and its
 `arguments`, and an optional `condition` evaluated against the run's state. A step is invoked
@@ -276,15 +275,15 @@ failed run's item carries the routine itself, so approving reruns it. Anything t
 where the item goes raises one (Lumen's `raise_item`, a workflow step calling it, a timer).
 
 **Result**
-- Always produces **Information artifacts** (0..n output artifacts).
+- Always produces Information artifacts (0..n output artifacts).
 
 Design rule (spec):
-- The **resulting artifact *is* the audit record**.
+- The resulting artifact *is* the audit record.
 - The output artifact's `content` is the result payload.
 - The output artifact's `context` records inputs + operator identity + bindings + provenance links (including linkage to the calling information).
 
-What the runner does today is narrower than that rule. Progress is written to a separate **state
-artifact** whose context is patched with `status`, `current_step`, `step_index` and `error` as the
+What the runner does today is narrower than that rule. Progress is written to a separate state
+artifact whose context is patched with `status`, `current_step`, `step_index` and `error` as the
 run proceeds; the dispatcher returns the tool's result and does not itself mint an output artifact.
 Tools that do produce a derived artifact write the linkage by hand — the PDF text extractor, for
 instance, stamps `context.derived_from` with the source artifact id, the transform name and the
@@ -324,9 +323,9 @@ Two layers are distinct:
 - **Connection**: the pipeline/wiring that defines *how invocations are routed/executed* — credential projection, transport, host/server selection
 
 In practice, a workflow step references:
-- an **Operator/Tool** (algorithm surface)
-- a **Connection** (routing/credential projection)
-- a **Host/Server** (execution location)
+- an Operator/Tool (algorithm surface)
+- a Connection (routing/credential projection)
+- a Host/Server (execution location)
 
 ---
 
@@ -423,7 +422,7 @@ apart: one asks whether an artifact *declares* the role, the other whether it *a
 one, which the containers do — a workspace and a collection were context nodes before the
 vocabulary existed.
 
-Contexts nest by a typed `context` edge, walked by a bounded traversal. The walk **narrows**: it
+Contexts nest by a typed `context` edge, walked by a bounded traversal. The walk narrows: it
 takes a required authority universe and admits a node only if it is already in it, so a context
 edge can never manufacture reach. The writer half matches — an edge written with no propagate mask
 transmits nothing. Three things travel a context edge and they are three different operations:
@@ -443,7 +442,7 @@ anchor and credential.
 
 ### 6.1 Authority (authentication root)
 
-**Authority** is the root of trust for identities and policy claims.
+Authority is the root of trust for identities and policy claims.
 Stored as `application/vnd.agience.authority+json`.
 
 Practical responsibilities:
@@ -453,7 +452,7 @@ Practical responsibilities:
 
 ### 6.2 Person
 
-A **Person** is a human principal.
+A Person is a human principal.
 - authenticates via Authority
 - owns workspaces/collections, or participates via shares
 
@@ -462,9 +461,9 @@ platform-managed people directory; members reach only their own profile artifact
 
 ### 6.3 Agency / Agent
 
-An **Agency** is a grouping of Agents (organizationally or functionally).
+An Agency is a grouping of Agents (organizationally or functionally).
 
-An **Agent** is a principal capable of producing or transforming Information.
+An Agent is a principal capable of producing or transforming Information.
 
 Recommended decomposition:
 - Agent = (Identity) + (Allowed Tools/Resources) + (Knowledge/Memory) + (Allowed Hosts)
@@ -479,7 +478,7 @@ a `derived_from` link to the sources.
 
 ### 6.4 Host (execution environment)
 
-A **Host** is where computation runs.
+A Host is where computation runs.
 Examples:
 - backend server runtime
 - desktop host companion
@@ -490,7 +489,7 @@ Host controls:
 - secrets availability
 - network egress policy
 
-These are expressed as **capability kinds** — a small versioned vocabulary a host signs into a
+These are expressed as capability kinds — a small versioned vocabulary a host signs into a
 manifest, naming what its hardware can physically do *and* enforce as a sandbox edge. The lexicon
 covers filesystem (`fs.read`, `fs.write`), network (`net.get` is a distinct kind from
 `net.request` on purpose, so read-only egress can be granted without write-capable egress),
@@ -503,7 +502,7 @@ grant on the resource.
 
 ### 6.5 Server (MCP server)
 
-A **Server** is an MCP server: a code package that provides tools/resources.
+A Server is an MCP server: a code package that provides tools/resources.
 Stored as `application/vnd.agience.mcp-server+json`.
 
 Server identity matters for auditing which code produced which result; the access log records
@@ -519,7 +518,7 @@ personas populate when they register themselves and push their types.
 
 ### 6.6 Tool
 
-A **Tool** is a callable algorithm surface.
+A Tool is a callable algorithm surface.
 
 Tools:
 - accept input arguments
@@ -533,7 +532,7 @@ server declares it, and the `input_schema`, all three immutable; user-authored `
 
 ### 6.7 Resource
 
-A **Resource** is a readable thing: values, references, sources.
+A Resource is a readable thing: values, references, sources.
 
 Two resource sources are live:
 - MCP resource catalogs
@@ -553,7 +552,7 @@ When imported, resources become reference artifacts or content artifacts.
 
 ### 6.8 Knowledge
 
-To avoid "two parallel universes", treat **Knowledge** as a specialization of Information.
+To avoid "two parallel universes", treat Knowledge as a specialization of Information.
 
 Recommended: a "Knowledge artifact" (or a collection of artifacts) whose content/context describes:
 - tools
@@ -570,16 +569,16 @@ four as its own artifact type — tool, resource, authorizer/LLM connection, and
 
 ### 6.9 Connection
 
-A **Connection** is the pipeline/wiring layer:
+A Connection is the pipeline/wiring layer:
 - routes tool calls to servers/hosts
 - projects credentials just-in-time
 - can enforce policy constraints (scopes, rate limits, audit)
 
-Two halves of this exist under their own names. Credential projection is an **authorizer** artifact
+Two halves of this exist under their own names. Credential projection is an authorizer artifact
 (`application/vnd.agience.authorizer+json`): provider config as its content, references to the
 credential artifacts holding the client secret and refresh token, and a typed `authorizer` edge
 from the operator that uses it — resolved at invoke time by `@relationship.authorizer`, so the
-secret is never copied into the operator. Model access is an **LLM connection** artifact
+secret is never copied into the operator. Model access is an LLM connection artifact
 (`application/vnd.agience.llm-connection+json`), carrying `provider`, `model`, `endpoint`,
 `credentials_ref`, `rate_limits`, `tier` and `capabilities`. Routing is the gateway's topology map
 (§6.5). There is no single Connection type spanning all three.
@@ -596,9 +595,7 @@ These are credential primitives.
   and the light cone decides who may read it — no second store, no second authorization path. Its
   `context` (provider, kind, label) is sealed with the content, like every other field.
 - **Key**: outbound credential given to a client — a JWT access token, or a raw grant-key token
-  prefixed `agk_`. The older `agc_` API keys are retired: a token presenting that prefix is
-  refused by name, so a stale key reads as a decommissioned credential rather than a malformed
-  one.
+  prefixed `agk_`. A token with the `agc_` prefix is refused by name.
 - **Grant**: the permission bundle. A grant links a principal to a resource with CRUDEASIO
   permissions — Create, Read, Update, Delete, Evict (remove from a container), Add (intake into a
   container), Share, Invoke, Admin. A grant key is an ordinary grant whose grantee is
@@ -620,7 +617,7 @@ The model sharpens the artifact taxonomy into four groups:
 - Represent a browsable universe; opening triggers a live query.
 - Examples: Resources, Tools, Prompts, Collections.
 - A type definition marks these with `is_container`, and carries the browse modes (tree, grid,
-  list) and the default and maximum depth the card should expand to.
+  list) and the default and maximum depth its view should expand to.
 
 ### 7.2 Reference artifacts
 - Stable pointers to external truth.
@@ -637,10 +634,10 @@ The model sharpens the artifact taxonomy into four groups:
   baseline provenance it carries is the one described in §5.2.
 
 ### 7.4 Execution artifacts
-- Workflow definitions (Operator artifacts) and **execution provenance embedded into output artifacts**.
+- Workflow definitions (Operator artifacts) and execution provenance embedded into output artifacts.
 - Make "chat-like" interactions a first-class, repeatable tool pattern by always producing new information with inspectable context.
 - Operator and transform artifacts are built. Embedded execution provenance is the part that is
-  per-tool rather than uniform (§4.2). A related mechanism does ship: a **describer** — an
+  per-tool rather than uniform (§4.2). A related mechanism does ship: a describer — an
   enrichment tool declared on a content type and fired after a change, running under a bounded
   delegation rooted in the platform operator rather than impersonating the change's actor, and
   deduplicated so the enrichment write does not re-trigger itself.
@@ -680,7 +677,7 @@ Already true today:
 - Artifacts store `content` and `context`; where a content tier is mounted, the body moves to the
   CAS and the row keeps the address. With no tier reachable the body stays inline, so an
   air-gapped node still works.
-- Content types drive UI behavior, through a registry of type-definition artifacts that servers
+- Content types drive UI behaviour, through a registry of type-definition artifacts that servers
   self-register.
 - Operators are artifacts, with a versioned schema, a spec hash, a capability contract, and an
   invoke operation whose argument bindings resolve from the request, the document and typed edges.
@@ -697,7 +694,7 @@ Gaps / follow-ups the model implies:
 - A receipt format for validation under policy.
 - The access gate walking the context lattice, so a context edge is a real unit of sharing.
 - A resource-provider registry, if the store's own collections are to be offered as a source the
-  way an MCP catalog is.
+  way an MCP catalogue is.
 
 The vocabulary is a target; implementation can be phased.
 

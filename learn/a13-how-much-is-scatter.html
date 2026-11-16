@@ -189,7 +189,7 @@ table.tab td.hit,table.tab th.hit{color:var(--amber)}
 table.tab td.dim{opacity:0.62}
 </style><section class="slide on" data-act="scatter">
 <h1>How Much of This Is Scatter?</h1>
-<p class="lede">Unit <strong>A11</strong> gives three tests a reader runs by hand to find out what a
+<p class="lede">Unit A11 gives three tests a reader runs by hand to find out what a
 number is measuring. This unit is the same question answered by the instrument, on every read, for
 nothing.</p>
 <p><strong>Why it costs nothing.</strong> The decay is a sum over the channels' own
@@ -198,8 +198,8 @@ is the read's uncertainty, and it is already in the record. Nothing is assumed a
 nothing is removed.</p>
 <p class="formula">noise share &nbsp;&mdash;&nbsp; how much of the decay is the channels
 disagreeing<br>tail share &nbsp;&mdash;&nbsp; how much of it is decay away from zero lag</p>
-<p>The condition to read them by is the library's own: <strong>when the noise share approaches the
-tail share, the width away from zero lag is scatter</strong>, and the resolution built on it reads a
+<p>The condition to read them by is the library's own: when the noise share approaches the
+tail share, the width away from zero lag is scatter, and the resolution built on it reads a
 longer correlation than the record supports.</p>
 <p>The instrument publishes both shares together as <code>decay_scatter</code>, alongside the
 channel count they were measured across.</p>
@@ -215,19 +215,19 @@ told anything about either.</p>
 
 <section class="slide" data-act="scatter">
 <h2>Seven records, sorted by how much is scatter</h2>
-<p>The last two columns are units <strong>B5</strong> and <strong>A4</strong>, so all three reads
+<p>The last two columns are units B5 and A4, so all three reads
 can be compared on one row:</p>
 <table class="tab"><thead><tr><th>record</th><th>noise share</th><th>tail share</th>
 <th>noise &divide; tail</th><th>spots</th><th>z</th></tr></thead><tbody>
 <tr><td>the terrain grid</td><td>0.0021</td><td>0.9308</td><td class="hit"><strong>0.0023</strong></td><td>66.77</td><td>+43.390</td></tr><tr><td>the EEG read as 8 columns</td><td>0.0674</td><td>0.5488</td><td class="hit"><strong>0.1229</strong></td><td>10.81</td><td>+19.543</td></tr><tr><td>the EEG</td><td>0.1766</td><td>0.7442</td><td class="hit"><strong>0.2373</strong></td><td>23.74</td><td>+41.287</td></tr><tr><td>the market's monthly changes</td><td>0.0948</td><td>0.1124</td><td class="hit"><strong>0.8437</strong></td><td>2.06</td><td>+0.127</td></tr><tr><td>noise, seed 4, 70&times;8</td><td>0.0609</td><td>0.0691</td><td class="hit"><strong>0.8818</strong></td><td>1.61</td><td>-0.357</td></tr><tr class="hi"><td>the market's prices</td><td>0.8198</td><td>0.9021</td><td class="hit"><strong>0.9088</strong></td><td>29.75</td><td>+9.304</td></tr><tr><td>noise, seed 3, 800&times;4</td><td>0.1034</td><td>0.1044</td><td class="hit"><strong>0.9906</strong></td><td>2.56</td><td>-0.547</td></tr>
 </tbody></table>
 <p>The top three are records whose decay the read resolves. The bottom four are records where the
-noise share has caught up with the tail, and <strong>three of those four are noise or the market's
-monthly changes</strong>, which this course has always put with the noise.</p>
-<p class="warn">The fourth is <strong>the market's prices</strong>, and that row is this unit's
-finding. It reads <strong>+9.304</strong> on the ordered axis, which is order. Unit
-<strong>B5</strong> gives it <strong>29.75</strong> resolvable spots &mdash; the second-highest count
-in this course, above the EEG's <strong>23.74</strong>. And <strong>91%</strong> of the decay
+noise share has caught up with the tail, and three of those four are noise or the market's
+monthly changes, which this course has always put with the noise.</p>
+<p class="warn">The fourth is the market's prices, and that row is this unit's
+finding. It reads +9.304 on the ordered axis, which is order. Unit
+B5 gives it 29.75 resolvable spots &mdash; the second-highest count
+in this course, above the EEG's 23.74. And 91% of the decay
 that count rests on is the channels disagreeing with each other.</p>
 <p class="note cool">Every number in that row is correct arithmetic and repeats on every run. The
 spot count is real; what it measures is a decay the record cannot support. That is the whole
@@ -242,16 +242,16 @@ scatter ratio:</p>
 </tr></thead><tbody>
 <tr class="hi"><td>1</td><td>71</td><td class="hit">0.9088</td></tr><tr><td>2</td><td>35</td><td class="hit">0.6978  &middot;  1.0646</td></tr><tr><td>4</td><td>17</td><td class="hit">1.2573  &middot;  1.3934  &middot;  0.8641  &middot;  1.3929</td></tr>
 </tbody></table>
-<p><strong>It gets worse.</strong> On all 71 rows the ratio is <strong>0.9088</strong>; on segments of
-17 it reaches <strong>1.3934</strong>. A read given less record reports more scatter, which is the
+<p><strong>It gets worse.</strong> On all 71 rows the ratio is 0.9088; on segments of
+17 it reaches 1.3934. A read given less record reports more scatter, which is the
 behaviour of a read running out of evidence.</p>
-<p>So the prices' row on the previous slide is a <strong>shortage of record</strong>, and the whole
+<p>So the prices' row on the previous slide is a shortage of record, and the whole
 record is 71 rows. There is no cut of this file at which the decay resolves &mdash; the file is the
 cut.</p>
-<p class="note">Which is worth stating exactly. The prices have order in them: unit <strong>A4</strong>
-finds it, and unit <strong>A3</strong> explains it as a price series moving in small steps, so
-neighbouring rows sit close together. That order is real. <strong>The resolution built on the
-decay is what 71 rows cannot support</strong>, and those are two different claims about one
+<p class="note">Which is worth stating exactly. The prices have order in them: unit A4
+finds it, and unit A3 explains it as a price series moving in small steps, so
+neighbouring rows sit close together. That order is real. The resolution built on the
+decay is what 71 rows cannot support, and those are two different claims about one
 record.</p>
 </section>
 
@@ -269,7 +269,7 @@ record.</p>
 <li><strong>The uncertainty was already in the record.</strong> The channels are repeats of one
 measurement, so their disagreement is the read's error bar. It costs no extra data and no
 assumption about what the noise looks like.</li>
-<li><strong>It sorts the seven records the way the course does</strong>, and then adds one. The
+<li>It sorts the seven records the way the course does, and then adds one. The
 three with resolved decay are the terrain and the two readings of the EEG; the four where scatter
 has caught up are two noise draws, the market's changes &mdash; and the prices.</li>
 <li><strong>The prices are the finding.</strong> Ordered by A4, second-most-resolved by B5, and
@@ -279,7 +279,7 @@ which is what a shortage looks like from the inside.</li>
 </ul>
 <p class="note">What this read establishes is how much of one number is the record's own scatter.
 Whether a resolution built on that number should be quoted is a decision about the study, and
-this measurement is one input to it. Unit <strong>A11</strong> is where the same question gets
+this measurement is one input to it. Unit A11 is where the same question gets
 asked of reads that publish no such share.</p>
 </section>
 

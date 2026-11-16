@@ -1,6 +1,6 @@
 # 12 — A shared map from a crowd at a live event
 
-**For:** organisers and spectators of an event spread over distance — a marathon, a regatta, a
+For: organisers and spectators of an event spread over distance — a marathon, a regatta, a
 cycling race — where no single camera sees everything.
 
 ## The story
@@ -22,7 +22,7 @@ Collections, grants (including write-only shares), stream ingestion.
 
 ## To build
 
-- **Transcription** and media placement.
+- Transcription and media placement.
 - Reconciling what the crowd reports about one place: an operator over media and free text (Lumen's
   `reconcile` compares stated `Label: value` facts only).
 - The map view.

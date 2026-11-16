@@ -189,16 +189,16 @@ table.tab td.hit,table.tab th.hit{color:var(--amber)}
 table.tab td.dim{opacity:0.62}
 </style><section class="slide on" data-act="more">
 <h1>More Than One Change</h1>
-<p class="lede">Unit <strong>A19</strong> finds where a record changed by scanning split points and
-taking the first jump. Its closing slide names the limit: <strong>a record with two changes is not
-something it measures.</strong> Here is that record.</p>
+<p class="lede">Unit A19 finds where a record changed by scanning split points and
+taking the first jump. Its closing slide names the limit: a record with two changes is not
+something it measures. Here is that record.</p>
 <p><strong>900 rows</strong>, decaying at <span class="mono">0.05</span> for 300 of them, then at
 <span class="mono">1.50</span> for 300, then at <span class="mono">0.05</span> again. Two changes,
-at rows <strong>300</strong> and <strong>600</strong>.</p>
+at rows 300 and 600.</p>
 <p>Run A19's scan on it. Every split point, the ratio between the parts each time:</p>
 <p class="formula">every ratio between 1.22 and 2.75 &nbsp;&middot;&nbsp;
-<strong>no jump anywhere</strong></p>
-<p class="warn">Not <em>less accurate</em> &mdash; <strong>nothing at all.</strong> The record reads
+no jump anywhere</p>
+<p class="warn">Not <em>less accurate</em> &mdash; nothing at all. The record reads
 exactly like one that never changed, and A19's rule has no answer to give: no split separates the
 two regimes, so no ratio trebles.</p>
 <p class="note cool">An empty answer is the useful failure here. A method that reported row 300 would
@@ -222,13 +222,13 @@ changed.</p>
 <p>The problem is in the shape of the question. <em>Split it in two and compare the parts</em>
 assumes the record has two parts. This one has three.</p>
 <p class="note cool">And the general case is worse: a record with any even number of changes is
-balanced this way. <strong>Changing and changing back looks exactly like never changing</strong>,
+balanced this way. Changing and changing back looks exactly like never changing,
 to any method that only ever cuts once.</p>
 </section>
 
 <section class="slide" data-act="more">
 <h2>Stop splitting. Slide.</h2>
-<p>Read a window of <strong>150 rows</strong>, step it <strong>75</strong> rows at a time, and look
+<p>Read a window of 150 rows, step it 75 rows at a time, and look
 at what each window says. Nothing is being compared to anything &mdash; each number is one reading
 of one stretch:</p>
 <table class="tab"><thead><tr><th>window at</th><th>0</th><th>75</th><th>150</th><th>225</th><th>300</th><th>375</th><th>450</th><th>525</th><th>600</th><th>675</th><th>750</th></tr></thead><tbody>
@@ -239,7 +239,7 @@ of one stretch:</p>
 lying wholly between rows 300 and 600 read 3.01, 2.39, 2.39, against 22.74 and above for every window that does
 not &mdash; including the one starting at 525, which straddles the second change and reads with the
 slow stretch because half of it is slow.</p>
-<p>So the windows say where both changes <strong>are</strong> &mdash; the reading drops at the
+<p>So the windows say where both changes are &mdash; the reading drops at the
 first and comes back at the second, and a reader can point at the rows.</p>
 <p class="note cool">The record below it is the control: one decay rate throughout, and its windows
 sit between 6.94 and 12.34. Nothing to point at, which is correct.</p>
@@ -251,19 +251,19 @@ sit between 6.94 and 12.34. Nothing to point at, which is correct.</p>
 <table class="tab"><thead><tr><th>record</th><th>window spread</th><th></th></tr></thead><tbody>
 <tr><td>a record decaying at 0.30</td><td class="hit"><strong>2.0 to 2.5</strong></td><td>one thing</td></tr><tr><td>a record decaying at 0.05</td><td class="hit"><strong>1.8 to 2.6</strong></td><td>one thing</td></tr><tr><td>a record decaying at 1.50</td><td class="hit"><strong>1.3 to 1.6</strong></td><td>one thing</td></tr><tr class="hi"><td>slow, fast, slow again</td><td class="hit"><strong>15.6 to 23.1</strong></td><td><strong>three stretches</strong></td></tr>
 </tbody></table>
-<p>Built records that never change stay under <strong>2.6</strong>. The one with two changes runs
-<strong>15.6 to 23.1</strong>.</p>
+<p>Built records that never change stay under 2.6. The one with two changes runs
+15.6 to 23.1.</p>
 <p class="warn">And here is the complication, which belongs on the slide. Real records vary more
 than built ones:</p>
 <table class="tab"><thead><tr><th>record</th><th>window spread</th><th></th></tr></thead><tbody>
 <tr><td>the EEG</td><td class="hit"><strong>4.39</strong></td><td>one thing</td></tr><tr><td>the terrain grid</td><td class="hit"><strong>1.53</strong></td><td>one thing</td></tr>
 </tbody></table>
 <p><strong>The EEG spreads by 4.39</strong> &mdash; wider than any stationary record this unit
-built, and it has no changes in it. So the margin this table really offers is <strong>4.39 against
-15.6</strong>, not 2.6 against 15.6.</p>
+built, and it has no changes in it. So the margin this table really offers is 4.39 against
+15.6, not 2.6 against 15.6.</p>
 <p class="note">A line drawn from built records alone would have been drawn at about three, and the
-EEG would have crossed it. <strong>Draw it against the noisiest record you actually expect</strong>
-&mdash; which is unit <strong>A16</strong>'s instruction in a different costume.</p>
+EEG would have crossed it. Draw it against the noisiest record you actually expect
+&mdash; which is unit A16's instruction in a different costume.</p>
 </section>
 
 <section class="slide" data-act="more">
@@ -279,7 +279,7 @@ reading of 150 rows, not 900. Detail below what 150 rows can carry is gone befor
 starts.</li>
 <li><strong>The window length is a choice.</strong> 150 rows and a step of 75 were picked so no
 stretch goes unlooked-at. A different length gives different numbers, and unit
-<strong>A11</strong>'s first test is what to do about that.</li>
+A11's first test is what to do about that.</li>
 </ul>
 <p class="formula">A18: is it two things? &nbsp;&rarr;&nbsp; A19: where do they meet?
 &nbsp;&rarr;&nbsp; A20: what if there are three?</p>

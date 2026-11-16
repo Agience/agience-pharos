@@ -26,9 +26,9 @@ The procedure is conceptually simple. Chop the series into windows of length *n*
 
 The slope tells you which regime you are in:
 
-- **H > 0.5 — persistent.** Above-average stretches tend to be followed by more of the same. Forecasts lean in the direction of recent behavior.
-- **H < 0.5 — antipersistent.** Moves tend to reverse. Forecasts lean against recent behavior.
-- **H ≈ 0.5 — white noise.** There is no linear predictability. The best forecast is zero, and no amount of modeling sophistication changes that.
+- H > 0.5 — persistent. Above-average stretches tend to be followed by more of the same. Forecasts lean in the direction of recent behaviour.
+- H < 0.5 — antipersistent. Moves tend to reverse. Forecasts lean against recent behaviour.
+- H ≈ 0.5 — white noise. There is no linear predictability. The best forecast is zero, and no amount of modelling sophistication changes that.
 
 One diagnostic is worth running before you commit to a single H: check whether the scaling exponent varies with the moment order, using multifractal DFA. If it does, the series is multifractal, and a single-exponent model will fit the body of the distribution while badly misestimating the tails — which is usually where the consequential events live.
 

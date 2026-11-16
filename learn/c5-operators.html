@@ -196,7 +196,7 @@ ul.pieces{line-height:1.85}
 <p class="lede">Unit C4 covered what a system should forget. This covers what it does with what it
 keeps &mdash; and answers the question the whole curriculum has been circling.</p>
 <p>Nothing in this construction contains a trained model. Not a small one, not one behind an API.
-So when it has to continue a sentence, <strong>what exactly happens?</strong></p>
+So when it has to continue a sentence, what exactly happens?</p>
 <p class="note">The answer uses the reads from units A3, A5 and C4, and one formula that decides how
 far it is allowed to go.</p>
 </section>
@@ -213,14 +213,14 @@ in the operator layer, read from the syntax tree.</p>
 <tr><td class="hit">files that could not be parsed</td><td class="hit">0</td></tr>
 <tr><td class="hit">imports of any model library</td><td class="hit">none</td></tr>
 </tbody></table>
-<p>Zero, across <strong>118</strong> files. The list searched for covers every major provider and
+<p>Zero, across 118 files. The list searched for covers every major provider and
 every local-inference package.</p>
 <p class="warn">The third row matters as much as the fourth. A sweep that cannot read a file and
-says nothing has found <em>&ldquo;no imports&rdquo;</em> in a file it never opened. <strong>&ldquo;0
-found&rdquo; and &ldquo;0 found, some files unreadable&rdquo; are different claims</strong>, and only
+says nothing has found <em>&ldquo;no imports&rdquo;</em> in a file it never opened. &ldquo;0
+found&rdquo; and &ldquo;0 found, some files unreadable&rdquo; are different claims, and only
 one of them is evidence.</p>
-<p class="note">Those four counts are a reading of a live tree, <strong>as at 2026-08-30 12:56</strong>. Other
-sessions add files to it, so the numbers move, and the audit reports that movement as drift. <strong>The zero does not move</strong> &mdash; that one is asserted at every
+<p class="note">Those four counts are a reading of a live tree, as at 2026-08-30 12:56. Other
+sessions add files to it, so the numbers move, and the audit reports that movement as drift. The zero does not move &mdash; that one is asserted at every
 reading, because it is the claim, and the counts are only its denominator.</p>
 </section>
 
@@ -236,7 +236,7 @@ operator was handed its own final state and asked to carry on for as long as it 
 <p><strong>Every one stops exactly where it said it would.</strong> There is no argument that makes
 the roll go further. A caller who wants more has to go back and fit again on more record.</p>
 <p>That row of noise is one stream, though, and &ldquo;produces nothing&rdquo; is a claim about what
-noise <em>does</em>. So the same thing was asked of <strong>1000</strong> of them, and the answer
+noise <em>does</em>. So the same thing was asked of 1000 of them, and the answer
 splits cleanly into a law and a rate:</p>
 <table class="tab"><thead><tr><th>over 1000 noise streams</th><th></th></tr></thead><tbody>
 <tr class="hi"><td>steps produced = horizon announced</td><td><strong>1000 of 1000</strong></td></tr>
@@ -245,14 +245,14 @@ splits cleanly into a law and a rate:</p>
 <tr><td>announced one anyway</td><td>41 &mdash; of at most 3 step(s), at contrast 1.0008 to 1.1803</td></tr>
 </tbody></table>
 <p class="note cool">Read those four rows in order, because they are not saying the same thing.
-<strong>The limit is kept without exception</strong> &mdash; every one of the 1000, including the 41
-streams that did resolve something. That is the invariant, and it is a law. <strong>Having nothing
-to say is a rate</strong>: noise is silent 959 times in 1000, and on the rest it clears the floor by a
+The limit is kept without exception &mdash; every one of the 1000, including the 41
+streams that did resolve something. That is the invariant, and it is a law. Having nothing
+to say is a rate: noise is silent 959 times in 1000, and on the rest it clears the floor by a
 hair &mdash; contrast just over 1 &mdash; announces a horizon of a step or three, and then stops
 there exactly as it said.</p>
 <p class="warn">Which is why the invariant is the one to lean on. &ldquo;Noise says nothing&rdquo;
-is a tendency and it is a strong one; <strong>&ldquo;nothing exceeds what it announced&rdquo; held
-on every stream tried</strong>, and that is the property a caller can actually rely on.</p>
+is a tendency and it is a strong one; &ldquo;nothing exceeds what it announced&rdquo; held
+on every stream tried, and that is the property a caller can actually rely on.</p>
 <p class="warn">This is the difference between an instrument that <em>reports</em> a limit and one
 that <em>keeps</em> it. A generator whose stopping point is a configured length will produce text
 past the point it is reading anything, and nothing in the output says which side of the line a
@@ -286,8 +286,8 @@ structure, arrows reversed &mdash; which is why one structure can do both.</p>
 <p>Rolling a fitted operator forward is prediction, and prediction degrades. One step is safe;
 a thousand is fantasy. So <em>where does it stop?</em></p>
 <p>Not at a length anyone picked. The operator answers it, from two numbers it already reports:
-how far its signal stands above its own noise (<strong>contrast</strong>), and how fast a step
-shrinks (<strong>margin</strong>, written <em>m</em>).</p>
+how far its signal stands above its own noise (contrast), and how fast a step
+shrinks (margin, written <em>m</em>).</p>
 <p class="formula">l &nbsp;=&nbsp; ceiling( ln(contrast) &divide; &minus;ln(m) )</p>
 <p><strong>ln</strong> is the natural logarithm. The formula asks: <em>how many times can you
 multiply by m before the prediction has shrunk below its own noise?</em> Past that point the
@@ -295,7 +295,7 @@ prediction is smaller than the uncertainty around it, and continuing would be in
 <svg class="fig-bars" viewBox="0 0 525 162" width="525" height="162" role="img" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block"><text x="8.0" y="14.0" font-family="'Libre Franklin',system-ui,sans-serif" font-size="12.5" font-weight="600" fill="var(--ink,#1b1d22)" text-anchor="start">how many steps the operator may be rolled</text><rect x="126.8" y="28" width="336.2" height="17" fill="var(--amber,#a5620c)" opacity="1.0"/><text x="118.8" y="41.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="end">one slow rate</text><text x="469.0" y="41.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="start" opacity="0.9">15</text><rect x="126.8" y="54" width="179.3" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="118.8" y="67.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">one middling rate</text><text x="469.0" y="67.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">8</text><rect x="126.8" y="80" width="67.2" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="118.8" y="93.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">one fast rate</text><text x="469.0" y="93.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">3</text><rect x="126.8" y="106" width="201.7" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="118.8" y="119.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">two rates at once</text><text x="469.0" y="119.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">9</text><rect x="126.8" y="132" width="89.7" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="118.8" y="145.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">one very slow rate</text><text x="469.0" y="145.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">4</text></svg>
 <table class="tab"><thead><tr><th>planted stream</th><th>contrast</th><th>m</th>
 <th>by hand</th><th>library</th><th>agree</th></tr></thead><tbody><tr><td>one slow rate</td><td>8.6341</td><td>0.8622</td><td>15</td><td class='hit'>15</td><td>yes</td></tr><tr><td>one middling rate</td><td>8.6341</td><td>0.7600</td><td>8</td><td class='hit'>8</td><td>yes</td></tr><tr><td>one fast rate</td><td>8.6341</td><td>0.4706</td><td>3</td><td class='hit'>3</td><td>yes</td></tr><tr><td>two rates at once</td><td>8.6341</td><td>0.7833</td><td>9</td><td class='hit'>9</td><td>yes</td></tr><tr><td>one very slow rate</td><td>8.6341</td><td>0.5804</td><td>4</td><td class='hit'>4</td><td>yes</td></tr></tbody></table>
-<p class="warn">Note the last row. A <em>slower</em> planted decay gets a <strong>shorter</strong>
+<p class="warn">Note the last row. A <em>slower</em> planted decay gets a shorter
 horizon &mdash; 4 steps against 15. The horizon is set by the <em>fitted</em> operator's margin,
 which is what the reading has to work with, and the planted rate is not visible to it.</p>
 </section>
@@ -313,8 +313,8 @@ width &mdash; and ask it to carry on:</p>
 <p>No horizon, and a sentence saying why. Not a horizon of 1. Not a shrug and a best guess.</p>
 <p class="warn">That exact zero turns up wherever a read is asked a question its record cannot
 answer &mdash; redundancy in A5, coupling strength in A6, the attenuation constant in B3, silence in
-B2, a screen that never forgets in C4, and here a generator with nothing to say. <strong>They are
-not all the same kind of zero</strong>, and unit B3 lays the difference out: some are properties of
+B2, a screen that never forgets in C4, and here a generator with nothing to say. They are
+not all the same kind of zero, and unit B3 lays the difference out: some are properties of
 a particular record, some are rates measured over a population, and some held on every draw tried.
 This one is a rate, and the next slide measures it.</p>
 <p class="note">Which is the whole reason a construction with no model can be trusted to speak at
@@ -336,7 +336,7 @@ announced, and the stream with no structure produced none.</li>
 numbers, it agrees with the library on every case tested &mdash; 5 of 5.</li>
 <li><strong>No structure means no output</strong>, with a reason attached.</li>
 </ul>
-<p>What makes the generation trustworthy is the <strong>horizon</strong>. The operator reports its own
+<p>What makes the generation trustworthy is the horizon. The operator reports its own
 margin, the margin says how far it can be rolled before the signal is spent, and the sequence stops
 there &mdash; at a length the operator derived. A generator that runs past its horizon is still
 producing text, and it has stopped reading.</p>

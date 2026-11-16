@@ -1,6 +1,6 @@
 # 16 — Your data is reachable by you and those you grant, no one else
 
-**For:** teams whose material cannot leave their control — operational plans, budgets, internal
+For: teams whose material cannot leave their control — operational plans, budgets, internal
 assessments — and who have been told a hosted tool is the only way to search it.
 
 ## The story

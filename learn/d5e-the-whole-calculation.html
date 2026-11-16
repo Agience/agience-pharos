@@ -192,9 +192,9 @@ table.tab td.typ{font-family:"IBM Plex Mono",monospace; font-size:13.5px}
 <p class="lede">Eight lines, from a cube to a positive number. Each line is one operation on the
 line above it, and every value is printed to the places the next line uses &mdash; so a reader
 working down this deck with a calculator gets the printed answer.</p>
-<p class="note">The symbols here, said aloud: <strong>&kappa;</strong> is <em>kappa</em>, the floor; <strong>&mu;</strong> is <em>mu</em>, the cost; <strong>&Delta;</strong> is <em>delta</em>, the gap; <strong>&theta;</strong> is <em>theta</em>, an angle. <span class="mono">&ge;</span> is <em>greater than or equal</em> and <span class="mono">&le;</span> is <em>less than or equal</em>.</p>
+<p class="note">The symbols here, said aloud: &kappa; is <em>kappa</em>, the floor; &mu; is <em>mu</em>, the cost; &Delta; is <em>delta</em>, the gap; &theta; is <em>theta</em>, an angle. <span class="mono">&ge;</span> is <em>greater than or equal</em> and <span class="mono">&le;</span> is <em>less than or equal</em>.</p>
 <p class="formula">&Delta; &nbsp;&ge;&nbsp; &kappa;<sub>0</sub> &minus; &mu; &nbsp;=&nbsp;
-0.274653 &minus; 0.124204 &nbsp;=&nbsp; <strong>0.150449</strong></p>
+0.274653 &minus; 0.124204 &nbsp;=&nbsp; 0.150449</p>
 <p>That is the destination. Units D5a to D5d established each piece; this unit runs them in order,
 end to end, with nothing carried in from outside.</p>
 <table class="tab"><thead><tr><th>line</th><th>what it says</th><th>where it was established</th>
@@ -210,7 +210,7 @@ own definition, so a change anywhere upstream moves the line that depends on it.
 
 <section class="slide" data-act="whole">
 <h2>Lines 1 to 3: count the surfaces</h2>
-<p>A <strong>vortex</strong> is a closed sheet made of square faces. Take the simplest family of
+<p>A vortex is a closed sheet made of square faces. Take the simplest family of
 them: solids built by stacking cubes, each cube touching the last face to face, always stepping in
 <span class="mono">+x</span>, <span class="mono">+y</span> or <span class="mono">+z</span>. The
 outside of such a solid is a closed sheet, so every one of them counts.</p>
@@ -228,7 +228,7 @@ by its <span class="mono">n&minus;1</span> steps, and each step is a free choice
 <tr class="hi"><td>1</td><td>6</td><td>1</td></tr><tr class="hi"><td>2</td><td>10</td><td>3</td></tr><tr><td>3</td><td>14</td><td>9</td></tr><tr><td>4</td><td>18</td><td>27</td></tr><tr><td>5</td><td>22</td><td>81</td></tr><tr><td>6</td><td>26</td><td>243</td></tr><tr><td>7</td><td>30</td><td>729</td></tr><tr><td>8</td><td>34</td><td>2,187</td></tr>
 </tbody></table>
 <p class="note cool">Two numbers come out of this table and they are the whole theorem:
-<strong>each cube adds four faces and carries three choices</strong>. Unit D5a enumerates the
+each cube adds four faces and carries three choices. Unit D5a enumerates the
 stacks face by face and checks that no two of them give the same sheet.</p>
 </section>
 
@@ -242,7 +242,7 @@ three evenly over the four:</p>
 <tr class="hi"><td><strong>line 4</strong> &mdash; share it over four faces</td>
 <td class="typ">1.098612 &divide; 4</td><td class="hit"><strong>0.274653</strong></td></tr>
 </tbody></table>
-<p><span class="mono">&kappa;<sub>0</sub> = 0.274653</span> is a <strong>rate</strong>: how fast the
+<p><span class="mono">&kappa;<sub>0</sub> = 0.274653</span> is a rate: how fast the
 number of sheets grows for every face of area. Physics writes growth as a rate because rates
 <em>add</em> along a path where factors <em>multiply</em>, and the natural logarithm is the tool
 that converts between the two.</p>
@@ -254,7 +254,7 @@ weight has to shrink by at least the same rate to stay outnumbered:</p>
 <tr><td>through the rate</td><td class="typ">e^(&minus;0.274653)</td><td>0.759836</td></tr>
 <tr><td>through the root, the same fact</td><td class="typ">3^(&minus;0.25)</td><td>0.759836</td></tr>
 </tbody></table>
-<p class="note">Both routes land on <strong>0.759836</strong>, because <span class="mono">&kappa;<sub>0</sub>
+<p class="note">Both routes land on 0.759836, because <span class="mono">&kappa;<sub>0</sub>
 = ln(3<sup>1/4</sup>)</span> and <span class="mono">e</span> undoes <span class="mono">ln</span>.
 Check it the third way if you like: four of them multiplied together,
 <span class="mono">0.759836 &times; 0.759836 &times; 0.759836 &times; 0.759836</span>, give
@@ -268,7 +268,7 @@ as a floor at every coupling at once.</p>
 <section class="slide" data-act="whole">
 <h2>Lines 6 and 7: what one plaquette costs</h2>
 <p>The other side of the inequality is <span class="mono">&mu;</span>, the cost of one face of
-vortex sheet. It comes from the <strong>aperture</strong>: a screen only resolves angles down to a
+vortex sheet. It comes from the aperture: a screen only resolves angles down to a
 finite step, and that step sets how far the field can turn between neighbouring points.</p>
 <p><strong>Line 6 &mdash; the aperture.</strong> A screen of side <span class="mono">L</span>
 resolves angles in steps of <span class="mono">2&pi;/(L+1)</span>. That is unit A9's finding in one
@@ -291,7 +291,7 @@ input <span class="mono">&lang;d&sup2;&rang; &le; 1</span>:</p>
 <p class="note">Every inequality in that chain points the same way: the cosine bound makes
 <span class="mono">&mu;</span> <em>larger</em>, and the uniform input
 <span class="mono">&lang;d&sup2;&rang; &le; 1</span> is far above the 0.014 to 0.16 the runtime
-read measures. So <strong>0.124204</strong> is the pessimistic cost, and the margin below it is the
+read measures. So 0.124204 is the pessimistic cost, and the margin below it is the
 pessimistic margin.</p>
 </section>
 
@@ -319,12 +319,12 @@ place the two meet.</p>
 
 <section class="slide" data-act="whole">
 <h2>The check: what the instrument measured</h2>
-<p>Line 8 is a <strong>bound</strong>: it says the gap is at least 0.150449. A bound earns its keep by
+<p>Line 8 is a bound: it says the gap is at least 0.150449. A bound earns its keep by
 being checked against a measurement of the same quantity, and unit D5c takes that measurement off
 real gauge configurations.</p>
 <p>The read returns one number &mdash; the fraction of a fluctuation that survives one step along
 the time axis, across the L&nbsp;=&nbsp;12&ndash;28 window:</p>
-<p class="formula">measured: &nbsp;<strong>0.3588</strong>&nbsp; survives each step</p>
+<p class="formula">measured: &nbsp;0.3588&nbsp; survives each step</p>
 <p>Multiply it by itself to walk down the axis. This is exactly the arithmetic unit B3 used for
 travel across a distance and unit A3 measured along an ordered axis:</p>
 <table class="tab"><thead><tr><th>steps</th><th>what is left</th></tr></thead><tbody>
@@ -338,13 +338,13 @@ travel across a distance and unit A3 measured along an ordered axis:</p>
 <tr class="hi"><td><strong>the measurement over the bound</strong></td><td class="typ">1.0250
 &divide; 0.150449</td><td class="hit"><strong>6.8&times;</strong></td></tr>
 </tbody></table>
-<p class="note cool">The measured rate is <strong>6.8 times</strong> the guaranteed one. Both are
+<p class="note cool">The measured rate is 6.8 times the guaranteed one. Both are
 positive, and the bound is the smaller &mdash; which is the direction a bound is built to err in.
 Two routes, one sign, and the route that proves less is the one the argument rests on.</p>
 </section>
 
 <section class="slide" data-act="whole">
-<h2>The eight lines, on one card</h2>
+<h2>The eight lines, in one view</h2>
 <table class="tab"><thead><tr><th>#</th><th>what it says</th><th class="typ">value</th>
 <th>kind</th></tr></thead><tbody>
 <tr><td>1</td><td>a cube has six faces</td><td class="typ">6</td><td>counting</td></tr>

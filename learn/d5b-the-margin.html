@@ -188,20 +188,20 @@ p.formula{font-family:"IBM Plex Mono",monospace; font-size:16px; color:var(--amb
 table.tab td.hit,table.tab th.hit{color:var(--amber)}
 </style><section class="slide on" data-act="margin">
 <h1>The Margin</h1>
-<p class="lede">Unit D5a fixed the floor by counting: <strong>&kappa;<sub>0</sub> = &frac14; ln 3 =
-0.274653</strong>, the same number at every coupling. This unit is the other side of the
+<p class="lede">Unit D5a fixed the floor by counting: &kappa;<sub>0</sub> = &frac14; ln 3 =
+0.274653, the same number at every coupling. This unit is the other side of the
 inequality.</p>
-<p class="note">The symbols here, said aloud: <strong>&kappa;</strong> is <em>kappa</em>, <strong>&mu;</strong> is <em>mu</em>, <strong>&beta;</strong> is <em>beta</em> and <strong>&theta;</strong> is <em>theta</em>, the angle a screen resolves. <span class="mono">&ge;</span> is <em>greater than or equal</em>, <span class="mono">&le;</span> is <em>less than or equal</em>, <span class="mono">&asymp;</span> is <em>approximately equal</em>, and <span class="mono">&infin;</span> is <em>infinity</em>.</p>
+<p class="note">The symbols here, said aloud: &kappa; is <em>kappa</em>, &mu; is <em>mu</em>, &beta; is <em>beta</em> and &theta; is <em>theta</em>, the angle a screen resolves. <span class="mono">&ge;</span> is <em>greater than or equal</em>, <span class="mono">&le;</span> is <em>less than or equal</em>, <span class="mono">&asymp;</span> is <em>approximately equal</em>, and <span class="mono">&infin;</span> is <em>infinity</em>.</p>
 <p class="formula">&mu;(&beta;) &nbsp;&lt;&nbsp; &kappa;<sub>0</sub> &nbsp;&nbsp;at every
 &beta;</p>
 <p><strong>&mu;</strong> is the centre-vortex tension &mdash; the action cost per unit area of a
 vortex surface. The floor is what those surfaces gain from being numerous. When the tension stays
 under the floor, the surfaces condense, the flux confines, and the gap inherits the surplus:</p>
 <p class="formula">&Delta; &nbsp;&ge;&nbsp; &kappa;<sub>0</sub> &minus; &mu;(&beta;)</p>
-<p><strong>&beta;</strong> is the <strong>coupling</strong>: one dial that sets how strongly the
+<p><strong>&beta;</strong> is the coupling: one dial that sets how strongly the
 field interacts with itself. It is defined as <span class="mono">&beta; = 2N/g&sup2;</span>, with
-<span class="mono">g</span> the interaction strength &mdash; so <strong>&beta; large means
-<em>g</em> small</strong>, and the weak end of the theory sits at the large-&beta; end of every
+<span class="mono">g</span> the interaction strength &mdash; so &beta; large means
+<em>g</em> small, and the weak end of the theory sits at the large-&beta; end of every
 table here. Four Greek letters carry this whole argument: <span class="mono">&kappa;</span> the
 floor, <span class="mono">&mu;</span> the cost, <span class="mono">&beta;</span> the coupling,
 <span class="mono">&Delta;</span> the gap.</p>
@@ -219,7 +219,7 @@ That is the part worth carrying away.</p>
 <p>At small &beta; there is a way of writing the theory as a sum that <em>converges</em> &mdash; the
 character expansion &mdash; and it gives the tension directly. This is the
 Osterwalder&ndash;Seiler bound. <code>I<sub>1</sub></code> and <code>I<sub>2</sub></code> are two
-standard functions, the <strong>modified Bessel functions</strong>; a table or a calculator gives
+standard functions, the modified Bessel functions; a table or a calculator gives
 them, and what matters here is that their ratio is a definite number at each &beta;:</p>
 <p class="formula">&mu;(&beta;) &nbsp;&le;&nbsp; 2&beta; &middot; I<sub>2</sub>(&beta;) &divide;
 I<sub>1</sub>(&beta;)</p>
@@ -228,16 +228,16 @@ evaluate it, and find where it crosses the floor.</p>
 <table class="tab"><thead><tr><th>&beta;</th><th>2&beta; I<sub>2</sub>/I<sub>1</sub></th>
 <th>against &kappa;<sub>0</sub> = 0.274653</th></tr></thead><tbody><tr><td>0.300</td><td class="hit">0.044832</td><td>below the floor</td></tr><tr><td>0.500</td><td class="hit">0.123718</td><td>below the floor</td></tr><tr><td>0.700</td><td class="hit">0.240146</td><td>below the floor</td></tr><tr><td>0.749</td><td class="hit">0.274165</td><td>below the floor</td></tr><tr><td>0.750</td><td class="hit">0.274882</td><td>above the floor</td></tr><tr><td>0.800</td><td class="hit">0.311794</td><td>above the floor</td></tr><tr><td>0.970</td><td class="hit">0.453027</td><td>above the floor</td></tr></tbody></table>
 <p>The crossing is at</p>
-<p class="formula">&beta;<sub>&#8902;</sub> &nbsp;=&nbsp; <strong>0.749681</strong> &nbsp;&nbsp;where
+<p class="formula">&beta;<sub>&#8902;</sub> &nbsp;=&nbsp; 0.749681 &nbsp;&nbsp;where
 &nbsp; 2&beta;<sub>&#8902;</sub> I<sub>2</sub>/I<sub>1</sub> = &kappa;<sub>0</sub></p>
-<p class="note">Bracketed by the two rows either side of it: the bound reads <strong>0.274165</strong>
-at &beta;&nbsp;=&nbsp;0.749 and <strong>0.274882</strong> at &beta;&nbsp;=&nbsp;0.750, so the crossing
-lies between them. The repository certifies that bracket in <strong>exact rational
-arithmetic</strong> with proven tail bounds on both series, in <code>research/code/certify/beta_star_enclosure.py</code>. The evaluation here
+<p class="note">Bracketed by the two rows either side of it: the bound reads 0.274165
+at &beta;&nbsp;=&nbsp;0.749 and 0.274882 at &beta;&nbsp;=&nbsp;0.750, so the crossing
+lies between them. The repository certifies that bracket in exact rational
+arithmetic with proven tail bounds on both series, in <code>research/code/certify/beta_star_enclosure.py</code>. The evaluation here
 is double precision, and it shows a reader where the number comes from.</p>
 <p class="note cool">The expansion is certified convergent out to
 &beta;<sub>KP</sub>&nbsp;&approx;&nbsp;0.97, where the bound still evaluates &mdash; to
-<strong>0.4530</strong>, well above the floor. So the bound is <em>valid</em> to 0.97 and
+0.4530, well above the floor. So the bound is <em>valid</em> to 0.97 and
 <em>below the floor</em> to 0.750: two different numbers, and the argument uses the smaller one,
 with about 0.22 in &beta; to spare.</p>
 </section>
@@ -251,8 +251,8 @@ is refined. Read at fixed lattice size, the free-field tension falls as
 <p class="formula">&mu;<sub>&infin;</sub>(L) &nbsp;&asymp;&nbsp; 2.1 &divide; L&sup2;</p>
 <table class="tab"><thead><tr><th>L</th><th>&mu;<sub>&infin;</sub>(L)</th>
 <th>against the floor</th></tr></thead><tbody><tr><td>8</td><td class="hit">0.0328</td><td>8&times; under</td></tr><tr><td>12</td><td class="hit">0.0146</td><td>19&times; under</td></tr><tr><td>16</td><td class="hit">0.0082</td><td>33&times; under</td></tr><tr><td>28</td><td class="hit">0.0027</td><td>103&times; under</td></tr></tbody></table>
-<p>By <strong>L = 8</strong> the tension is <strong>0.0328</strong>, about <strong>8
-times</strong> under the floor, and it keeps falling. The coefficient is independent of <em>N</em>,
+<p>By L = 8 the tension is 0.0328, about 8
+times under the floor, and it keeps falling. The coefficient is independent of <em>N</em>,
 so the same statement covers SU(2) and SU(3) together.</p>
 <p class="note cool">This end is where the two theories part company. For SU(N) the tension shrinks
 as the coupling weakens and stays under the floor. For compact U(1) the monopole action
@@ -289,17 +289,17 @@ the three steps at each lattice size:</p>
 <table class="tab"><thead><tr><th>L</th><th>&#10216;&theta;&sup2;&#10217;</th>
 <th>&mu; &le;</th><th>against the floor</th><th>&kappa;<sub>0</sub> &divide; &mu;</th></tr></thead>
 <tbody><tr class="hi"><td>8</td><td>0.48739</td><td class="hit">0.2793</td><td>above the floor</td><td>0.98</td></tr><tr><td>12</td><td>0.23360</td><td class="hit">0.1242</td><td>clears</td><td>2.21</td></tr><tr><td>16</td><td>0.13660</td><td class="hit">0.0707</td><td>clears</td><td>3.88</td></tr><tr><td>28</td><td>0.04694</td><td class="hit">0.0238</td><td>clears</td><td>11.56</td></tr></tbody></table>
-<p class="warn">Read the first row before the others. At <strong>L = 8</strong> the uniform input
-gives <strong>&mu; &le; 0.2793</strong>, which sits <em>above</em> the floor: the bound holds, and at
-this size it leaves the tension room to reach the floor. The uniform input clears from <strong>L = 12</strong> upward, and
+<p class="warn">Read the first row before the others. At L = 8 the uniform input
+gives &mu; &le; 0.2793, which sits <em>above</em> the floor: the bound holds, and at
+this size it leaves the tension room to reach the floor. The uniform input clears from L = 12 upward, and
 L&nbsp;=&nbsp;12&ndash;28 is the window the forward read is taken across.</p>
 <p>The reason is in the scaling. <code>&#10216;&theta;&sup2;&#10217;</code> falls as
 <code>1/L&sup2;</code>, so &mu; does too, and the factor by which the tension sits under the floor
-<strong>grows as L&sup2;</strong>. From L&nbsp;=&nbsp;12 to L&nbsp;=&nbsp;28 that factor grows
-<strong>5.2&times;</strong>, against a size ratio squared of <strong>5.4</strong>.</p>
+grows as L&sup2;. From L&nbsp;=&nbsp;12 to L&nbsp;=&nbsp;28 that factor grows
+5.2&times;, against a size ratio squared of 5.4.</p>
 <p class="note cool">The measured moments are far smaller than the uniform input: the runtime read
-finds <code>&#10216;d&sup2;&#10217;</code> between <strong>0.014</strong> and <strong>0.16</strong>
-across the grid. At the top of that range the bound gives <strong>&mu; &le; 0.0398</strong> at
+finds <code>&#10216;d&sup2;&#10217;</code> between 0.014 and 0.16
+across the grid. At the top of that range the bound gives &mu; &le; 0.0398 at
 L&nbsp;=&nbsp;8 &mdash; comfortably under the floor at every size on the table. The uniform input is
 the one the proof carries, and it is deliberately looser than what is measured.</p>
 </section>
@@ -307,7 +307,7 @@ the one the proof carries, and it is deliberately looser than what is measured.<
 <section class="slide" data-act="margin">
 <h2>The interior, worked at one size</h2>
 <p>This is the part of the argument you can carry out yourself. Take
-<strong>L&nbsp;=&nbsp;12</strong> and the proof's input
+L&nbsp;=&nbsp;12 and the proof's input
 <code>&#10216;d&sup2;&#10217; &le; 1</code>, and follow the three steps:</p>
 <table class="tab"><thead><tr><th>step</th><th>what you type</th><th>result</th></tr></thead><tbody>
 <tr><td>the angle a screen of side 12 resolves</td><td>2&pi; &divide; 13</td>
@@ -322,7 +322,7 @@ the one the proof carries, and it is deliberately looser than what is measured.<
 </tbody></table>
 <p>Six lines, and the last one is positive. That is the interior at this lattice size, and it is the
 0.1242 the table on the previous slide reports.</p>
-<p class="note cool">The first step is unit <strong>A9</strong>'s idea in one line: a screen of finite
+<p class="note cool">The first step is unit A9's idea in one line: a screen of finite
 side resolves angles in finite steps, and a wider screen resolves finer ones. Everything after it
 follows from that one aperture.</p>
 </section>
@@ -338,7 +338,7 @@ calculator:</p>
 <th></th></tr></thead><tbody><tr><td>0.1</td><td>0.995004</td><td class="hit">0.995000</td><td>holds</td></tr><tr><td>0.3</td><td>0.955336</td><td class="hit">0.955000</td><td>holds</td></tr><tr><td>0.5</td><td>0.877583</td><td class="hit">0.875000</td><td>holds</td></tr><tr><td>0.7</td><td>0.764842</td><td class="hit">0.755000</td><td>holds</td></tr></tbody></table>
 <p>The parabola sits <em>under</em> the cosine every time, and that direction is what makes the
 chain safe: replacing the cosine with something smaller can only make the bound on &mu;
-<strong>larger</strong>. An upper bound that errs upward is still an upper bound.</p>
+larger. An upper bound that errs upward is still an upper bound.</p>
 <p class="note">Every inequality in this unit points the same way. The character bound is an upper
 bound on &mu;, the parabola makes it looser, and the conclusion is that even the loosened version
 stays under the floor. A margin that survives being weakened is a margin you can rely on.</p>
@@ -348,7 +348,7 @@ stays under the floor. A margin that survives being weakened is a margin you can
 <h2>The coupling axis, covered</h2>
 <ul class="pieces">
 <li><strong>Strong coupling is a cited bound, evaluated.</strong> 2&beta;
-I<sub>2</sub>/I<sub>1</sub> stays under the floor for &beta; &lt; <strong>0.7497</strong>, and the
+I<sub>2</sub>/I<sub>1</sub> stays under the floor for &beta; &lt; 0.7497, and the
 expansion it comes from is certified convergent to 0.97 &mdash; so the bound is used with room to
 spare.</li>
 <li><strong>Weak coupling is a limit, computed.</strong> The free-field tension falls as
@@ -364,7 +364,7 @@ smallest size anyone might read. The measured moments clear everywhere on the ta
 <p class="note">Every figure here was evaluated from the formula beside it. The strong-coupling
 threshold has a rigorous counterpart in <code>research/code/certify/beta_star_enclosure.py</code>, which certifies the same bracket in exact
 rational arithmetic.</p>
-<p class="note cool">Next: unit <strong>D5c</strong> takes these quantities off real gauge
+<p class="note cool">Next: unit D5c takes these quantities off real gauge
 configurations &mdash; how a lattice field becomes a screen, and what the read returns.</p>
 </section>
 

@@ -1,6 +1,6 @@
 # Sovereign Stack — Standalone Mantle + Origin as Agience's own IdP
 
-**Most of this is built.** The sovereign shape below landed in `agience-mantle` and
+Most of this is built. The sovereign shape below landed in `agience-mantle` and
 `agience-origin`; two items did not, and they are listed under *What is still outstanding* at the
 end. Read the body as the design and the reasoning, not as a queue of work.
 
@@ -10,10 +10,10 @@ Related: [`components.md`](../design/components.md), [`prism-protocol.md`](../fe
 
 ## 1. Thesis
 
-Agience targets **true sovereignty**: zero dependence on infrastructure it does not
+Agience targets true sovereignty: zero dependence on infrastructure it does not
 control. Under that thesis an OSS dependency is still a dependency (Keycloak = Red Hat,
-Arango = BSL, Postgres = an external chain). So the identity layer is **owned, not
-imported** — we keep **Origin** rather than bundling a third-party IdP. The long-term
+Arango = BSL, Postgres = an external chain). So the identity layer is owned, not
+imported — we keep Origin rather than bundling a third-party IdP. The long-term
 corollary is that *every* component eventually becomes owned/controlled (Arango and
 Postgres included) — but that is north-star, not this work (see §7).
 
@@ -29,7 +29,7 @@ Split by concern; apply the standard rule for each:
 | Concern | Rule | Result |
 |---|---|---|
 | **Authentication** | federate — verify OIDC, don't hand-build | Mantle verifies any OIDC issuer directly |
-| **Authorization (grants)** | co-locate with the data it governs | grants live **in Mantle**, next to artifacts |
+| **Authorization (grants)** | co-locate with the data it governs | grants live in Mantle, next to artifacts |
 | **Key custody** | separate from the store (envelope encryption), pluggable | KMS interface in Mantle: local default, external adapter later |
 | **Delegation (STS)** | a feature of the IdP, not the DB | RFC 8693 token-exchange on Origin |
 
@@ -68,22 +68,11 @@ through Origin. Most of §5–§6 below is therefore delivered rather than pendi
 | OIDC/JWT verification | standalone | `mantle/services/auth_service.py` → `get_oidc_verifier().verify()`; `services/oidc.py` (one module, not a package), `services/issuers.py`; `AGIENCE_TRUSTED_ISSUERS` |
 | Multi-tenant identity | per-issuer namespace | issuer artifacts + manifest JWKS |
 | Grant model | Mantle entity | `mantle/entities/grant.py` |
-| Grant store/checks | **local** (was routed to Origin) | `mantle/services/grant_store.py` `LocalBackend` → `check_grant`, `lookup_grants_by_key`, `upsert_user_grant` — "Grants + API keys from Mantle's own lattice. No Origin dependency." |
-| API-key (`agc_`) verify | local | `mantle/services/auth_service.py` `verify_api_key(db, api_key)`; `grant_store.py` `LocalBackend.verify_api_key` |
+| Grant store/checks | local | `mantle/services/grant_store.py` `LocalBackend` → `check_grant`, `lookup_grants_by_key`, `upsert_user_grant` — "Grants + API keys from Mantle's own lattice. No Origin dependency." |
+| Grant-key (`agk_`) verify | local | `mantle/services/auth_service.py` `verify_api_key(db, api_key)`; `grant_store.py` `LocalBackend.verify_api_key` |
 | Delegation minting | Origin | Origin still mints, at its auth router's `/internal/delegation-token`. Mantle has no client method for it. |
-| Secret vault | local | `mantle/services/secrets_service.py`; Mantle owns secret-artifact material — **module deleted 2026-08-10**, see note below |
+| Secret vault | local | a secret is an ordinary encrypted artifact; Mantle mounts no `/secrets` surface |
 | Local key custody | backend exists | per `components.md` ("Mantle keeps a local self-custody backend") |
-
-**Path note added 2026-08-23 (additive; the table above is unedited).** The secret-vault row's module
-was **deleted from mantle on 2026-08-10** and has no successor file, so it is not repointed. The
-CAPABILITY did not regress — it dissolved into the general mechanism: a secret is now an ordinary
-artifact whose value is content, encrypted at rest by the envelope and authorized by the light cone, so
-mantle mounts no `/secrets` surface and needs no vault module (`agience-mantle/src/mantle/main.py`).
-The row's still holds; only its evidence path is gone.
-The entities/api_key.py reference in §"Next steps" item 2 (unbackticked here so this note does not add a
-copy of the reference it is describing) is a **forward reference** — that item is
-proposing to move API-key entities into Mantle, and the file does not exist yet by design. It is left
-exactly as written.
 
 Note: Mantle's Origin client is down to one call, `get_operator_id`, and it degrades gracefully
 (catch `HTTPError` → `None`). A standalone Origin-off Mantle names its operator via
@@ -91,32 +80,32 @@ Note: Mantle's Origin client is down to one call, `get_operator_id`, and it degr
 
 ## 5. What changes
 
-1. **Grants → Mantle (local, pluggable).** Reintroduce/implement an Arango-backed grant
+1. Grants → Mantle (local, pluggable). Reintroduce/implement an Arango-backed grant
    store in Mantle behind a `GrantStore` interface with two backends: `local` (default)
-   and `origin` (current behavior). Enforcement happens in Mantle regardless of backend.
+   and `origin` (current behaviour). Enforcement happens in Mantle regardless of backend.
    The `origin_client` grant methods become the `origin` backend, not the only path.
-2. **API keys → Mantle.** Verify Mantle-owned `api_key` entities locally (`entities/api_key.py`);
+2. API keys → Mantle. Verify Mantle-owned `api_key` entities locally (`entities/api_key.py`);
    keep Origin verification as the optional `origin` backend.
-3. **KMS interface.** Formalize key custody as a `KeyCustodian` interface in Mantle:
+3. KMS interface. Formalize key custody as a `KeyCustodian` interface in Mantle:
    `local` default; leave an `external` adapter (Vault/cloud) as a stub for later. No new repo.
-4. **Origin → standards-compliant OIDC.** Add/confirm `/.well-known/openid-configuration`,
+4. Origin → standards-compliant OIDC. Add/confirm `/.well-known/openid-configuration`,
    JWKS, and standard `authorization_code` + `token` endpoints so Origin is a drop-in OIDC
    issuer. Mantle already verifies it via the generic OIDC path — no Mantle change needed.
-5. **STS standardization.** Expose the existing `/internal/delegation-token` as a proper
+5. STS standardization. Expose the existing `/internal/delegation-token` as a proper
    RFC 8693 `token-exchange` grant on Origin's token endpoint. Multi-service only.
 
-**How it actually landed.** The three-way config selector was never needed, because the
+How it actually landed. The three-way config selector was never needed, because the
 platform went further than the design asked: rather than defaulting to local, it became
 local-only.
 
-- **Grants** live in Mantle's own store — the lattice, reached on each shard through `db.backend` — and
+- Grants live in Mantle's own store — the lattice, reached on each shard through `db.backend` — and
   Mantle enforces authorization itself, in `services/dependencies`, with no call to Origin.
   Origin is identity-only. `services/grant_store.py` carries this. There is no `origin` backend
   to select between, so `GRANT_BACKEND` does not exist.
-- **API keys** are grants. A bearer credential is stored as `grantee_type="grant_key"` and
+- API keys are grants. A bearer credential is stored as `grantee_type="grant_key"` and
   handled by `services/grant_key_service.py`, so it needs no backend of its own and
   `APIKEY_BACKEND` does not exist.
-- **Key custody** is pluggable, under a different name. `search/mantle/key_provider.py` defines a
+- Key custody is pluggable, under a different name. `search/mantle/key_provider.py` defines a
   `KeyProvider` abstraction over the key-encryption key, selected by `MANTLE_KEK_PROVIDER`
   (default `local`). It supports both an exportable KEK — local file, Vault KV, Secrets Manager —
   and a non-exportable one where the KEK never leaves the service and only the 32-byte data key
@@ -136,24 +125,21 @@ Phases 1 to 3 are delivered. The table records how the work was sequenced, not w
 
 ## 7. Non-goals / out of scope (north-star only)
 
-- **Replacing ArangoDB (BSL) or Postgres** with owned datastores. Real direction, *far*
+- Replacing ArangoDB (BSL) or Postgres with owned datastores. Real direction, *far*
   bigger than a thin IdP — do NOT bundle it with this work.
-- **Building a bespoke KMS.** Adapt to Vault/cloud when external custody is needed; don't
+- Building a bespoke KMS. Adapt to Vault/cloud when external custody is needed; don't
   ship a key daemon.
-- **Rolling bespoke auth.** Origin MUST be standard OIDC; this is not license to invent.
+- Rolling bespoke auth. Origin MUST be standard OIDC; this is not licence to invent.
 - The "reserved-invention" framing is explicitly set aside — this is the merit +
   sovereignty answer.
 
 ## 8. Acceptance criteria
 
-- **Standalone proof:** Mantle boots and serves with **Origin OFF** — OIDC auth works,
+- Standalone proof: Mantle boots and serves with Origin OFF — OIDC auth works,
   grants enforced from the local backend, artifact CRUD + encrypted search work.
-- **Parity proof:** retired. It asked the same Mantle to behave identically with
-  `GRANT_BACKEND=origin`, and no such mode exists — the origin grant backend was removed when the
-  platform became sovereign-only. There is nothing to compare against, and nothing to fix.
-- **Federation proof:** a node configured to trust **Entra** (no Origin) authenticates
+- Federation proof: a node configured to trust Entra (no Origin) authenticates
   and authorizes end-to-end.
-- **OIDC proof:** Origin passes an OIDC discovery + JWKS + code-flow smoke test and is
+- OIDC proof: Origin passes an OIDC discovery + JWKS + code-flow smoke test and is
   verifiable by Mantle's generic verifier with no special-casing.
 
 ---
@@ -165,7 +151,7 @@ standalone Mantle.
 
 | # | Outstanding | What exists today |
 |---|---|---|
-| 5 | **Token exchange is not advertised as a standard grant.** A third-party client that discovers Origin's capabilities cannot find delegation, because `urn:ietf:params:oauth:grant-type:token-exchange` is not among the grant types the discovery document lists — `tests/test_jwks.py` asserts that absence deliberately | Delegation itself is built and is RFC 8693-shaped: `POST /internal/delegation-token` exchanges a verified user token for a short-lived delegation JWT (`services/auth_service.py`). It works, at a non-standard path, so only Agience's own clients reach it |
+| 5 | Token exchange is not advertised as a standard grant. A third-party client that discovers Origin's capabilities cannot find delegation, because `urn:ietf:params:oauth:grant-type:token-exchange` is not among the grant types the discovery document lists — `tests/test_jwks.py` asserts that absence deliberately | Delegation itself is built and is RFC 8693-shaped: `POST /internal/delegation-token` exchanges a verified user token for a short-lived delegation JWT (`services/auth_service.py`). It works, at a non-standard path, so only Agience's own clients reach it |
 
 Item 4 of the plan is done. Origin serves `/.well-known/openid-configuration` and
 `/.well-known/oauth-authorization-server` from `routers/auth_router.py`, built from

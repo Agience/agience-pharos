@@ -12,21 +12,21 @@
 
 No observer sees the whole. Everything anyone knows arrives through a lens — the senses, an
 instrument, an organization's meetings, a model's training set. The exact name for the gap between
-that lens and the world is **entropy**, measured relative to the observer's own description: the
+that lens and the world is entropy, measured relative to the observer's own description: the
 size of the difference between finite and infinite.
 
 Trust is the technology finite observers use to act on what they did not personally verify. It is a
-loan drawn against a completeness no one reaches, and it needs collateral: **accuracy** (is the
-content right, at the resolution it claims), **provenance** (where did it come from, and what did
-that origin have reason to distort), **transparency** (can the claim and its method be inspected by
-anyone), and **corrigibility** (how does the source move when evidence arrives). Every institution
+loan drawn against a completeness no one reaches, and it needs collateral: accuracy (is the
+content right, at the resolution it claims), provenance (where did it come from, and what did
+that origin have reason to distort), transparency (can the claim and its method be inspected by
+anyone), and corrigibility (how does the source move when evidence arrives). Every institution
 built for knowledge — peer review, notaries, chain of custody, double-entry books, the audit — is
 machinery for making that loan safe.
 
 Generative intelligence raised the volume of claims and severed them from their evidence. The
 scarce thing in the intelligence era is the structure that makes a claim trustworthy: knowledge
 that carries its evidence, answers that can be defended, infrastructure that cannot read what it
-holds, and value that reaches the people who create it. **Agience is that structure.**
+holds, and value that reaches the people who create it. Agience is that structure.
 
 ---
 
@@ -37,28 +37,28 @@ finely than its evidence supports and you manufacture noise; more coarsely and y
 At its natural resolution, information can be read, stored, and exchanged faithfully. A system that
 respects that resolution stays coherent at every scale, from a radio burst to an organization's
 knowledge to a model's claim against its sources. This is the geometry Agience is built on, which
-is why its behavior reduces to measurement rather than to tuned constants.
+is why its behaviour reduces to measurement rather than to tuned constants.
 
-On that principle stand three axes — the frame a finite observer needs. **Information carries
-through space, and through time.** Entroptics carries it through space; Mantle carries it through
+On that principle stand three axes — the frame a finite observer needs. Information carries
+through space, and through time. Entroptics carries it through space; Mantle carries it through
 time; Agience is the one who is looking. Three names, one coordinate frame, and the observer is its
-origin. What holds them together is a single guarantee: **measured, never set, never chosen.**
+origin. What holds them together is a single guarantee: measured, never set, never chosen.
 
-**The lens — Entroptics.** The instrument of accuracy. It treats any ordered signal as a finite
+The lens — Entroptics. The instrument of accuracy. It treats any ordered signal as a finite
 optical aperture and reads, from the signal itself, the resolution at which to trust it, whether
 coherent structure is present, and how many distinct modes rise above the noise. It is
 parameter-free — the only external input is the reader's own tolerance for a false alarm — and its
 governing mathematics carries a `sorry`-free Lean 4 reduction with its assumptions printed. The same untuned instrument reads a radio waterfall, a
-market stream, and a model's answer against its evidence. Meaning is measured, not modeled.
+market stream, and a model's answer against its evidence. Meaning is measured, not modelled.
 
-**The memory — Mantle, the lattice.** The instrument of provenance. The model is universal:
-**everything is an object, and objects carry edges.** An **artifact** is content plus context,
+The memory — Mantle, the lattice. The instrument of provenance. The model is universal:
+everything is an object, and objects carry edges. An artifact is content plus context,
 carrying its identity, its version history, and its provenance inside itself. Its bytes are stored
 under the hash of those bytes, and each version carries its own identity under a stable root, so
 content cannot be swapped without changing the address it is reached by. Versions
 supersede rather than overwrite, each stamped in the store's own ordered time, so the record can
 reconstruct what was known and when. The audit is not a separate system — the audit is the data
-structure. **Grants** authorize: who can reach an object is computed as reachability across the
+structure. Grants authorize: who can reach an object is computed as reachability across the
 edges of the graph, from a principal's grants outward, deny before allow. Content and every field of it —
 title, description, tags — are sealed per principal, and the keys are associated with identities and
 issued by a standard key-sharing scheme to the grants that reach them. Search runs on blind tokens:
@@ -70,7 +70,7 @@ cryptographic means by which authorized parties read. A secret stays a secret th
 only to its creator and their delegates, at rest, in transit, and in compute, with no fallback and
 no path that widens the set except explicit, revocable delegation.
 
-**The seat — identity and the observer.** The instrument of agency. **Origin** is the identity
+The seat — identity and the observer. The instrument of agency. Origin is the identity
 provider: it issues every identity. The grants and the keys live in the lattice, alongside the
 artifacts they govern. An agent acts only on behalf of a person, through short-lived delegation, never
 as its own authority. A person renders an artifact as a view; an agent reads the
@@ -79,26 +79,26 @@ same artifact as structured form — one object, two faces. What puts an object 
 authority, and a person staking judgment adds mass. Existence in degrees, corrigibility made
 mechanical.
 
-The three compose into one loop, which is the whole system in a sentence: **stand, measure, keep,
-share — and another observer takes it up.** Observation and testimony, the only two ways a bounded
+The three compose into one loop, which is the whole system in a sentence: stand, measure, keep,
+share — and another observer takes it up. Observation and testimony, the only two ways a bounded
 knower ever comes to know, closed into a cycle with trust supplied structurally at every arc.
 
 ---
 
 ## How it works
 
-Agience runs on one store and one path. A signal crosses a **prism** — the boundary to an
+Agience runs on one store and one path. A signal crosses a prism — the boundary to an
 environment, which names what that place can do (read a file, reach the network, render to a
 person, drive a sensor) and signs that manifest. Inside that boundary, everything is structure and
 observation.
 
-The unit of shareable structure is a **crystal**: **facets** (the conduits a signal enters and
-leaves through), **tektons** (the condensors that turn a continuous signal into typed content), and
-**organons** (the instruments invoked when condensation completes). A facet is bound by the waveform
+The unit of shareable structure is a crystal: facets (the conduits a signal enters and
+leaves through), tektons (the condensors that turn a continuous signal into typed content), and
+organons (the instruments invoked when condensation completes). A facet is bound by the waveform
 of the signal itself; a tekton is where a content type is born, by recognition learned from what the
 system has seen before; an organon is a transformation. A crystal is pure structure:
-content-addressed, signed, inert until grounded. A **bundle** is prisms and crystals together — the
-complete unit that can ship. An **ember** is a bundle **energized**: grounded on a prism, its loop
+content-addressed, signed, inert until grounded. A bundle is prisms and crystals together — the
+complete unit that can ship. An ember is a bundle energized: grounded on a prism, its loop
 running, its slice of the lattice filling with what it has observed. An ember is the smallest thing
 that observes, and it is the same machinery at every size — a browser tab and a knowledge node
 differ in mass, not in kind.
@@ -119,26 +119,26 @@ The principle is a claim about geometry: that a system which measures rather tha
 coherent wherever it is pointed. That is testable, and it has been tested in four unrelated fields.
 Every figure carries the conditions it was measured under.
 
-**Retrieval, with no trained weight in the answer path.** Where a query shares no words with its
-answer, the ontology geometry, with no trained weight in it, is worth **2–8× the lexical baseline** —
-*what-is* nouns **59/60 against 7/60**, modifiers **41/60 against 17/60**. Where the query **is**
+Retrieval, with no trained weight in the answer path. Where a query shares no words with its
+answer, the ontology geometry, with no trained weight in it, is worth 2–8× the lexical baseline —
+*what-is* nouns 59/60 against 7/60, modifiers 41/60 against 17/60. Where the query is
 the answer's text, BM25 wins and should — reverse dictionary 83/90 against 90/90. The geometry is
 much better at one kind of question and slightly behind at another. The baseline is the field's own yardstick rather than a private one: BM25 reproduces
-published **BEIR within 0.016** on three datasets, and the geometry reproduces published
-**Jiang–Conrath on SimLex-999 at ρ = 0.5935**.
+published BEIR within 0.016 on three datasets, and the geometry reproduces published
+Jiang–Conrath on SimLex-999 at ρ = 0.5935.
 
-**How much to keep.** At the retrieval cut, relevance spread across four facets: cosine F1 **0.806**,
-the cut **1.000**, edge **+0.194**, 95% bootstrap CI **[+0.099, +0.301]**. At the KV cache, **94% of
-the oracle's attention mass at 10% kept**, scored in 8 dimensions instead of 64. How many to keep is
+How much to keep. At the retrieval cut, relevance spread across four facets: cosine F1 0.806,
+the cut 1.000, edge +0.194, 95% bootstrap CI [+0.099, +0.301]. At the KV cache, 94% of
+the oracle's attention mass at 10% kept, scored in 8 dimensions instead of 64. How many to keep is
 a measurement, not a hyperparameter.
 
-**Pharma.** Four head-to-head experiments against the reductions the industry actually uses, each
-with a known ground truth: **three wins and one recorded negative** (dissolution f2). Every
+Pharma. Four head-to-head experiments against the reductions the industry actually uses, each
+with a known ground truth: three wins and one recorded negative (dissolution f2). Every
 Entroptics-side number has no fitted constant and one declared input. The negative is reported
 because a method that only publishes its wins has not been tested.
 
-**The economic clock.** The rate is read, never legislated: **14.24, 81.56 and 91.04** on three live
-streams, **13.02 and 14.85** on two live conversations. Never one value, and never a declared one.
+The economic clock. The rate is read, never legislated: 14.24, 81.56 and 91.04 on three live
+streams, 13.02 and 14.85 on two live conversations. Never one value, and never a declared one.
 
 Four fields, one instrument, no per-substrate tuning. That is the whole of the evidence, and each
 figure carries its conditions.
@@ -148,20 +148,20 @@ figure carries its conditions.
 ## The economy
 
 The system runs an economy, and the economy is physics read as accounting. Energy is conserved and
-always dissipates; that is the whole of it. **Value is verified work** — the only thing that cannot
-be counterfeited, because it costs real verification to create. Held value **decays** unless it is
+always dissipates; that is the whole of it. Value is verified work — the only thing that cannot
+be counterfeited, because it costs real verification to create. Held value decays unless it is
 maintained, because the second law is not optional: knowledge that is not re-verified cools, so
-there is no passive wealth and no rent. Each **origin** keeps its own ledger in its own proper
-time, and that ledger is its currency. When two origins exchange, the rate is **measured** at the
+there is no passive wealth and no rent. Each origin keeps its own ledger in its own proper
+time, and that ledger is its currency. When two origins exchange, the rate is measured at the
 point of exchange — read from the coupling of the joint frame — never set by decree. Conservation
 is the audit: what flows out of a branch sums to what flowed in.
 
 None of that settles by itself. Energy that dissipates and value that cools have to be accounted for
 somewhere real, which means the economy needs a crypto system underneath it. Agience has an official
-token today, predating this design. **Today it is a holding** — a way to hold a position and show
+token today, predating this design. Today it is a holding — a way to hold a position and show
 interest in what is being built, carrying no claim on revenue, no governance right and no share.
-**Tomorrow, when the economy is implemented, it is revamped and transferred into real value inside
-the ecosystem**: the unit that settles verified work, dissipates as energy dissipates, and decays
+Tomorrow, when the economy is implemented, it is revamped and transferred into real value inside
+the ecosystem: the unit that settles verified work, dissipates as energy dissipates, and decays
 unless it is maintained. Between the two is a transfer conducted properly, with every existing holder
 accounted for. No token is sold to raise capital; that has not changed and does not depend on any of
 this.
@@ -172,8 +172,8 @@ the beam wherever it is placed. Markets, meaning, and work are measured by one i
 
 At human scale this closes into something plain. A large need is a steep gradient. People are
 operators; they respond because they hold a capability; energy flows down the gradient because the
-act improved lives. **The surplus — the lift across many lives, beyond the cost of the act — is the
-free energy that mints**, and the beneficiaries themselves are the verifiers. The economy's fixed
+act improved lives. The surplus — the lift across many lives, beyond the cost of the act — is the
+free energy that mints, and the beneficiaries themselves are the verifiers. The economy's fixed
 point is circulation through flourishing: the more lives improved for the better, the more the
 system creates. Value reaches the people who create it, without a custodian in the middle taking
 the relationship and a cut of every exchange.
@@ -184,7 +184,7 @@ the relationship and a cut of every exchange.
 
 Agience is the same machinery from one tab to a civilization. It does not grow by making one node
 larger; it grows the way fire spreads — by igniting more matter. A single observer holds a working
-set and stays bounded. When the work exceeds one machine, the node **breeds**: a population of
+set and stays bounded. When the work exceeds one machine, the node breeds: a population of
 bounded observers, each sustained by its own ledger, partitioned by domain, synchronized across a
 mesh. This costs nothing to coordinate, because there is nothing to coordinate — each origin keeps
 its own time, each observer holds its own view, and agreement is reconciled only when someone looks.
@@ -214,8 +214,8 @@ the next time. The system asks for less over time, on every subject it touches.
 
 ## What it means
 
-Agience is an operating system for truth and fair exchange: **knowledge that is verifiable,
-authority that is accountable, and contribution that is fairly credited.** The instruments spread freely,
+Agience is an operating system for truth and fair exchange: knowledge that is verifiable,
+authority that is accountable, and contribution that is fairly credited. The instruments spread freely,
 because a trust substrate has to be inspectable and exitable to be trusted at all; the whole system
 is open, self-hostable to fully disconnected, and holds no custody of a person's data, name,
 identity, or money.
@@ -228,7 +228,7 @@ not there can trust. That is the oldest problem of knowing, and Agience is its i
 
 ---
 
-*AGIENCE and CREATE YOUR AGENCY are trademarks of Ikailo Inc. (Toronto, Ontario, Canada). The
-lens (Entroptics), the lattice (Mantle), Beam, Crystal and the Prism SDKs are Apache-2.0; Origin,
-Ember and Chorus are AGPL-3.0-only; this documentation is CC-BY. The mathematics of the lens and the store is set
+*AGIENCE and CREATE YOUR AGENCY are trademarks of Ikailo Inc. (Whitby, Ontario, Canada).
+Entroptics, Mantle, Crystal, Prism, build and cloud are Apache-2.0; Origin, Chorus, Ember and
+Observe are AGPL-3.0-only or commercial; this documentation is CC-BY-4.0. The mathematics of the lens and the store is set
 out in their dedicated papers and reference implementations.*

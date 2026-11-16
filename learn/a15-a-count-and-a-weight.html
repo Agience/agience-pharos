@@ -189,16 +189,16 @@ table.tab td.hit,table.tab th.hit{color:var(--amber)}
 table.tab td.dim{opacity:0.62}
 </style><section class="slide on" data-act="weight">
 <h1>A Count and a Weight</h1>
-<p class="lede">Unit <strong>A14</strong> opened the evidence under a count and showed the count
+<p class="lede">Unit A14 opened the evidence under a count and showed the count
 depends on where a line goes. This is the question after it: given the modes that stand up,
-<strong>how much do they carry?</strong></p>
+how much do they carry?</p>
 <table class="tab"><thead><tr><th>read</th><th>what it answers</th></tr></thead><tbody>
 <tr><td>K<sub>signal</sub> &middot; <code>resolved_modes</code></td><td>how many modes stand above
 the noise floor</td></tr>
 <tr class="hi"><td><code>resolved_power</code></td><td>how far above it they stand, added up</td></tr>
 </tbody></table>
 <p>The first two are the same number. <span class="mono">resolved_modes</span> returns exactly what
-<span class="mono">K<sub>signal</sub></span> returns, on all <strong>10</strong> records in this
+<span class="mono">K<sub>signal</sub></span> returns, on all 10 records in this
 unit &mdash; the terrain, four readings of the EEG, both market records and four draws of noise.</p>
 <p class="note cool">That agreement gets re-run on every build. Three documented relations in
 this same family fail the same test when measured, which is what makes a surviving one worth
@@ -210,22 +210,22 @@ course has been reading since unit A1.</p>
 <section class="slide" data-act="weight">
 <h2>Same count, different weight</h2>
 <p class="note">The last column is <span class="mono">&sigma;<sub>F</sub></span> &mdash; the Greek
-letter <strong>sigma</strong>, the leading correlation between a record's columns. It is on the
+letter sigma, the leading correlation between a record's columns. It is on the
 table so all three reads can be compared on one row.</p>
 <table class="tab"><thead><tr><th>record</th><th>modes</th><th>resolved power</th>
 <th>&sigma;<sub>F</sub></th></tr></thead><tbody>
 <tr><td>the terrain grid</td><td>13</td><td class="hit"><strong>302.318992</strong></td><td>12.0127</td></tr><tr><td>the EEG read as 16 columns</td><td>4</td><td class="hit"><strong>6.571057</strong></td><td>2.2761</td></tr><tr class="hi"><td>the market's prices</td><td>1</td><td class="hit"><strong>4.025171</strong></td><td>2.4312</td></tr><tr class="hi"><td>the market's monthly changes</td><td>1</td><td class="hit"><strong>2.309595</strong></td><td>2.0500</td></tr><tr><td>the EEG read as 8 columns</td><td>3</td><td class="hit"><strong>2.289728</strong></td><td>1.7024</td></tr><tr class="hi"><td>the EEG</td><td>1</td><td class="hit"><strong>0.375320</strong></td><td>1.2452</td></tr><tr><td>noise, seed 3, 800&times;4</td><td>0</td><td class="hit"><strong>0.000000</strong></td><td>1.0255</td></tr><tr><td>noise, seed 5, 800&times;8</td><td>0</td><td class="hit"><strong>0.000000</strong></td><td>1.0546</td></tr><tr><td>noise, seed 7, 400&times;4</td><td>0</td><td class="hit"><strong>0.000000</strong></td><td>1.0772</td></tr><tr><td>noise, seed 9, 400&times;8</td><td>0</td><td class="hit"><strong>0.000000</strong></td><td>1.0897</td></tr>
 </tbody></table>
 <p><strong>the market's prices and the EEG both report one mode.</strong> That one mode carries
-<strong>4.025171</strong> in the first and <strong>0.375320</strong> in the second &mdash;
-<strong>10.7 times</strong> the weight, in the same count.</p>
-<p>And the row between them settles it. <strong>the EEG read as 8 columns reports 3 modes carrying 2.289728</strong>, which is
+4.025171 in the first and 0.375320 in the second &mdash;
+10.7 times the weight, in the same count.</p>
+<p>And the row between them settles it. the EEG read as 8 columns reports 3 modes carrying 2.289728, which is
 less than the market's prices carries with one. A count of three and a count of one, and the count of one is the
 heavier record.</p>
 <p class="formula">how many &nbsp;&ne;&nbsp; how much</p>
 <p class="note cool">Which is why both reads are published. A reader with only the count knows how
 many things rose above the floor; a reader with the weight knows how much of the record they
-account for. Unit <strong>A12</strong> asks the same shape of question about the columns &mdash;
+account for. Unit A12 asks the same shape of question about the columns &mdash;
 four sensors, and how many are carrying &mdash; and this asks it about the modes.</p>
 </section>
 
@@ -241,16 +241,16 @@ a double carries, on all four. Nothing rose above the floor, so nothing is summe
 says so with a value that cannot be mistaken for a measurement.</p>
 <p><strong>And &sigma;<sub>F</sub> sits at one.</strong> Between 1.0255 and 1.0897 on the four noise
 draws, against 1.2452 to 12.0127 on the six records with something in them. The leading correlation
-between uncorrelated columns is <strong>1</strong>, so a reader meeting &sigma;<sub>F</sub> for the
+between uncorrelated columns is 1, so a reader meeting &sigma;<sub>F</sub> for the
 first time has a known value to read it against.</p>
-<p class="note cool">This is the same property that makes unit <strong>A12</strong>'s count usable:
+<p class="note cool">This is the same property that makes unit A12's count usable:
 give it k equally loaded columns and it returns k, exactly. A scale that lands on a known number in
 the case you can check by hand is a scale you can use in the cases you cannot &mdash; and unit
-<strong>A7</strong> is where the exact zero is the whole subject.</p>
+A7 is where the exact zero is the whole subject.</p>
 </section>
 
 <section class="slide" data-act="weight">
-<h2>Two numbers, on one card</h2>
+<h2>Two numbers, in one view</h2>
 <table class="tab"><thead><tr><th>record</th><th>modes</th><th>power</th><th>per mode</th>
 </tr></thead><tbody>
 <tr><td>the terrain grid</td><td>13</td><td>302.318992</td><td>23.255307</td></tr><tr><td>the EEG read as 16 columns</td><td>4</td><td>6.571057</td><td>1.642764</td></tr><tr class="hi"><td>the market's prices</td><td>1</td><td>4.025171</td><td>4.025171</td></tr><tr class="hi"><td>the market's monthly changes</td><td>1</td><td>2.309595</td><td>2.309595</td></tr><tr><td>the EEG read as 8 columns</td><td>3</td><td>2.289728</td><td>0.763243</td></tr><tr class="hi"><td>the EEG</td><td>1</td><td>0.375320</td><td>0.375320</td></tr><tr><td>noise, seed 3, 800&times;4</td><td>0</td><td>0.000000</td><td>&mdash;</td></tr><tr><td>noise, seed 5, 800&times;8</td><td>0</td><td>0.000000</td><td>&mdash;</td></tr><tr><td>noise, seed 7, 400&times;4</td><td>0</td><td>0.000000</td><td>&mdash;</td></tr><tr><td>noise, seed 9, 400&times;8</td><td>0</td><td>0.000000</td><td>&mdash;</td></tr>
@@ -269,8 +269,8 @@ a floor and nothing about how much of the record they are.</li>
 </ul>
 <p class="note">What the weight measures is how far the resolved modes stand above the noise floor,
 added up. Whether that is a lot depends on the record and on the question, and this number is one
-input to that &mdash; the same footing unit <strong>A13</strong> puts its scatter share on. Unit
-<strong>A16</strong> takes the exact zero above and uses it as a ruler: a null with no spread at
+input to that &mdash; the same footing unit A13 puts its scatter share on. Unit
+A16 takes the exact zero above and uses it as a ruler: a null with no spread at
 all is the strongest one there is.</p>
 </section>
 

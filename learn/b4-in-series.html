@@ -198,7 +198,7 @@ p.formula{font-family:"IBM Plex Mono",monospace; font-size:17px; color:var(--amb
 <p class="lead">Unit B1 certified one lens. Nothing in a working system is one lens &mdash; a signal
 passes through a conversion, then a routing step, then another conversion, and what arrives has been
 through all of them.</p>
-<p>So: <strong>which of those certificates survive being chained?</strong> The answer is not the
+<p>So: which of those certificates survive being chained? The answer is not the
 same for each, and one of them turns out to have a closed form.</p>
 <p class="note">Everything here runs on the record this course has carried since unit A3, and the
 lenses are the ones unit B1 built &mdash; a rotation and a scaling that each certify clean, and a
@@ -210,13 +210,13 @@ rank truncation that keeps every joule while losing a direction.</p>
 <table class="tab"><thead><tr><th>lens, or chain of lenses</th><th>residual</th><th>K signal</th>
 <th>lossless</th></tr></thead><tbody><tr><td>a rotation</td><td>1.27001e-16</td><td>0</td><td class='ok'>yes</td></tr><tr><td>a scaling</td><td>5.31755e-17</td><td>0</td><td class='ok'>yes</td></tr><tr><td>drops a mode</td><td>0.729452</td><td>1</td><td class='hit'>NO</td></tr><tr class='sep'><td>rotation &rarr; scaling</td><td>1.4197e-16</td><td>0</td><td class='ok'>yes</td></tr><tr><td>rotation &rarr; drop</td><td>0.730799</td><td>1</td><td class='hit'>NO</td></tr><tr><td>drop &rarr; rotation</td><td>0.729452</td><td>1</td><td class='hit'>NO</td></tr><tr><td>drop &rarr; drop</td><td>0.729452</td><td>1</td><td class='hit'>NO</td></tr></tbody></table>
 <p><strong>Two clean lenses in series stay clean.</strong> Each certifies at machine precision
-(1.27e-16 and 5.32e-17), and the pair certifies at <strong>1.42e-16</strong> &mdash; the error does not accumulate
+(1.27e-16 and 5.32e-17), and the pair certifies at 1.42e-16 &mdash; the error does not accumulate
 into anything the instrument can see.</p>
-<p class="warn">And <strong>one lossy link poisons the chain wherever it sits</strong>. There is no
+<p class="warn">And one lossy link poisons the chain wherever it sits. There is no
 arrangement of the others that recovers it, which is the whole point: what the truncation removed
 was <em>structure</em>, and nothing downstream can put back what is not there.</p>
-<p class="note cool">Look at the last row. Applying the truncation <strong>twice</strong> gives
-exactly the residual of applying it once. It is <strong>idempotent</strong> &mdash; which puts it
+<p class="note cool">Look at the last row. Applying the truncation twice gives
+exactly the residual of applying it once. It is idempotent &mdash; which puts it
 with unit B3's authority meet, where intersecting twice gives what intersecting once gave, and
 against B3's optical rate,
 where distance keeps costing you.</p>
@@ -224,18 +224,18 @@ where distance keeps costing you.</p>
 
 <section class="slide">
 <h2>How far it composes</h2>
-<p>The chain on the previous slide is <strong>two</strong> links. A working pipeline is not two, so
+<p>The chain on the previous slide is two links. A working pipeline is not two, so
 the same clean links were run over and over &mdash; and the two operations run <em>apart</em> as
 well as together, because &ldquo;the chain got long&rdquo; and &ldquo;the links amplify&rdquo; are
 different diagnoses and only measuring them separately tells them apart.</p>
 <table class="tab"><thead><tr><th>links in the chain &rarr;</th><th>1</th><th>2</th><th>4</th><th>8</th><th>16</th><th>32</th><th>64</th></tr></thead>
 <tbody><tr><td>rotation only</td><td class='ok'>1.3e-16</td><td class='ok'>2.7e-16</td><td class='ok'>1.3e-15</td><td class='ok'>1.0e-13</td><td class='hit'>5.1e-10</td><td class='hit'>1.6e-02</td><td class='hit'>1.3e+13</td></tr><tr><td>scaling only</td><td class='ok'>5.3e-17</td><td class='ok'>9.5e-17</td><td class='ok'>1.4e-16</td><td class='ok'>1.9e-16</td><td class='ok'>2.6e-16</td><td class='ok'>3.8e-16</td><td class='ok'>5.2e-16</td></tr><tr><td>both, as before</td><td class='ok'>1.4e-16</td><td class='ok'>3.0e-16</td><td class='ok'>1.6e-15</td><td class='ok'>1.1e-13</td><td class='hit'>6.2e-10</td><td class='hit'>1.8e-02</td><td class='hit'>1.5e+13</td></tr></tbody></table>
-<p class="warn">The scaling multiplies by <strong>3</strong> at every link. At 64 links it has
+<p class="warn">The scaling multiplies by 3 at every link. At 64 links it has
 magnified the record by a factor of 3<sup>64</sup>, and the round trip still certifies at
-<strong>5.2e-16</strong>. <strong>Gain is not what breaks a chain.</strong></p>
+5.2e-16. Gain is not what breaks a chain.</p>
 <p>The rotation does break it, and early. Its matrix has a condition number of just
-<strong>3.30</strong> &mdash; unremarkable, the kind of number nobody flags in review &mdash; and
-the chain stops certifying at <strong>9 links</strong>, at a residual of 2.7e-13.</p>
+3.30 &mdash; unremarkable, the kind of number nobody flags in review &mdash; and
+the chain stops certifying at 9 links, at a residual of 2.7e-13.</p>
 <table class="tab"><thead><tr><th>chain</th><th>first depth that fails to certify</th></tr></thead>
 <tbody>
 <tr><td>scaling only</td><td class="ok">none up to 200</td></tr>
@@ -244,10 +244,10 @@ the chain stops certifying at <strong>9 links</strong>, at a residual of 2.7e-13
 </tbody></table>
 <p>Both together break at the same depth as the rotation alone. The scaling, for all its gain,
 contributes nothing to the failure.</p>
-<p class="formula">residual &times; <b>2.92</b> per link &nbsp; &middot; &nbsp; condition number
-<b>3.30</b></p>
-<p>Between 4 and 16 links the residual grows by a factor of <strong>2.92</strong> for every link
-added, measured. Hold that against the link's condition number, <strong>3.30</strong>: the growth
+<p class="formula">residual &times; 2.92 per link &nbsp; &middot; &nbsp; condition number
+3.30</p>
+<p>Between 4 and 16 links the residual grows by a factor of 2.92 for every link
+added, measured. Hold that against the link's condition number, 3.30: the growth
 sits <em>at or below</em> it, which is what conditioning compounding looks like. A chain of n links
 inherits about the n-th power of one link's conditioning, and the arithmetic runs out when that
 reaches the size of the record itself.</p>
@@ -255,7 +255,7 @@ reaches the size of the record itself.</p>
 picture: the condition number is a worst case over every direction, and the record only explores
 some of them. A measured growth <em>under</em> the bound is the bound doing its job.</p>
 <p class="note cool">So the claim from the previous slide holds with a qualification worth having.
-<strong>Losslessness composes until the composed map's conditioning exhausts the arithmetic</strong>,
+Losslessness composes until the composed map's conditioning exhausts the arithmetic,
 and how soon that happens is set by the conditioning of each link &mdash; not by how many links
 there are, and not by how much they amplify. Which means the number to look at when a long pipeline
 starts drifting is not its length.</p>
@@ -274,8 +274,8 @@ instrument:</p>
 strongest one</em> before the truncation chooses what to keep. Rotate first and a different
 direction survives.</p>
 <p class="warn">This is the practical reason a pipeline's stages cannot be reordered for convenience
-&mdash; not even two steps that both &ldquo;look linear&rdquo;. <strong>Composition does not
-commute, and the instrument can measure that it does not.</strong></p>
+&mdash; not even two steps that both &ldquo;look linear&rdquo;. Composition does not
+commute, and the instrument can measure that it does not.</p>
 <p class="note">Which is also a warning about benchmarking a chain. Move a step and you have not
 tuned the same system; you have measured a different one. Unit D2 has the version of that mistake
 where a comparison was rigged by giving one side a screen the other did not get.</p>
@@ -284,18 +284,18 @@ where a comparison was rigged by giving one side a screen the other did not get.
 <section class="slide">
 <h2>Nonlinearity compounds, and you can predict it</h2>
 <p>Chain a nonlinear step with itself and the departure grows.
-The library measures homogeneity by scaling the input by <strong>c = 2</strong> and comparing
+The library measures homogeneity by scaling the input by c = 2 and comparing
 against scaling the output, so for a lens that raises its input to the power p the departure should
 be exactly:</p>
 <p class="formula">homogeneity &nbsp;=&nbsp; (c<sup>p</sup> &minus; c) / c</p>
 <table class="tab"><thead><tr><th>lens</th><th>measured</th><th>closed form</th><th></th>
 </tr></thead><tbody><tr><td>x<sup>2</sup></td><td>1.000000</td><td>1.000000</td><td class='ok'>exact</td></tr><tr><td>x<sup>4</sup></td><td>7.000000</td><td>7.000000</td><td class='ok'>exact</td></tr><tr><td>x<sup>8</sup></td><td>127.000000</td><td>127.000000</td><td class='ok'>exact</td></tr></tbody></table>
-<p>Squaring departs by <strong>1</strong>. Squaring twice &mdash; a fourth power &mdash; by
-<strong>7</strong>. Once more and it is <strong>127</strong>. Every one agrees with the formula
-<strong>to the last digit</strong>.</p>
+<p>Squaring departs by 1. Squaring twice &mdash; a fourth power &mdash; by
+7. Once more and it is 127. Every one agrees with the formula
+to the last digit.</p>
 <p class="note cool">That agreement is a different kind of evidence from the rest of this course, and
 worth naming. Most figures here are checked against <em>the last time they were measured</em>. These
-are checked against <strong>a formula derived without measuring anything</strong> &mdash; so if the
+are checked against a formula derived without measuring anything &mdash; so if the
 library's definition of homogeneity ever changed, this slide would break in a way that re-running it
 could not repair.</p>
 </section>
@@ -314,12 +314,12 @@ interchangeable</td></tr>
 in closed form</td></tr>
 <tr><td>a rank truncation</td><td><strong>idempotent</strong> &mdash; twice is once</td></tr>
 </tbody></table>
-<p>The practical rule is short. <strong>Certify each link, then certify the chain</strong>, because
+<p>The practical rule is short. Certify each link, then certify the chain, because
 the second is not implied by the first in the direction that matters: every link passing is
 necessary and the chain passing is what you actually rely on.</p>
 <p class="note">And the real limit. These are five lenses on one record, run to a depth of 64.
 Composition is a structural claim and this is evidence for it, not a proof &mdash; the library
-certifies whatever chain you hand it, and <strong>the cheap thing is to hand it yours</strong>
+certifies whatever chain you hand it, and the cheap thing is to hand it yours
 and read what it certifies.</p>
 </section>
 

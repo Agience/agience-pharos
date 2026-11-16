@@ -1,6 +1,6 @@
 # 14 — A personal tasting notebook that recommends
 
-**For:** buyers, sommeliers and serious amateurs who taste a lot and want their own judgement back
+For: buyers, sommeliers and serious amateurs who taste a lot and want their own judgement back
 when it matters.
 
 ## The story

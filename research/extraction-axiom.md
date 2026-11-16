@@ -4,7 +4,7 @@
 
 ## Origin
 
-This framework emerged from asking a simple question about a software system: **what is the speed of light in a frame-driven inference engine?**
+This framework emerged from asking a simple question about a software system: what is the speed of light in a frame-driven inference engine?
 
 The answer — the LLM context window — pulled a continuous thread from software architecture through information theory, thermodynamics, and into theoretical physics. The chain is logically unbroken.
 
@@ -18,13 +18,13 @@ The answer — the LLM context window — pulled a continuous thread from softwa
 >
 > A is the area of the observer's local horizon, G is the gravitational constant, ℏ is the reduced Planck constant, and c is the speed of light.
 
-This is not a postulate about physics. It is a **primitive constraint on observation itself**. Physics, computation, and cognition are all instances of observers extracting information from a world that bounds how much they can extract per event.
+This is not a postulate about physics. It is a primitive constraint on observation itself. Physics, computation, and cognition are all instances of observers extracting information from a world that bounds how much they can extract per event.
 
 ---
 
 ## The thread
 
-The framework originates from a single software question: **what is the speed of light in the frame-driven inference engine?**
+The framework originates from a single software question: what is the speed of light in the frame-driven inference engine?
 
 The answer is the LLM context window — the one ceiling that cannot be configured, purchased, or engineered away. Budget, operator limits, and resolution are all rational policies operating beneath it. The context window is $c$.
 
@@ -68,10 +68,10 @@ One bit of extractable information costs exactly one Planck area. G sets the gra
 
 $$\text{Extraction axiom} \rightarrow B \propto A \rightarrow S \propto A \rightarrow \delta Q = T\,dS \text{ on Rindler horizon} \rightarrow G_{\mu\nu} = 8\pi T_{\mu\nu}$$
 
-- **Arrow 1** (new): Extraction axiom → $S \propto A$. If no observer extracts more than B bits per event and B is bounded by the Bekenstein limit, then information capacity scales as surface area, not volume. The holographic principle is derived, not assumed.
-- **Arrows 2–4** (Jacobson, 1995, peer-reviewed): Apply $\delta Q = T\,dS$ to a local Rindler horizon with Unruh temperature $T = \hbar a / 2\pi c$ → exact Einstein field equations.
+- Arrow 1 (new): Extraction axiom → $S \propto A$. If no observer extracts more than B bits per event and B is bounded by the Bekenstein limit, then information capacity scales as surface area, not volume. The holographic principle is derived, not assumed.
+- Arrows 2–4 (Jacobson, 1995, peer-reviewed): Apply $\delta Q = T\,dS$ to a local Rindler horizon with Unruh temperature $T = \hbar a / 2\pi c$ → exact Einstein field equations.
 
-**GR falls out of the extraction axiom.** It is not a fundamental theory of spacetime geometry. It is the exact description of the extraction rate differential map as seen by embedded observers.
+GR falls out of the extraction axiom. It is not a fundamental theory of spacetime geometry. It is the exact description of the extraction rate differential map as seen by embedded observers.
 
 ---
 
@@ -79,15 +79,15 @@ $$\text{Extraction axiom} \rightarrow B \propto A \rightarrow S \propto A \right
 
 ### General Relativity
 
-Recovered as the **B → ∞ limit**. When the extraction bound is idealized to infinity, spacetime is smooth, deterministic, and observer-independent. GR is correct — it is the asymptote, not the foundation.
+Recovered as the B → ∞ limit. When the extraction bound is idealized to infinity, spacetime is smooth, deterministic, and observer-independent. GR is correct — it is the asymptote, not the foundation.
 
 ### Quantum Mechanics
 
-Recovered as **finite B**. Discreteness, probabilistic collapse, and Holevo's bound are consequences of B being finite, not independent postulates.
+Recovered as finite B. Discreteness, probabilistic collapse, and Holevo's bound are consequences of B being finite, not independent postulates.
 
 ### The Measurement Problem
 
-Dissolved. Irreversibility of measurement is **primitive** under the extraction axiom — each extraction event writes to the observer's state and consumes part of B. Collapse is not a mystery requiring interpretation; it is a consequence of extraction being a one-way operation. The arrow of time does not need to be derived from entropy — it is the accumulation direction of extraction events.
+Dissolved. Irreversibility of measurement is primitive under the extraction axiom — each extraction event writes to the observer's state and consumes part of B. Collapse is not a mystery requiring interpretation; it is a consequence of extraction being a one-way operation. The arrow of time does not need to be derived from entropy — it is the accumulation direction of extraction events.
 
 ### The Firewall Paradox
 
@@ -113,15 +113,15 @@ When you measure particle A, you have not sent a signal to B. The joint state wa
 
 A shared budget alone does not fix how strong the correlations can be. In the CHSH test the score S is at most 2 for any local account, 2√2 for quantum mechanics (Tsirelson), and 4 for the strongest correlations that still send no signal (the PR box). A shared budget resolved at two places with no further constraint permits the PR box: one bit per joint read reaches S = 4.
 
-The constraint that lands exactly on 2√2 is an extraction bound in the receiving direction: **an aperture can extract no more about remote data than the bits it actually receives.** This is Information Causality (Pawłowski et al., 2009). In the random-access-code construction it excludes every correlation above 2√2, for every finite budget; the size of the budget drops out and only its finiteness matters. Capping the bits an aperture reads per measurement does not do this: an output-entropy cap, a noisy read channel and a one-way register of capacity C each either stay at 2 or rise continuously to 4, passing 2√2 at an arbitrary capacity.
+The constraint that lands exactly on 2√2 is an extraction bound in the receiving direction: an aperture can extract no more about remote data than the bits it actually receives. This is Information Causality (Pawłowski et al., 2009). In the random-access-code construction it excludes every correlation above 2√2, for every finite budget; the size of the budget drops out and only its finiteness matters. Capping the bits an aperture reads per measurement does not do this: an output-entropy cap, a noisy read channel and a one-way register of capacity C each either stay at 2 or rise continuously to 4, passing 2√2 at an arbitrary capacity.
 
 So the extraction axiom yields the quantum bound when its budget is stated as a limit on what an aperture can learn about what lies beyond it, given what it receives. That recovers the number 2√2 and the set of correlations Information Causality admits; it does not by itself recover the full quantum state space. The toy that computes S(C) for each form, with the local (2), no-signalling (4) and NPA-1 (2√2) controls, is `_scratch/lab/nonlocality/aperture_chsh.py`; its findings are in `_scratch/CURRENT/NONLOCALITY-APERTURE-FINDINGS.md`.
 
-**The new falsifiable prediction:** entanglement entropy and wormhole throat area are related exactly linearly, with G as the conversion constant, and this holds outside AdS. This gives ER=EPR a specific experimental prediction it currently lacks, testable in AdS/CFT numerical simulations.
+The new falsifiable prediction: entanglement entropy and wormhole throat area are related exactly linearly, with G as the conversion constant, and this holds outside AdS. This gives ER=EPR a specific experimental prediction it currently lacks, testable in AdS/CFT numerical simulations.
 
 ### Gravity as Extraction Rate Differential
 
-Spacetime curvature is not a geometric fact imposed on space. It is the **geometric representation of extraction rate differentials across an observer's local region**.
+Spacetime curvature is not a geometric fact imposed on space. It is the geometric representation of extraction rate differentials across an observer's local region.
 
 - Mass increases local energy density.
 - Higher energy density → higher Bekenstein bound → steeper extraction rate gradient.
@@ -176,58 +176,50 @@ Gravity
 | Information Causality (Pawłowski et al., 2009) | Tsirelson's 2√2 from "m bits received give at most m bits about remote data" | The same bound read as the extraction axiom's budget in the receiving direction; the bound itself is theirs |
 | Holography (AdS/CFT, 1997) | Proven for AdS only | Extraction axiom makes it geometry-independent |
 | QBism | Observer-relative, no physical bound | Extraction axiom adds physical bound, falsifiable predictions |
-| Hastings (2007) | Area law ↔ spectral gap in 2D | Step 4 of Yang-Mills thread; open in 3+1D |
-| Donnelly & Wall (2014, arXiv:1406.4545) | Gauge edge modes contribute to $S_\text{ent}$ | Step 3 of Yang-Mills thread — EM case |
-| Ghosh, Soni & Trivedi (2015, arXiv:1501.02593) | Non-abelian edge modes; area law in confined phase | Step 3 of Yang-Mills thread — SU(N) case |
+| Hastings (2007) | Area law ↔ spectral gap in 2D | Step 4 of the area-law chain; open in 3+1D |
+| Donnelly & Wall (2014, arXiv:1406.4545) | Gauge edge modes contribute to $S_\text{ent}$ | Step 3 of the area-law chain — EM case |
+| Ghosh, Soni & Trivedi (2015, arXiv:1501.02593) | Non-abelian edge modes; area law in confined phase | Step 3 of the area-law chain — SU(N) case |
 | Calabrese & Cardy (2004) | $S_\text{ent} = (c/3)\ln L$ for 1+1D CFT | Central charge extraction from H_screen confirmed numerically |
 
 ---
 
-## The Yang-Mills Mass Gap Thread
+## Approaches that do not work
 
-> **The Yang-Mills mass gap thread is superseded, and kept deliberately.**
->
-> The current account of the mass gap is [`entroptics-mass-gap`](https://github.com/Agience/entroptics-mass-gap):
+> The account of the mass gap is [`entroptics-mass-gap`](https://github.com/Agience/entroptics-mass-gap):
 > its paper and its `sorry`-free Lean 4 / Mathlib development reduce the gap at every physical
 > coupling to four named cited results, with the axiom footprint printed and the confinement read
-> certified at 99.9%. It is a **candidate**: the Lean development checks the reduction, not the four
-> physical inputs it reduces to. Where the thread calls the problem *"reduced to one open statement…
-> the Millennium Prize problem"*, the current account states the reduction more precisely — read it
-> instead.
+> certified at 99.9%. It is a candidate: the Lean development checks the reduction, not the four
+> physical inputs it reduces to. Read it for the reduction.
 >
-> **The prose is not rewritten, because its value is that it is dated.** Its *false shortcuts*
-> material records approaches that were tried and did not work, which the current paper does not
-> carry. That is the only surviving account of what failed, and rewriting it would destroy it.
->
-> Only the holographic-screen entropy identity is carried forward. The original *"area law ⇒ spectral
-> gap"* four-step chain is superseded.
+> This section records the shortcuts that do not reach a gap, which the paper does not carry. The
+> holographic-screen entropy identity is the one part that holds; the *"area law ⇒ spectral gap"*
+> chain does not.
 
 ### The one valid foundational identity
 
 The holographic screen `S` has SVD `S = U Sigma V^T`, and the screen entropy
-`H_screen = -sum_k p_k log2 p_k` over `p_k = sigma_k^2 / sum_j sigma_j^2` is **exactly** the bipartite
+`H_screen = -sum_k p_k log2 p_k` over `p_k = sigma_k^2 / sum_j sigma_j^2` is exactly the bipartite
 entanglement entropy across the screen's cut (the Schmidt decomposition IS the SVD). So the screen is an
 empirical entanglement-entropy estimator. This identity is correct and is the seed of the whole program. Its
-*current, correct* use is the **universal** part of the entanglement entropy (the c-function / a-anomaly),
+correct use is the universal part of the entanglement entropy (the c-function / a-anomaly),
 validated numerically.
 
-### What was superseded, and why
+### The area-law chain
 
-The original thread proposed: extraction budget `=> S_ent <= c_0 A` (area law) `=> ... =>` spectral gap, with
-a U(1)-vs-SU(N) "volume-law vs area-law" flip as the empirical discriminant. **This is superseded** by the
-work in the `entroptics-mass-gap` account, for reasons now proven:
+The chain extraction budget `=> S_ent <= c_0 A` (area law) `=> ... =>` spectral gap, with a U(1)-vs-SU(N)
+"volume-law vs area-law" flip as the empirical discriminant, does not reach a gap, for proven reasons:
 
-- **The leading entanglement area law is PHASE-BLIND in D >= 2.** A gapless Dirac point obeys the same area
+- The leading entanglement area law is PHASE-BLIND in D >= 2. A gapless Dirac point obeys the same area
   law as a gapped phase, so `S_ent <= c_0 A` (which the extraction budget gives) does NOT imply a gap. The
   gap lives in the *universal/subleading* part (the a-function), not the leading area law.
-- **The extraction budget is a CEILING, not a floor.** It bounds information from above; confinement (`B>0`)
-  is a floor. A ceiling cannot force a floor. This is why the current route uses a fixed-point/attractor
+- The extraction budget is a CEILING, not a floor. It bounds information from above; confinement (`B>0`)
+  is a floor. A ceiling cannot force a floor. This is why the route uses a fixed-point/attractor
   construction, not the budget-implies-gap chain.
-- **The "entanglement area law" is not the "Wilson-loop area law."** They are different surfaces of different
-  objects; conflating them is the recurring dead shortcut.
+- The "entanglement area law" is not the "Wilson-loop area law." They are different surfaces of different
+  objects; conflating them is a dead shortcut.
 
-What survives from Step 1 is only that the extraction budget gives the (phase-blind) entanglement area law,
-useful context, not a step toward the gap. The current reduction runs `gap <= sigma>0 <= B>0 <= a_IR=0 <= no
+What holds from the first step is only that the extraction budget gives the (phase-blind) entanglement area
+law, useful context, not a step toward the gap. The reduction runs `gap <= sigma>0 <= B>0 <= a_IR=0 <= no
 interacting IR CFT <= center unbroken`. That reduction and its rigorous backbone are in the
 `entroptics-mass-gap` account; the extraction axiom is the foundation that work builds on, not the place to
 read the proof.
@@ -236,15 +228,15 @@ read the proof.
 
 ## What This Is Not Yet
 
-This is a **research program**, not a completed theory. Missing:
+This is a research program, not a completed theory. Missing:
 
-- A **Lagrangian** — the dynamics, not just the limits. The extraction axiom constrains what observers can know; it does not yet specify how the underlying state evolves.
-- Derivation of the **Standard Model particle spectrum** — particle families and coupling constants remain unexplained.
+- A Lagrangian — the dynamics, not just the limits. The extraction axiom constrains what observers can know; it does not yet specify how the underlying state evolves.
+- Derivation of the Standard Model particle spectrum — particle families and coupling constants remain unexplained.
 - **Experimental predictions at accessible energy scales** — current tests of the Bekenstein bound require Planck-scale energy, which is not reachable.
-- **The Yang-Mills mass gap.** Reduced, in the `entroptics-mass-gap` account, to one open statement, *pure
-  SU(N) YM at θ=0 has no interacting IR conformal fixed point / the center `Z_N^(1)` is unbroken*. This is
-  the Millennium Prize problem. The old "area law ⇒ gap" framing is superseded, as set out under "The
-  Yang-Mills Mass Gap Thread".
+- The Yang-Mills mass gap. Reduced, in the `entroptics-mass-gap` account, to one open statement, *pure
+  SU(N) YM at θ=0 has no interacting IR conformal fixed point / the centre `Z_N^(1)` is unbroken*. This is
+  the Millennium Prize problem. The "area law ⇒ gap" framing does not reach it, as set out under
+  "Approaches that do not work".
 
 The analogy: Einstein had the equivalence principle (1907) before the field equations (1915). The right primitive was in hand. The Lagrangian took eight more years.
 
@@ -266,7 +258,7 @@ The analogy: Einstein had the equivalence principle (1907) before the field equa
 
 > Spacetime is the map of extraction rate differentials drawn by observers who do not know that is what they are measuring. General relativity is the exact description of that map in the limit of unbounded extraction. Quantum mechanics is its description at finite extraction. Gravity is the force felt by an observer whose extraction rate is not isotropic across their local region. The gravitational constant is the exchange rate between geometric area and information. Entanglement is shared extraction budget. The arrow of time is the accumulation direction of irreversible extraction events.
 >
-> All of this follows from one primitive: **no observer extracts more than B bits per event, where B is bounded by the area of their local horizon.**
+> All of this follows from one primitive: no observer extracts more than B bits per event, where B is bounded by the area of their local horizon.
 
 ---
 

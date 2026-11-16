@@ -1,6 +1,6 @@
 # 07 — A clinical practice's records, each reader seeing their part
 
-**For:** a small clinic whose records are read by physicians, clinicians, administrators and the
+For: a small clinic whose records are read by physicians, clinicians, administrators and the
 patients themselves, each of whom should see only their part.
 
 ## The story

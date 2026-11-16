@@ -1,12 +1,12 @@
 # Agience Prism Protocol
 
-Status: **Draft** — the language-neutral contract every prism leg (language SDK) implements.
+Status: Draft — the language-neutral contract every prism leg (language SDK) implements.
 Reference implementation: the Python leg at `agience-prism/py` (dist `agience-prism`, import `prism`).
 
 This document is the source of truth. A "leg" in any language (Python, TypeScript,
-C++, …) is a **conformant implementation** of what follows. It specifies *wire
-behavior* and the *required SDK surface* — not internal API shape, which each language
-renders idiomatically. Keywords **MUST / SHOULD / MAY** are used in the RFC 2119 sense.
+C++, …) is a conformant implementation of what follows. It specifies *wire
+behaviour* and the *required SDK surface* — not internal API shape, which each language
+renders idiomatically. Keywords MUST / SHOULD / MAY are used in the RFC 2119 sense.
 
 Three legs ship: `py` (Python), `js` (TypeScript) and `c` (C++17, for embedded / edge). They are
 not uniformly complete, and the sections below say per leg where they differ.
@@ -15,19 +15,19 @@ not uniformly complete, and the sections below say per leg where they differ.
 
 ## 1. What a leg is
 
-A leg is the SDK you embed to connect to the Agience platform **over the wire** —
-never by linking platform code. It has **two surfaces**; an SDK MUST provide at least
+A leg is the SDK you embed to connect to the Agience platform over the wire —
+never by linking platform code. It has two surfaces; an SDK MUST provide at least
 one and SHOULD provide both:
 
 - **Host surface (provider).** Build a **Host**: compute that *exposes capabilities*
   and is invoked by the platform.
   *(e.g. a Chorus persona, a desktop runtime exposing local tools. No embeddings host ships.)*
-- **Client surface (consumer).** Build a client that *uses* capabilities and reads/
-  writes artifacts. The consumer is an **MCP host+client**.
+- Client surface (consumer). Build a client that *uses* capabilities and reads/
+  writes artifacts. The consumer is an MCP host+client.
   *(e.g. the web app, a browser extension, an agent.)*
 
-The platform (Origin + Mantle) is reached over the wire. **No platform IP lives
-in a leg.** A leg is permissive-licensed (Apache-2.0).
+The platform (Origin + Mantle) is reached over the wire. No platform IP lives
+in a leg. A leg is permissive-licensed (Apache-2.0).
 
 The Python and TypeScript legs render these as two separate modules: `prism.host` /
 `@agience/prism/host` is the provider (an HTTP app serving operators), and `prism.server` /
@@ -39,19 +39,19 @@ minimal outbound HTTP client.
 
 | Term | Definition | MCP equivalent |
 |---|---|---|
-| **Host** | Compute that connects to the platform and exposes capabilities. | **Server**  (not MCP's "host") |
-| **Capability** (operator) | A unit of work a host exposes and runs, e.g. `embeddings.embed`. | **Tool** (or resource/prompt) |
-| **Artifact** | The data a capability reads/writes. Addressed `agience://<id>`. | **Resource** |
+| **Host** | Compute that connects to the platform and exposes capabilities. | Server  (not MCP's "host") |
+| Capability (operator) | A unit of work a host exposes and runs, e.g. `embeddings.embed`. | Tool (or resource/prompt) |
+| **Artifact** | The data a capability reads/writes. Addressed `agience://<id>`. | Resource |
 | **Platform** | Origin (identity) + Mantle (encrypted memory); routes invocations, stores artifacts. | the consumer's server target |
 | **Scope** | Entitlement grammar: `resource\|tool\|prompt : contentType : action [: anonymous]`. | capability + auth |
 
-> **The "Host" name clash.** In MCP, *Host* = the AI application (client side). In
-> Agience, *Host* = the compute that exposes capabilities = MCP's **Server** role. A
+> The "Host" name clash. In MCP, *Host* = the AI application (client side). In
+> Agience, *Host* = the compute that exposes capabilities = MCP's Server role. A
 > leg MUST document this so implementers don't mis-map the MCP SDK's roles.
 
 ## 3. MCP foundation — inherit, don't reimplement
 
-Agience is **MCP-native.** A leg that serves or consumes MCP MUST build on the target
+Agience is MCP-native. A leg that serves or consumes MCP MUST build on the target
 language's official MCP SDK rather than reimplement the protocol. The leg is a thin layer:
 
 ```
@@ -71,12 +71,12 @@ library, and the MCP surface is where it stops rather than where it differs.
 
 ## 4. Transport & endpoints
 
-- Consumer↔platform transport is **MCP over HTTP (streamable-http)**.
+- Consumer↔platform transport is MCP over HTTP (streamable-http).
 - An MCP server built with a leg is reachable at `POST <host>/mcp` — the TypeScript leg mounts
   that path explicitly, the Python leg inherits it from FastMCP's streamable-HTTP app. The Host
   surface is *not* MCP: it mounts each operator on a plain HTTP route, `/operators/<name>` by
   default, and an implementer may override the path (e.g. an operator's `/embed`).
-- Platform endpoints are discovered from **canonical config** (§Appendix):
+- Platform endpoints are discovered from canonical config (§Appendix):
   - `ORIGIN_URI` — identity/auth authority.
   - `MANTLE_URI` — artifact store, raw CRUD, search and events.
   - `CRYSTAL_URI` — the content-type gateway, where artifact operations dispatch.
@@ -96,7 +96,7 @@ actually read.
 ## 5. Identity & authentication
 
 ### 5.1 Authority roots to a person
-Delegation uses **RFC 8693 token exchange**: a service acts on a user's behalf with
+Delegation uses RFC 8693 token exchange: a service acts on a user's behalf with
 `sub = <person>` and `act = { sub: <service> }`, carrying `principal_type: "delegation"`. The
 Python and TypeScript legs both sign and verify such tokens (`sign_delegation_jwt` /
 `verify_delegation_jwt`, `signDelegationJwt` / `verifyDelegationJwt`), and verification confirms
@@ -113,14 +113,14 @@ host-side verifiers do not carry that rule: they accept a self-signed service to
 A host MUST verify every inbound bearer token before running a capability, trying these
 modes in order (as the reference `TokenVerifier` does):
 
-1. **Authority JWT (RS256).** Signature verified against the issuer's public key,
-   resolved from the **authority manifest** (inline JWKS) or the issuer's JWKS endpoint,
+1. Authority JWT (RS256). Signature verified against the issuer's public key,
+   resolved from the authority manifest (inline JWKS) or the issuer's JWKS endpoint,
    selected by `kid`. The manifest maps a service anchor (`origin`, `mantle`, `chorus`, …) →
    public key; an unknown `kid` reloads the manifest once, to tolerate key rotation. `iss` is
    checked against an allowed-issuer list when one is configured, and `aud` when expected
    audiences are configured.
-2. **Local HS256.** A shared secret, for co-located/dev hosts.
-3. **Static API key.** A pre-shared key, compared in constant time against an allowlist. Keys
+2. Local HS256. A shared secret, for co-located/dev hosts.
+3. Static API key. A pre-shared key, compared in constant time against an allowlist. Keys
    may be inline or read from a hot-reloaded directory, one file per consumer — drop or remove
    a file to grant or revoke without a redeploy.
 
@@ -130,7 +130,7 @@ A host declares which modes it accepts via config (`HOST_AUTHORITY_MANIFEST`,
 TypeScript legs, and overridable per-host by constructor argument). Verification failure MUST
 yield the auth error in §10.
 
-**A host with no mode configured is open** — it authorizes every request, and logs a warning at
+A host with no mode configured is open — it authorizes every request, and logs a warning at
 startup saying so. Configuring a mode is what closes it. A configured-but-empty key directory
 leaves the host open too, because there is nothing to check against.
 
@@ -172,14 +172,14 @@ Its tokens are EdDSA rather than RS256, and are verifiable by `jose` and PyJWT.
 
 A conformant Host SDK MUST let an implementer:
 
-1. **Construct a host** with a name/identity and inbound-auth config.
-2. **Declare capabilities.** Each capability is registered by name, `<domain>.<verb>`
+1. Construct a host with a name/identity and inbound-auth config.
+2. Declare capabilities. Each capability is registered by name, `<domain>.<verb>`
    (e.g. `embeddings.embed`), and mounted as an HTTP route on the host app. The handler's type
    annotations drive request and response validation.
-3. **Handle invocation** with this order:
+3. Handle invocation with this order:
    `verify inbound token (§5.2) → run → return result`. Both serving legs enforce the token check
    by attaching it as a dependency of every operator route.
-4. **Register / advertise** to the platform: a host self-registers by `POST {EMBER_URI}/hosts/register`
+4. Register / advertise to the platform: a host self-registers by `POST {EMBER_URI}/hosts/register`
    with `{"name": …, "operators": [...]}` and its connection token as the bearer. The endpoint is
    served by the Ember leaf (`ember/surface/serve.py`) and gated by `EMBER_INVOKE_TOKEN`; Mantle
    serves no `/hosts` route. Registration is opt-in: a host with no token, or no `EMBER_URI`, serves
@@ -226,7 +226,7 @@ The client does not need to know which host backs a capability. The TypeScript l
 
 ## 8. Capability & scope model
 
-- A capability invocation is authorized by a **scope**: `type : contentType : action`, with an
+- A capability invocation is authorized by a scope: `type : contentType : action`, with an
   optional `:anonymous` suffix; the default is identified access. `type` is one of `resource`,
   `tool`, `prompt` (the MCP primitives); `action` is one of `read`, `write`, `search`, `invoke`,
   `delete`, `create`; `contentType` is a content type or a wildcard (`text/markdown`, `text/*`,
@@ -240,7 +240,7 @@ The client does not need to know which host backs a capability. The TypeScript l
   (`mantle/db/access.py`), in CRUDEASIO terms — public is the un-keyed top that everyone reads
   with no grant, and grants only add private or owned reach on top of it. Grants are the unit of
   entitlement; "grants are keys."
-- Capabilities MAY be **closed / entitlement-gated**: a host may refuse unless the caller holds a
+- Capabilities MAY be closed / entitlement-gated: a host may refuse unless the caller holds a
   feature grant, which is how premium and closed hosts work without any protocol change. The
   mechanism is the special scope `licensing:entitlement:<name>`, which has no parse under the
   content-type grammar above. A host reads the entitlements out of its verified operator token's
@@ -255,9 +255,9 @@ host that gates on an entitlement does so in its own tool code, as `ophan` does.
 ## 9. Content types
 
 - Content types are `application/vnd.agience.<name>+json`. A host declares the types it owns at
-  registration; the content-type gateway resolves `content_type → behavior` and routes
+  registration; the content-type gateway resolves `content_type → behaviour` and routes
   operations to the owning host.
-- The gateway is **Crystal** — `agience-crystal`, its own Apache-2.0 repository (dist
+- The gateway is Crystal — `agience-crystal`, its own Apache-2.0 repository (dist
   `agience-crystal`, import `crystal`), not a package inside Chorus. It reaches Origin over HTTP
   at `ORIGIN_URI` rather than importing it, and a test holds `crystal → origin` at zero import
   sites.
@@ -324,7 +324,7 @@ An SDK is a conformant leg if it:
 3. enforces inbound verification (§5.2) on the host surface;
 4. uses only canonical config names (§4, Appendix);
 5. produces the typed errors in §10;
-6. passes the shared **conformance vectors** published alongside this spec.
+6. passes the shared conformance vectors published alongside this spec.
 
 The vectors exist and are the executable form of the parts of this document they cover. They ship
 as package data inside the Python leg (`prism/vectors/*.json`), so `pip install agience-prism` is
@@ -366,7 +366,7 @@ two checkouts.
 ## 14. Canonical JSON and content addressing
 
 Every content address in the system is a sha256 over one serialization, and all three legs
-implement it: **RFC 8785 (JCS) canonical JSON**. Two hosts agree on a digest only if they agree on
+implement it: RFC 8785 (JCS) canonical JSON. Two hosts agree on a digest only if they agree on
 three independent things, and JCS pins all three — strings are raw UTF-8 with no `\uXXXX` escaping
 of non-ASCII; numbers render per ECMAScript `Number::toString`; keys sort by UTF-16 code units,
 not code points. This is what the shared vectors in §12 are mostly checking, and a leg that gets
@@ -378,11 +378,11 @@ it; every consumer imports it rather than vendoring it.
 
 Built on top of it, and also pinned by the vectors:
 
-- **The crystal contract** (`prism.crystal_model`, `crystal.ts`) — validate, hash
+- The crystal contract (`prism.crystal_model`, `crystal.ts`) — validate, hash
   (`crystal_sha`), and `verify`, which re-hashes a crystal artifact's content and refuses to
   ground it on a mismatch. Client-side integrity, computed locally rather than taken from the
   server. Crystal re-exports this from the Python leg rather than holding a copy.
-- **The structural address** (`prism.structural`, `structural.ts`) — a deterministic-CBOR sha256
+- The structural address (`prism.structural`, `structural.ts`) — a deterministic-CBOR sha256
   (`cbor-det-sha256`) that refuses values it cannot address faithfully rather than silently
   encoding them as something else.
 - **Bundle verification** — verify a payload against a claimed `cas/sha256(<hex>)` reference
@@ -404,7 +404,7 @@ check and nothing more: it catches `webgpu` as a typo for `compute.gpu` before t
 into a manifest. Whether a capability is present, reachable or permitted is answered elsewhere —
 by propagation for the first two, by the grant on the energy for the third.
 
-The C++ leg builds this into a **signed capability manifest**
+The C++ leg builds this into a signed capability manifest
 (`application/vnd.agience.prism-manifest+json`). A manifest is bidirectional: each capability
 carries `in` (world → frame, the host can sense this) and `out` (frame → world, the host can
 actuate this), with an optional `scope` narrowing it to a path prefix or an origin. It is
@@ -440,7 +440,7 @@ command.
 | `CHORUS_URI` | host / persona discovery | dev default `http://localhost:8082` |
 | `EMBER_URI` | the local leaf — serves `POST /hosts/register` | dev default `http://localhost:8091`, but host registration resolves it with an empty default so registration stays opt-in |
 | `KEYS_DIR` | host signing/identity keys (signing hosts only) | no default; `$KEYS_DIR/authority.manifest.json` is the manifest path when that file exists |
-| inbound-auth mode config | one of authority-JWT / HS256 / static key (§5.2) | the static-key variable a host declares. EMBEDDINGS_URI / EMBEDDINGS_API_KEY are **not** a live example: crystal marks them left-behind shims, and mantle's only embeddings implementation is an unconfigured stub, so no embeddings host ships. |
+| inbound-auth mode config | one of authority-JWT / HS256 / static key (§5.2) | the static-key variable a host declares. EMBEDDINGS_URI / EMBEDDINGS_API_KEY are not a live example: crystal marks them left-behind shims, and mantle's only embeddings implementation is an unconfigured stub, so no embeddings host ships. |
 
 `EMBER_URI` names the leaf because the leaf owns what host self-registration touches: the store the
 registration writes to, and the `EMBER_INVOKE_TOKEN` gate that protects it. Addressing it anywhere

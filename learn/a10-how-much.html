@@ -197,53 +197,53 @@ p.formula b{color:var(--teal)}
 <p class="eyebrow">Unit A10 &middot; the instrument</p>
 <h1>How Much<br>Is <em>Enough</em>?</h1>
 <p class="lead">The question nobody asks until a read comes back empty. Every unit so far has shown
-you what the instrument says. This one is about <strong>when it is entitled to say anything</strong>.</p>
+you what the instrument says. This one is about when it is entitled to say anything.</p>
 <p>Two units meet it on a single record each. Unit A5, earlier in this track, finds a sequence whose
 entropy falls more steeply than English and carries no structure. The capstone, unit E1, runs a
 control that resolves nothing across twelve rows at three widths &mdash; and the grid below settles
 which of the two explanations that leaves.</p>
-<p class="note">The measurement here plants a signal of <strong>known rank 3</strong> in noise,
+<p class="note">The measurement here plants a signal of known rank 3 in noise,
 then asks the instrument how many modes it resolves &mdash; across a grid of shapes, with
-<strong>7 seeds in every cell</strong>, so that every cell reports a spread.</p>
+7 seeds in every cell, so that every cell reports a spread.</p>
 </section>
 
 <section class="slide">
 <h2>The grid</h2>
-<p>Modes resolved from a signal planted with rank <strong>3</strong>. Median over 7 seeds. A
+<p>Modes resolved from a signal planted with rank 3. Median over 7 seeds. A
 <span class="teal">green</span> cell found all 3; an <span class="amber">amber</span> cell
-resolved <strong>nothing at all</strong>.</p>
+resolved nothing at all.</p>
 <table class="tab"><thead><tr><th>rows &darr; &nbsp; columns &rarr;</th><th>4</th><th>8</th><th>16</th><th>64</th><th>256</th></tr></thead>
 <tbody><tr><td>8</td><td class='hit'>0</td><td class=''>1</td><td class=''>1</td><td class=''>2</td><td class=''>2</td></tr><tr><td>20</td><td class=''>1</td><td class=''>1</td><td class=''>2</td><td class='ok'>3</td><td class='ok'>3</td></tr><tr><td>50</td><td class=''>1</td><td class=''>2</td><td class='ok'>3</td><td class='ok'>3</td><td class='ok'>3</td></tr><tr><td>200</td><td class=''>1</td><td class=''>2</td><td class='ok'>3</td><td class='ok'>3</td><td class='ok'>3</td></tr><tr><td>800</td><td class=''>2</td><td class=''>2</td><td class='ok'>3</td><td class='ok'>3</td><td class='ok'>3</td></tr></tbody></table>
-<p class="warn">Read the leftmost column downwards. At <strong>four columns the best any number of
-rows achieves is 2</strong> &mdash; eight hundred rows still misses a mode that twenty rows at
-sixty-four columns finds. <strong>Going down the table is the weaker lever</strong>, and going down
+<p class="warn">Read the leftmost column downwards. At four columns the best any number of
+rows achieves is 2 &mdash; eight hundred rows still misses a mode that twenty rows at
+sixty-four columns finds. Going down the table is the weaker lever, and going down
 the table is what most people mean by &ldquo;get more data&rdquo;.</p>
-<p class="note cool">The cell at 20 rows by 64 columns resolves all 3, from <strong>20
-rows</strong>. Width is what sets the ceiling: the modes have to be distinguishable in the space
+<p class="note cool">The cell at 20 rows by 64 columns resolves all 3, from 20
+rows. Width is what sets the ceiling: the modes have to be distinguishable in the space
 they live in, and a narrow record gives them too little room to separate, at any length.</p>
 </section>
 
 <section class="slide">
 <h2>The other lever</h2>
-<p>The grid holds the noise at <strong>0.30</strong> throughout, which leaves one obvious objection
+<p>The grid holds the noise at 0.30 throughout, which leaves one obvious objection
 standing: perhaps four columns fail because the noise is loud for them, and a cleaner signal would
 recover the missing mode. That is a testable claim, so here it is tested &mdash; the same narrow
-shapes, taken down to a noise level <strong>300 times quieter</strong> than the grid's.</p>
+shapes, taken down to a noise level 300 times quieter than the grid's.</p>
 <table class="tab"><thead><tr><th>shape &nbsp; &nbsp; noise &rarr;</th><th>0.001</th><th>0.01</th><th>0.1</th><th>0.3</th></tr></thead>
 <tbody><tr><td>800&times;4</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>200&times;4</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>200&times;8</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td>50&times;8</td><td>2</td><td>2</td><td>2</td><td>2</td></tr></tbody></table>
-<p class="warn">Every row is flat. Eight hundred rows by four columns resolves <strong>2</strong> at
-the grid's noise and <strong>2</strong> at a noise 300 times smaller. <strong>A narrow record's
-ceiling is set by its shape, and it holds at every noise level.</strong></p>
+<p class="warn">Every row is flat. Eight hundred rows by four columns resolves 2 at
+the grid's noise and 2 at a noise 300 times smaller. A narrow record's
+ceiling is set by its shape, and it holds at every noise level.</p>
 <p>Width buys resolution in exactly the conditions where cleanliness leaves the answer where it was.
 Below: 20 rows &mdash; the short record from the grid &mdash; at four widths, with the noise now
 <em>at or above the scale of the signal itself</em>.</p>
 <table class="tab"><thead><tr><th>width &nbsp; &nbsp; noise &rarr;</th><th>1</th><th>2</th><th>3</th></tr></thead>
 <tbody><tr><td>64 columns</td><td class=''>2</td><td class=''>2</td><td class=''>1</td></tr><tr><td>128 columns</td><td class='ok'>3</td><td class=''>2</td><td class=''>2</td></tr><tr><td>256 columns</td><td class='ok'>3</td><td class='ok'>3</td><td class=''>2</td></tr><tr><td>512 columns</td><td class='ok'>3</td><td class='ok'>3</td><td class='ok'>3</td></tr></tbody></table>
-<p class="warn">At noise <strong>3</strong> &mdash; louder than the thing being measured &mdash;
-64 columns resolve <strong>1</strong> and 512 columns resolve <strong>3</strong>, the full planted
+<p class="warn">At noise 3 &mdash; louder than the thing being measured &mdash;
+64 columns resolve 1 and 512 columns resolve 3, the full planted
 rank, from the same 20 rows.</p>
-<p class="formula">width &rarr; <b>the ceiling</b> &nbsp; &middot; &nbsp; noise &rarr; <b>how much
-of it you reach</b></p>
+<p class="formula">width &rarr; the ceiling &nbsp; &middot; &nbsp; noise &rarr; how much
+of it you reach</p>
 <p class="note cool">Which makes &ldquo;our data is noisy&rdquo; and &ldquo;our data is narrow&rdquo;
 two different problems with two different remedies, and the instrument tells them apart. A record
 that answers the same way however clean it gets is narrow. One that improves the moment it is
@@ -252,22 +252,22 @@ widened was noisy.</p>
 
 <section class="slide">
 <h2>And where it reads zero</h2>
-<p>One cell in the grid resolved nothing at all, across every seed: <strong>8&times;4</strong>. Not a small
+<p>One cell in the grid resolved nothing at all, across every seed: 8&times;4. Not a small
 count. Zero.</p>
-<p class="formula">too little record &rarr; <b>no answer</b>, not a weak one</p>
+<p class="formula">too little record &rarr; no answer, not a weak one</p>
 <p>That is the zero doing exactly what it is for. A read that returned &ldquo;0.03 modes&rdquo;
 on a record too small to support the question would invite belief in a structure the record cannot
 evidence. Returning nothing says <em>ask me again with more</em>.</p>
 <p>The same grid answers a question left open two units earlier, about a record that was small in
 one direction and wide in the other.</p>
 <p class="warn"><strong>Twelve rows is enough to carry an answer.</strong> Unit E1's positive
-control ran on a bag of word vectors shaped <strong>12 rows by 512 columns</strong>. Plant a rank-3
+control ran on a bag of word vectors shaped 12 rows by 512 columns. Plant a rank-3
 signal at exactly that shape and this measurement resolves
-a median of <strong>3</strong> (2 to 3 across 7 seeds) &mdash; the full planted rank.</p>
+a median of 3 (2 to 3 across 7 seeds) &mdash; the full planted rank.</p>
 <p>So E1's reading is settled by what its record <em>carries</em>. A record of that shape can hold a
 signal of that rank, which leaves the explanation E1 gave: these reads are about structure along an
 ordered axis, and a bag of words is unordered.</p>
-<p class="note cool">The spread is what makes that a measurement. <strong>7 seeds</strong> at that
+<p class="note cool">The spread is what makes that a measurement. 7 seeds at that
 shape return a median of 3, running from 2 to 3. A single draw reports one of those numbers and
 gives no way to tell which one it drew.</p>
 </section>
@@ -278,20 +278,20 @@ gives no way to tell which one it drew.</p>
 is the more dangerous direction. Unit A5 met it head on.</p>
 <p>Reduce a company's monthly moves to three symbols &mdash; up, flat, down &mdash; and measure how
 predictable the sequence is as you look at longer and longer blocks. The curve falls
-<strong>more steeply than English</strong>. It looks like a discovery.</p>
+more steeply than English. It looks like a discovery.</p>
 <table class="tab"><thead><tr><th></th><th>what there is</th></tr></thead><tbody>
 <tr><td>symbols in the sequence</td><td>70</td></tr>
 <tr><td>possible blocks of 8, from a 3-symbol alphabet</td><td class="hit">6,561</td></tr>
 <tr><td>ratio</td><td>about 1 observation per <strong>93</strong> possibilities</td></tr>
 </tbody></table>
 <p class="warn">Almost every block the estimator sees is one it has never seen before, so it looks
-perfectly predictable &mdash; each block has, in the data, exactly one continuation. <strong>A
-shortage of data reads exactly like structure.</strong></p>
-<p>The instrument catches it, and A5 shows how: redundancy comes back <strong>exactly
-0.0000</strong>, the surrogate test finds no onset, and the largest z is <strong>+1.12</strong>.
+perfectly predictable &mdash; each block has, in the data, exactly one continuation. A
+shortage of data reads exactly like structure.</p>
+<p>The instrument catches it, and A5 shows how: redundancy comes back exactly
+0.0000, the surrogate test finds no onset, and the largest z is +1.12.
 Two charts sloped downward; one of them meant it.</p>
-<p class="note">The rule that falls out is this: <strong>ask what your estimator needs before you
-read its output</strong>, and prefer a read that lands on zero when the record cannot carry the
+<p class="note">The rule that falls out is this: ask what your estimator needs before you
+read its output, and prefer a read that lands on zero when the record cannot carry the
 question.</p>
 </section>
 
@@ -309,11 +309,11 @@ have shown it. <strong>Those are different, and the shape tells you which</stron
 </tbody></table>
 <p class="warn">And the scope of it. The noise level was swept and the ceiling held; what stays
 fixed here is the construction &mdash; a low-rank signal in additive noise, read at one instrument
-setting. On another construction the boundary sits somewhere else. <strong>What transfers is the
-method</strong>: plant something you know the answer to, sweep the shape, and find out where your
+setting. On another construction the boundary sits somewhere else. What transfers is the
+method: plant something you know the answer to, sweep the shape, and find out where your
 own reads stop working <em>before</em> you rely on one.</p>
 <p class="note cool">Which is the same discipline unit A7 applied to the noise floor, and the same
-one behind the exact zero. <strong>Calibrate the instrument on a case whose answer you already know.</strong>
+one behind the exact zero. Calibrate the instrument on a case whose answer you already know.
 It is the cheapest check in this entire course and the one most often skipped.</p>
 </section>
 

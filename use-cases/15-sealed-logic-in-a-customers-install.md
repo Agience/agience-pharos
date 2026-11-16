@@ -1,6 +1,6 @@
 # 15 — Proprietary logic delivered sealed into a customer's own install
 
-**For:** a software vendor whose value is its method — prompts, rules, analytic procedures — and
+For: a software vendor whose value is its method — prompts, rules, analytic procedures — and
 whose customers will only run software inside their own network.
 
 ## The story

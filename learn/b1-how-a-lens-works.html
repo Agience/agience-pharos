@@ -196,10 +196,10 @@ ol{color:var(--ink2); max-width:64ch; line-height:1.7}
 <h1>How a <em>Lens</em><br>Works</h1>
 <p class="lead">Track A taught what a screen reads. This is about the thing that does the reading
 &mdash; and about how little the library is willing to take on faith about it.</p>
-<p>A lens is a <strong>name and two conversions</strong>. <code>entry</code> takes a surface onto
+<p>A lens is a name and two conversions. <code>entry</code> takes a surface onto
 the shared basis and is required. <code>inverse</code> brings a frame back out, and is needed only
 to render through that side or to certify it.</p>
-<p class="note">Everything else a lens carries is <strong>its own physics</strong>: where it
+<p class="note">Everything else a lens carries is its own physics: where it
 balances (<code>zero</code>), how it counts energy (<code>energy</code>), and what it considers
 noise (<code>null</code>). Each defaults to a derived read and each may be declared. The library's
 own words: <em>&ldquo;the system owns the law, the library owns the measurement.&rdquo;</em></p>
@@ -210,8 +210,8 @@ needed.</p>
 
 <section class="slide">
 <h2>A lens is certified, and the certificate can fail</h2>
-<p>Registering a conversion does not declare it good. The library hands you <strong>two
-certificates</strong>, and both can come back
+<p>Registering a conversion does not declare it good. The library hands you two
+certificates, and both can come back
 negative on a conversion you just registered.</p>
 <table class="tab"><thead><tr><th>certificate</th><th>the question</th><th>fails when</th>
 </tr></thead><tbody>
@@ -221,27 +221,27 @@ whole</td></tr>
 <tr><td><code>certify</code></td><td>is <code>inverse(entry(x))</code> the surface again?</td>
 <td>something the instrument could see did not survive the round trip</td></tr>
 </tbody></table>
-<p>Neither is a tolerance you choose. Both decide with the <strong>same instrument every other unit
-uses</strong> &mdash; does the leftover resolve any structure above this screen's own noise floor
+<p>Neither is a tolerance you choose. Both decide with the same instrument every other unit
+uses &mdash; does the leftover resolve any structure above this screen's own noise floor
 &mdash; so a lens is judged by the reader that will be reading through it.</p>
-<p class="note cool">That is the whole design in one line: <strong>the residual is put back on a
-screen and read.</strong> If the instrument cannot see what was lost, nothing was lost as far as
+<p class="note cool">That is the whole design in one line: the residual is put back on a
+screen and read. If the instrument cannot see what was lost, nothing was lost as far as
 anything downstream is concerned.</p>
 </section>
 
 <section class="slide">
 <h2>What a lens must preserve, one: linearity</h2>
-<p>Two departures, both measured <em>in balance</em>. <strong>Additivity</strong> converts the
+<p>Two departures, both measured <em>in balance</em>. Additivity converts the
 modes together and compares against converting them one at a time.
-<strong>Homogeneity</strong> converts a scaled frame and compares against scaling the conversion.</p>
+Homogeneity converts a scaled frame and compares against scaling the conversion.</p>
 <table class="tab"><thead><tr><th>lens</th><th>additivity</th><th>homogeneity</th><th>modes</th>
 <th></th></tr></thead><tbody><tr><td>identity</td><td>0</td><td>0</td><td>4</td><td class=''>linear</td></tr><tr><td>squaring</td><td>0.674851</td><td>1</td><td>4</td><td class='hit'>NOT linear</td></tr><tr><td>affine, +1000</td><td>2.32671e-13</td><td>3.98654e-14</td><td>4</td><td class=''>linear</td></tr><tr><td>a matrix that mixes every mode</td><td>2.17007e-16</td><td>0</td><td>4</td><td class=''>linear</td></tr></tbody></table>
-<p>Squaring departs on both and is caught: additivity <strong>0.6749</strong>. The other two rows are
+<p>Squaring departs on both and is caught: additivity 0.6749. The other two rows are
 the ones worth sitting with.</p>
 <p class="note"><strong>Affine reads as linear</strong> (2.33e-13). Adding a constant is not a linear map
 &mdash; but the side's zero absorbs a constant offset, and the screen never sees it. What is
 certified is linearity <em>as the reader experiences it</em>.</p>
-<p class="note cool"><strong>A matrix that mixes every mode also reads as linear</strong>
+<p class="note cool">A matrix that mixes every mode also reads as linear
 (2.17e-16) &mdash; and it should. &ldquo;Passes modes independently&rdquo; does not mean
 &ldquo;leaves modes alone&rdquo;; it means the conversion of a sum is the sum of the conversions.
 This row is the control on that reading.</p>
@@ -251,19 +251,19 @@ This row is the control on that reading.</p>
 <h2>A lens that reads <em>linear</em> without being tested</h2>
 <p>Read linearity on a lens that has not been <em>placed</em> and it comes back
 <code>additivity = nan</code>, <code>modes = 0</code> &mdash; at 2, 4 and 16 columns. The identity lens reads
-<strong>linear</strong>, and that verdict is worth nothing.</p>
+linear, and that verdict is worth nothing.</p>
 <table class="tab"><thead><tr><th>columns in the record</th><th>modes</th><th>additivity</th>
 <th>verdict</th></tr></thead><tbody><tr><td>2</td><td>0</td><td>nan</td><td><strong>linear</strong></td></tr><tr><td>4</td><td>0</td><td>nan</td><td><strong>linear</strong></td></tr><tr><td>16</td><td>0</td><td>nan</td><td><strong>linear</strong></td></tr></tbody></table>
 <table class="tab"><thead><tr><th>lens</th><th>modes, unplaced</th><th>additivity</th>
 <th>modes, placed</th><th>additivity</th></tr></thead><tbody><tr><td>identity</td><td>0</td><td>nan</td><td>4</td><td>0</td></tr><tr><td>squaring</td><td>0</td><td>nan</td><td>4</td><td>0.674851</td></tr><tr><td>affine, +1000</td><td>0</td><td>nan</td><td>4</td><td>2.32671e-13</td></tr><tr><td>a matrix that mixes every mode</td><td>0</td><td>nan</td><td>4</td><td>2.17007e-16</td></tr></tbody></table>
-<p>The additivity check splits the surface into <strong>as many modes as the beam carries</strong>,
+<p>The additivity check splits the surface into as many modes as the beam carries,
 and it gets that number from the beam &mdash; so a lens that has never been <code>place</code>d has
-no beam, gets zero, and the check <strong>silently does not run</strong>. What is left is
+no beam, gets zero, and the check silently does not run. What is left is
 homogeneity alone.</p>
 <p class="warn">The library states the condition. <code>modes</code> is a field on the result
 <em>for this reason</em>, and its docstring says the check &ldquo;needs 2&rdquo;. It sits one line
 above <code>linear: True</code>.</p>
-<p class="note cool">The tell is the <strong>uniformity</strong>. The same answer at every width,
+<p class="note cool">The tell is the uniformity. The same answer at every width,
 for conversions that should differ, is a property of the harness: a real property varies with what
 it is measured on. Three widths returning
 <code>nan</code> three times is that signature.</p>
@@ -272,26 +272,26 @@ it is measured on. Three widths returning
 <section class="slide">
 <h2>What a lens must preserve, two: the round trip</h2>
 <p><code>certify</code> asks whether <code>inverse(entry(x))</code> is the surface again. The
-decision is a <strong>conjunction of two derived checks</strong>, and the interesting part is why
+decision is a conjunction of two derived checks, and the interesting part is why
 one of them is not enough.</p>
 <ol>
 <li><strong>the residual resolves nothing</strong> &mdash; put the leftover on its own screen and
 read it: <code>K_signal == 0</code> means no structure survived that the instrument could see. The
-table below reports that screen's largest singular value, written <strong>&sigma;</strong> (sigma),
+table below reports that screen's largest singular value, written &sigma; (sigma),
 against the noise floor it is judged by &mdash; and where a residual is exactly zero there is no
-screen to read, so the floor is <strong>&infin;</strong> (infinity);</li>
+screen to read, so the floor is &infin; (infinity);</li>
 <li><strong>the round trip beats returning nothing</strong> &mdash; <code>residual &lt; 1</code>,
 where 1 is the residual of the trivial inverse that hands back nothing at all.</li>
 </ol>
 <table class="tab"><thead><tr><th>lens</th><th>residual</th><th>&sigma; top</th><th>floor</th>
 <th>K signal</th><th>lossless</th></tr></thead><tbody><tr><td>identity</td><td>0</td><td>0</td><td>&infin;</td><td>0</td><td class=''>yes</td></tr><tr><td>drops a mode, keeps the energy</td><td>0.729452</td><td>39.73</td><td>26.81</td><td>1</td><td class='hit'>NO</td></tr><tr><td>returns unstructured noise</td><td>1.40319</td><td>31.37</td><td>30.75</td><td>1</td><td class='hit'>NO</td></tr></tbody></table>
-<p class="note">Row two is built to defeat check 2 alone: <strong>every joule comes back</strong>
+<p class="note">Row two is built to defeat check 2 alone: every joule comes back
 &mdash; it is renormalised to the original energy &mdash; and the residual is
-<strong>0.7295</strong>, comfortably under 1. Only check 1 catches it, because the direction it threw
-away is structure and shows up at &sigma; <strong>39.7</strong> against a floor of
-<strong>26.8</strong>.</p>
+0.7295, comfortably under 1. Only check 1 catches it, because the direction it threw
+away is structure and shows up at &sigma; 39.7 against a floor of
+26.8.</p>
 <p class="note">Row three is built to defeat check 1 alone: the surface is discarded and replaced
-with noise. Its residual is <strong>1.4032</strong> &mdash; worse than returning nothing &mdash; and
+with noise. Its residual is 1.4032 &mdash; worse than returning nothing &mdash; and
 that is check 2's entire job.</p>
 </section>
 
@@ -302,22 +302,22 @@ is a claim about a population, so one draw cannot settle it. 1000 draws at each 
 <svg class="fig-bars" viewBox="0 0 560 110" width="560" height="110" role="img" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block"><text x="8.0" y="14.0" font-family="'Libre Franklin',system-ui,sans-serif" font-size="12.5" font-weight="600" fill="var(--ink,#1b1d22)" text-anchor="start">share of draws where check 1 alone would have passed a noise replacement</text><rect x="27.8" y="28" width="279.0" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="19.8" y="41.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">x1</text><text x="504.0" y="41.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.57</text><rect x="27.8" y="54" width="465.3" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="19.8" y="67.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">x5</text><text x="504.0" y="67.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.94</text><rect x="27.8" y="80" width="470.2" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="19.8" y="93.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">x50</text><text x="504.0" y="93.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.95</text></svg>
 <table class="tab"><thead><tr><th>noise amplitude</th><th>check 1 alone would pass</th>
 <th>check 2 catches it</th></tr></thead><tbody><tr><td>&times;1</td><td>566 / 1000</td><td>1000 / 1000</td></tr><tr><td>&times;5</td><td>944 / 1000</td><td>1000 / 1000</td></tr><tr><td>&times;50</td><td>954 / 1000</td><td>1000 / 1000</td></tr></tbody></table>
-<p>At &times;1 it is a coin flip &mdash; <strong>566 of 1000</strong>, 0.566 &mdash; because noise at
-the signal's own scale sometimes throws up a bump the instrument calls a mode. At <strong>&times;50
-the noise slips past check 1 in 954 draws out of 1000</strong>, 0.954.</p>
-<p class="warn">That is the direction nobody expects. <strong>Louder damage is easier to miss</strong>
+<p>At &times;1 it is a coin flip &mdash; 566 of 1000, 0.566 &mdash; because noise at
+the signal's own scale sometimes throws up a bump the instrument calls a mode. At &times;50
+the noise slips past check 1 in 954 draws out of 1000, 0.954.</p>
+<p class="warn">That is the direction nobody expects. Louder damage is easier to miss
 by the structural check, because loudness is not structure. Check 2 &mdash; the dull one, a single
-comparison against returning nothing &mdash; catches it <strong>1000 out of 1000 at every
-amplitude</strong>.</p>
+comparison against returning nothing &mdash; catches it 1000 out of 1000 at every
+amplitude.</p>
 <p class="warn"><strong>And the rise stops.</strong> &times;5 reads 0.944 and &times;50 reads
 0.954 &mdash; a difference of 0.010, which is nothing. The lesson is <em>at the signal's own scale the
 structural check is a coin flip, and above it the check is simply blind</em>; it is not a slope that
 keeps climbing.</p>
-<p class="note">This slide rested on <strong>20</strong> draws until 2026-08-28 and 20 draws told
+<p class="note">This slide rested on 20 draws until 2026-08-28 and 20 draws told
 three stories the population does not support. &times;1 read 8/20 &mdash; 0.400, which nobody would
 call a coin flip &mdash; while the prose beside it called it one. &times;50 read 20 of 20 and the
 prose called it <em>unanimous</em>. And 19/20 against 20/20 looked like a rise continuing to a
-ceiling. A draw here is <strong>milliseconds</strong>: 20 was never the affordable choice, it was
+ceiling. A draw here is milliseconds: 20 was never the affordable choice, it was
 the unexamined one.</p>
 <p class="note cool">A conjunction is not belt-and-braces here. Each check has a family of failures
 only the other one sees, and both families are easy to build by accident.</p>
@@ -326,21 +326,21 @@ only the other one sees, and both families are easy to build by accident.</p>
 <section class="slide">
 <h2>And what it is allowed to drop</h2>
 <p>Not everything that fails to cross is a fault. <code>Transfer</code> answers what
-<em>can</em> cross &mdash; a bound set by the two beams' phase space, <strong>with no conversion in
-it</strong>. <code>realise</code> then asks what the receiving lens's own conversion actually
+<em>can</em> cross &mdash; a bound set by the two beams' phase space, with no conversion in
+it. <code>realise</code> then asks what the receiving lens's own conversion actually
 delivers against that bound.</p>
 <p class="formula">realised &nbsp;=&nbsp; ideal &times; efficiency</p>
 <table class="tab"><thead><tr><th>receiving lens</th><th>ideal</th><th>realised</th>
 <th>efficiency</th><th>shortfall</th></tr></thead><tbody><tr><td>a faithful inverse</td><td>727.3968</td><td>727.3968</td><td class='hit'>1.0000</td><td>0.0000</td></tr><tr><td>an inverse that halves the surface</td><td>727.3968</td><td>181.8492</td><td class='hit'>0.2500</td><td>545.5476</td></tr></tbody></table>
-<p>A faithful inverse reaches the bound exactly &mdash; efficiency <strong>1.0000</strong>. Halving
-the surface on the way back gives <strong>0.25</strong>, and the missing <strong>545.5</strong>
+<p>A faithful inverse reaches the bound exactly &mdash; efficiency 1.0000. Halving
+the surface on the way back gives 0.25, and the missing 545.5
 <em>belongs to the lens</em>, not to the geometry.</p>
 <p class="note">That split is the whole reason the two reads are separate. Energy that cannot cross
 because the phase space forbids it is physics and no design will recover it. Energy lost in the
-conversion is <strong>engineering</strong>, and the library names the nonimaging methods that exist
+conversion is engineering, and the library names the nonimaging methods that exist
 to remove it &mdash; CPC, flow-line, SMS.</p>
 <p class="note cool">Efficiency above 1 is not an error condition. It is reported as measured, and
-it means the registered conversion is <strong>active</strong> &mdash; it put out more than it took
+it means the registered conversion is active &mdash; it put out more than it took
 in.</p>
 </section>
 
@@ -351,23 +351,23 @@ a residual and a p-value, and <code>closed</code> where the remainder is what a 
 show anyway.</p>
 <table class="tab"><thead><tr><th>the left side's zero</th><th>total</th><th>residual</th>
 <th>p</th><th></th></tr></thead><tbody><tr><td>the derived zero (the column mean)</td><td>7.17204e-14</td><td>9.08326e-17</td><td>1</td><td>closed</td></tr><tr><td>a side that DECLARES its zero is 0</td><td>0.374264</td><td>0.000467831</td><td>0.999908</td><td>closed</td></tr></tbody></table>
-<p class="warn">Read the first row carefully. Under the <strong>derived</strong> zero &mdash; the
-column mean &mdash; the residual is <strong>9.1e-17</strong> and the side reads closed. It could not
+<p class="warn">Read the first row carefully. Under the derived zero &mdash; the
+column mean &mdash; the residual is 9.1e-17 and the side reads closed. It could not
 have read anything else. <em>The column mean is defined as the point where the column mean is
 zero</em>, so the check is comparing a quantity against its own definition, and the answer is
 arithmetic.</p>
-<p>The library says so plainly: under the default zero the residual is <strong>0 by
-construction</strong> and every side reads closed; <em>&ldquo;a side that declares its OWN zero is
+<p>The library says so plainly: under the default zero the residual is 0 by
+construction and every side reads closed; <em>&ldquo;a side that declares its OWN zero is
 genuinely tested.&rdquo;</em> Only the second row is a measurement.</p>
 <p class="note cool">Both rows say <code>closed</code>. One of them means something. A green result
-whose mechanism cannot produce a red one is <strong>arithmetic wearing a check's clothes</strong>,
+whose mechanism cannot produce a red one is arithmetic wearing a check's clothes,
 and the only defence is knowing which kind you are looking at.</p>
 </section>
 
 <section class="slide">
 <h2>What a lens is, at the end</h2>
 <p>A name, an <code>entry</code>, and optionally an <code>inverse</code>. Everything that makes it
-trustworthy is <strong>measured, not declared</strong>:</p>
+trustworthy is measured, not declared:</p>
 <table class="tab"><thead><tr><th>read</th><th>answers</th></tr></thead><tbody>
 <tr><td><code>linear</code></td><td>modes convert independently &mdash; which is what lets one lens
 serve a beam of any width</td></tr>
@@ -377,15 +377,15 @@ serve a beam of any width</td></tr>
 </tbody></table>
 <p>None of the four is a threshold anyone typed. Each puts a leftover back on a screen and reads it
 with the same instrument the rest of the course has been using &mdash; which is why a lens is
-judged, in the end, <strong>by the reader that will read through it</strong>.</p>
+judged, in the end, by the reader that will read through it.</p>
 <p class="note">Three things on these slides are worth carrying forward, and none of them is a
 number. A certificate can pass <em>vacuously</em> (the derived zero). A certificate can pass
 <em>partially</em> and say so in a field beside the verdict (<code>modes</code>). And a check that
-looks redundant can be load-bearing, because <strong>each half catches a family the other cannot
-see</strong>.</p>
-<p class="note">Where this goes next. <strong>Unit B2</strong> separates three reads that all sound
+looks redundant can be load-bearing, because each half catches a family the other cannot
+see.</p>
+<p class="note">Where this goes next. Unit B2 separates three reads that all sound
 like &ldquo;how well does this survive the lens?&rdquo; and are not the same question &mdash;
-projection, comparison, transfer. <strong>Unit B4</strong> puts two lenses in series and asks which
+projection, comparison, transfer. Unit B4 puts two lenses in series and asks which
 of the four certificates above survive being chained and which compound, which is the first thing
 you need if a lens is ever going to sit behind another one.</p>
 </section>

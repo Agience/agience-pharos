@@ -1,6 +1,6 @@
 # 09 — An agent works on a key you issue and can revoke
 
-**For:** anyone who wants software to act for them — deploy, monitor, file, reconcile — without
+For: anyone who wants software to act for them — deploy, monitor, file, reconcile — without
 handing over their accounts.
 
 ## The story
@@ -11,10 +11,10 @@ where she can read it, and she can cut it off in one step.
 
 ## How the platform does it
 
-- Dana keeps an **operations log**: a collection.
-- From a **Key artifact** she issues a key that reaches that collection, read-only or read-write, and
+- Dana keeps an operations log: a collection.
+- From a Key artifact she issues a key that reaches that collection, read-only or read-write, and
   nothing else. A key is a grant: its permissions are everything it can do (`POST /grants/keys`).
-  The secret is shown once, by the app, never to the card's view.
+  The secret is shown once, by the app, never to the artifact's view.
 - The agent is any MCP client. It holds only the key and speaks to the store's MCP endpoint
   (`/mcp`): it records what it did as artifacts in the log.
 - What the agent writes belongs to Dana and names the key that wrote it.
@@ -42,8 +42,8 @@ it — her, a key, a persona acting for her — and what was refused.
 the app; an MCP client holding only the key records a deployment into the log, is refused anywhere
 else, and is refused entirely once the owner revokes the key from the artifact; the artifact it was
 refused shows that refusal, by the key, in its History. A workflow runs every
-minute on a Timer the owner arms from its card, recording each run in the log, until the owner
+minute on a Timer the owner arms from its artifact, recording each run in the log, until the owner
 disarms it and the timer's key is revoked. A routine whose step fails is raised into the owner's
-Inbox; the owner fixes the step and approves the item from its card, and the routine runs again
+Inbox; the owner fixes the step and approves the item from its artifact, and the routine runs again
 as the owner and the item is resolved with what it returned. A server artifact pointing at the node's own address is
 refused, and a server artifact is reached only by those who can read it.

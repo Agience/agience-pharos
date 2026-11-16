@@ -195,7 +195,7 @@ ul.pieces{line-height:1.85}
 <p class="lede">Every record so far has been small enough to hand over whole. Real fields run far
 wider: a radio capture, a wide sensor array, a spectrogram of a long recording.</p>
 <p>The obvious response is to feed the whole thing in and wait longer. That costs more time, and on a
-signal occupying a small part of the width it also returns a <strong>wrong answer</strong>. This
+signal occupying a small part of the width it also returns a wrong answer. This
 unit measures how wrong.</p>
 <p class="note">One faint band, 40 columns wide. The field around it grows from 2,048 to 32,768 columns and
 the signal is never touched.</p>
@@ -208,9 +208,9 @@ the signal is never touched.</p>
 <th>verdict</th></tr></thead><tbody><tr><td>2,048</td><td>2</td><td class=''>+14.326</td><td>found</td></tr><tr><td>8,192</td><td>8</td><td class=''>+5.732</td><td>found</td></tr><tr><td>32,768</td><td>32</td><td class='hit'>+0.445</td><td><strong>nothing</strong></td></tr></tbody></table>
 <p>Nothing about the signal changed between those rows. Same 40 columns, same strength, same shape.
 Only the amount of <em>unrelated</em> data around it grew.</p>
-<p class="warn">At 32,768 columns the read is <strong>+0.445</strong> &mdash; indistinguishable from
+<p class="warn">At 32,768 columns the read is +0.445 &mdash; indistinguishable from
 nothing. The signal is still there, exactly as strong as it was when the same read returned
-<strong>+14.33</strong>. It has simply been averaged against 32,728 columns of noise.</p>
++14.33. It has simply been averaged against 32,728 columns of noise.</p>
 <p class="note">This is the ordinary arithmetic of averaging. A read over the full width asks
 &ldquo;is this <em>field</em> ordered?&rdquo;, and across a field that is almost all empty the
 answer is no.</p>
@@ -219,14 +219,14 @@ answer is no.</p>
 <section class="slide">
 <h2>So do not read it all at once</h2>
 <p>Fix the aperture at a width the instrument reads comfortably &mdash; here
-<strong>1,024</strong> columns &mdash; and slide it across the field. Each position is its own small
+1,024 columns &mdash; and slide it across the field. Each position is its own small
 read. Nothing is ever decomposed at full width.</p>
-<p>The gate on each patch is <strong>coherence</strong>, the read from unit A4: <em>does this patch
+<p>The gate on each patch is coherence, the read from unit A4: <em>does this patch
 have any order in it at all?</em> Patches that answer no are dropped without further work; the
 expensive part runs only where there is something to look at.</p>
 <table class="tab"><thead><tr><th>field width</th><th>whole-field z</th><th>bands found</th>
 <th>where</th></tr></thead><tbody><tr><td>2,048</td><td>+14.326</td><td class='hit'>1</td><td>columns 0&ndash;1,024</td></tr><tr><td>8,192</td><td>+5.732</td><td class='hit'>1</td><td>columns 0&ndash;1,024</td></tr><tr><td>32,768</td><td>+0.445</td><td class='hit'>1</td><td>columns 0&ndash;1,024</td></tr></tbody></table>
-<p><strong>Found in all three, in the same place</strong>, including the field where reading the
+<p>Found in all three, in the same place, including the field where reading the
 whole width returned nothing at all.</p>
 <p class="note">The band is reported as the patch that contained it, not to the column &mdash; the
 aperture is 1,024 wide, so that is the resolution the answer has. An answer more precise than the
@@ -236,12 +236,12 @@ instrument would be an invention.</p>
 <section class="slide">
 <h2>The cost of asking many times</h2>
 <p>There is a catch in sliding an aperture, and it has nothing to do with signals. A level like
-<em>&ldquo;call it real above z = 1.64&rdquo;</em> is chosen so that a question asked <strong>once
-</strong> is wrong about one time in twenty.</p>
-<p>A sweep across 32 patches asks that question <strong>32 times</strong>. On a field containing
-absolutely nothing, it should therefore be wrong about <strong>1.6</strong> times per field
+<em>&ldquo;call it real above z = 1.64&rdquo;</em> is chosen so that a question asked once
+ is wrong about one time in twenty.</p>
+<p>A sweep across 32 patches asks that question 32 times. On a field containing
+absolutely nothing, it should therefore be wrong about 1.6 times per field
 &mdash; which is what one-in-twenty means when you ask twenty-odd times.</p>
-<p>So it was asked of pure noise, <strong>384 times</strong> &mdash; 12 empty fields at 32 patches
+<p>So it was asked of pure noise, 384 times &mdash; 12 empty fields at 32 patches
 each, because a rate read off four fields is a number with a spread nobody printed:</p>
 <table class="tab"><thead><tr><th></th><th>at the single-question level</th>
 <th>at the swept level</th></tr></thead><tbody>
@@ -250,21 +250,21 @@ each, because a rate read off four fields is a number with a spread nobody print
 <tr><td>per question</td><td class="hit">0.0625</td><td>0.0000</td></tr>
 <tr><td>per field, across the 12</td><td class="hit">0 to 4</td><td>0.00</td></tr>
 </tbody></table>
-<p class="warn">One question in twenty is <strong>0.0500</strong>. Measured over 384 of them, the
-single-question level fires at <strong>0.0625</strong> &mdash; <strong>more often than nominal, not
-less</strong>. The library predicts that in its own docstring: the coherence z's permutation
+<p class="warn">One question in twenty is 0.0500. Measured over 384 of them, the
+single-question level fires at 0.0625 &mdash; more often than nominal, not
+less. The library predicts that in its own docstring: the coherence z's permutation
 distribution is <em>&ldquo;mildly right-skewed at small N, so the one-sided normal tail is
 approached&rdquo;</em>. A right-skewed null puts more weight in the upper tail than the normal curve
 does, so a threshold read off the normal curve is crossed more often than the number on it says.</p>
 <p class="note">Twelve empty fields is what it takes to read this rate. Four fields give 0.0938 per
 question, half again what twelve give, and 3.0 false bands per field against an expected 1.6
-&mdash; a spread wide enough to move the conclusion. <strong>The number of fields is part of the
-measurement</strong>, and it belongs beside the rate wherever the rate is quoted.</p>
-<p>The library raises its own level to <strong>z = 2.96</strong> by default &mdash; derived from the
-patch count, not chosen &mdash; and finds <strong>0</strong> in 12 empty fields.</p>
+&mdash; a spread wide enough to move the conclusion. The number of fields is part of the
+measurement, and it belongs beside the rate wherever the rate is quoted.</p>
+<p>The library raises its own level to z = 2.96 by default &mdash; derived from the
+patch count, not chosen &mdash; and finds 0 in 12 empty fields.</p>
 <p class="warn">This is unit A7 again, from a new direction. There, what counted as
-&ldquo;nothing&rdquo; depended on what you destroyed. Here it depends on <strong>how many times you
-ask</strong>. Both change the null, and the data stays exactly as it was.</p>
+&ldquo;nothing&rdquo; depended on what you destroyed. Here it depends on how many times you
+ask. Both change the null, and the data stays exactly as it was.</p>
 </section>
 
 <section class="slide">
@@ -286,7 +286,7 @@ the number of patches it asks about.</li>
 <p class="note">Which is nine reads of the instrument on its own terms: how to organise a record,
 what to read off it, whether it is ordered at all, what it does along its axis, what to do when it
 has no numbers, when two of them meet, what &ldquo;nothing&rdquo; means, what to do with a third
-axis, and now what to do when it is simply too big. <strong>Unit A10</strong> closes the track with
+axis, and now what to do when it is simply too big. Unit A10 closes the track with
 the question underneath all of them &mdash; how much record any of these reads needs before its
 answer means anything.</p>
 </section>

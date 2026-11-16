@@ -164,9 +164,9 @@ hr{border:none;border-top:1px solid var(--line);margin:0}
   </figure>
   <div class="note good">
     <h3>Result</h3>
-    <p>The transport covers <b>14% &rarr; 38%</b> of the stream&rsquo;s resolved subspace,
-      rising with depth, at <b>17&ndash;73&times; the null</b>. A random rank-<i>K</i> matrix sits
-      at <b>0.9&ndash;1.1&times;</b> chance across every layer, so the separation is a property of
+    <p>The transport covers 14% &rarr; 38% of the stream&rsquo;s resolved subspace,
+      rising with depth, at 17&ndash;73&times; the null. A random rank-<i>K</i> matrix sits
+      at 0.9&ndash;1.1&times; chance across every layer, so the separation is a property of
       this transport rather than of the geometry &mdash; which is the check the retracted
       complement read failed.</p>
     <p><b>Read on M, not on J.</b> The transport acquires an identity core with depth
@@ -198,7 +198,7 @@ hr{border:none;border-top:1px solid var(--line);margin:0}
   <p>Qwen3.5-0.8B and Qwen3.5-4B are 1024 and 2560 wide. Each enters through its own Jacobian and
     its own readout, which lands both in the token basis their tokenizers already share &mdash;
     all 248,077 ids identical. Nothing is trained to make this work: the conversions are the ones
-    the models already have. Restricting to <b>4096 tokens carrying 94.4%</b> of both sides&rsquo;
+    the models already have. Restricting to 4096 tokens carrying 94.4% of both sides&rsquo;
     output mass is the scaling lever, taking the shared basis down by 60&times; while keeping
     almost all the signal.</p>
   <figure>
@@ -224,7 +224,7 @@ hr{border:none;border-top:1px solid var(--line);margin:0}
       <em>level</em> of coupling is layer-specific rather than shared token statistics. Two logit
       frames over one vocabulary agree on word frequency whatever layer they came from.</p>
     <p>Coupling A&rsquo;s layer against B&rsquo;s <em>wrong</em> layer halves it, at every depth:
-      <b>0.46 against 0.25</b>, <b>0.51 against 0.30</b>, <b>0.61 against 0.23</b>. Column-centring
+      0.46 against 0.25, 0.51 against 0.30, 0.61 against 0.23. Column-centring
       changes the numbers not at all, so the per-token mean was never in them. The crossing
       measures layer-specific agreement.</p>
   </div>
@@ -236,7 +236,7 @@ hr{border:none;border-top:1px solid var(--line);margin:0}
   <h2>How far the linearisation actually carries</h2>
   <p class="lede">Two corrections are needed before the transport can be scored against the
     model&rsquo;s own final residual. It is a first-order expansion, so its prediction is
-    <b>affine</b> and carries an offset. And its target is the <b>pre-norm</b> residual &mdash;
+    affine and carries an offset. And its target is the pre-norm residual &mdash;
     <code>hidden_states[-1]</code> arrives with the final norm already applied, at mean per-token
     norm 156.1 against 52.1 for its neighbour, while <i>J</i> maps into the un-normalised stream.
     RMSNorm is invertible up to per-token scale, so the right target is recoverable exactly as a
@@ -332,7 +332,7 @@ hr{border:none;border-top:1px solid var(--line);margin:0}
   <div class="note good">
     <h3>The shape replicates at a second width</h3>
     <p>A depth profile from one network describes that network. Qwen3.5&#8209;0.8B is the other
-      model in the catalogue with a published lens &mdash; <b>d = 1024</b> against 2560, 23 layers
+      model in the catalogue with a published lens &mdash; d = 1024 against 2560, 23 layers
       against 31 &mdash; measured identically.</p>
     <div class="tw"><table>
       <thead><tr><th></th><th>Qwen3.5&#8209;0.8B</th><th>Qwen3.5&#8209;4B</th></tr></thead>
@@ -347,10 +347,10 @@ hr{border:none;border-top:1px solid var(--line);margin:0}
   </div>
   <div class="note">
     <h3>Under 5% at and below layer 8</h3>
-    <p>The curve is monotone and low for most of the network: <b>0.006</b> at layer 0,
-      <b>0.047</b> at layer 8, <b>0.111</b> at layer 16, crossing half only at relative depth 0.90
-      and reaching <b>0.852</b> at layer 30. Mean cos<sup>2</sup> over the first quarter of depth
-      is <b>0.020</b>. At the depths a lens is most wanted for &mdash; early and
+    <p>The curve is monotone and low for most of the network: 0.006 at layer 0,
+      0.047 at layer 8, 0.111 at layer 16, crossing half only at relative depth 0.90
+      and reaching 0.852 at layer 30. Mean cos<sup>2</sup> over the first quarter of depth
+      is 0.020. At the depths a lens is most wanted for &mdash; early and
       middle, where the logit lens is known to fail &mdash; a shared mean-Jacobian transport
       reproduces almost none of the token-to-token variation in the final residual.</p>
     <p><b>The floor holds across every scoring; the ceiling moves with it.</b> Three scorings were tried &mdash; an
@@ -366,14 +366,14 @@ hr{border:none;border-top:1px solid var(--line);margin:0}
       transport reproduces little of the final state's token-varying part.</p>
   </div>
   <p>The same measurement orders the catalogue&rsquo;s two Qwen3.5&#8209;4B fits against
-    expectation: the <b>n = 417</b> fit is the better linearisation on 24 of 31 layers, unanimous
+    expectation: the n = 417 fit is the better linearisation on 24 of 31 layers, unanimous
     across all six streams on every layer from 6 upward. More fit data produced a worse
     linearisation here.</p>
   <div class="note">
     <h3>Three explanations excluded, and the scope that remains</h3>
     <p>Storage is identical &mdash; both files are 0.41 GB at the same shape and
       dtype, differing only in the recorded <code>n_prompts</code>. The evaluation sequences come
-      from wikitext&#8209;2 <b>test</b> while a fit is conventionally taken on train, which
+      from wikitext&#8209;2 test while a fit is conventionally taken on train, which
       matters: a prompt inside both fit sets carries 1/417 of the smaller mean against 1/1000 of
       the larger, and would hand the smaller fit a 2.4&times; advantage on it by construction. And
       the ordering survives both targets and both statistics.</p>
@@ -458,15 +458,15 @@ hr{border:none;border-top:1px solid var(--line);margin:0}
     <h3>The read has a stated resolution, and the cheap alternatives stop short of it</h3>
     <p>A ranking check that compares one pair of maps returns a verdict but no scale. This one
       degrades a known transport by a tunable amount and measures the resulting gap in held-out
-      transport error, so the question becomes the one an instrument can answer: <b>how large must
-      a difference be before the read resolves it?</b></p>
-    <p>Coverage is monotone in that gap and orders every layer correctly at <b>0.07%</b> under
-      lost rank (p = 0.03) and <b>1.04%</b> under added noise (p = 0.008), decaying to chance
+      transport error, so the question becomes the one an instrument can answer: how large must
+      a difference be before the read resolves it?</p>
+    <p>Coverage is monotone in that gap and orders every layer correctly at 0.07% under
+      lost rank (p = 0.03) and 1.04% under added noise (p = 0.008), decaying to chance
       below. The gap is in the corrected metric above &mdash; centred cosine to the pre-norm
       residual direction. Scored against the uncentred error on the post-norm frame instead, the noise
       figure comes out three times smaller. Two cheaper reads of the same frame stop short of this. Participation ratio never
-      separates significantly, reaching only 0.88 (p = 0.07) at a 7.5% gap. Norm ratio scores <b>0.00 on every noise row and
-      1.00 on every rank row</b> &mdash; so it reports which degradation was applied rather than whether
+      separates significantly, reaching only 0.88 (p = 0.07) at a 7.5% gap. Norm ratio scores 0.00 on every noise row and
+      1.00 on every rank row &mdash; so it reports which degradation was applied rather than whether
       quality fell, so reading it as a quality score requires already knowing the answer. Coverage
       points the same way for both modes, and that is the argument for it.</p>
   </div>

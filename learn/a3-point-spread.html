@@ -193,12 +193,12 @@ button.nb:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
         <p style="font-size:17px"><strong>How long does the record remember?</strong></p>
       </div>
       <p>And that single question turns out to be the same one an optician asks about a lens &mdash; because &ldquo;how far apart must two things be before I can tell them apart&rdquo; and &ldquo;how long until a record forgets&rdquo; are the same arithmetic wearing different clothes.</p>
-      <p style="font-size:14px">Everything here is built from one new object: <strong>the decay</strong>. From it come a resolution limit, a shape number, a consistency check, and a set of rates.</p>
+      <p style="font-size:14px">Everything here is built from one new object: the decay. From it come a resolution limit, a shape number, a consistency check, and a set of rates.</p>
     </div>
     <div class="stack">
       <div class="card">
         <h3>Two records with a real ordered axis</h3>
-        <p style="margin:0 0 10px; font-size:14.5px"><strong>B &middot; the market, at full length</strong> &mdash; the same eight companies, across all <strong>70</strong> months. Memory is the question; sixteen rows is not enough to answer it.</p>
+        <p style="margin:0 0 10px; font-size:14.5px"><strong>B &middot; the market, at full length</strong> &mdash; the same eight companies, across all 70 months. Memory is the question; sixteen rows is not enough to answer it.</p>
         <p style="margin:0; font-size:14.5px"><strong>A real EEG</strong> &mdash; 800 samples from four electrodes. A genuine time series, where consecutive samples really are related.</p>
       </div>
       <div class="note cool">
@@ -214,15 +214,15 @@ button.nb:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
   <h2>Compare each row with the one <em>&tau;</em> steps later.</h2>
   <div class="two nl">
     <div>
-      <p>Take row 1 and row 2, and see how alike they are. Then row 2 and row 3. Average over the whole record. That is one number: <strong>how alike are rows one step apart</strong>.</p>
-      <p>Now do it for two steps apart. Then three. You get a list, one entry per gap, and the list is called the <strong>decay</strong>.</p>
+      <p>Take row 1 and row 2, and see how alike they are. Then row 2 and row 3. Average over the whole record. That is one number: how alike are rows one step apart.</p>
+      <p>Now do it for two steps apart. Then three. You get a list, one entry per gap, and the list is called the decay.</p>
       <div class="eq">C(&tau;) = average likeness of rows &tau; apart</div>
       <div class="note cool" style="margin-top:12px">
-        <p><strong>The symbol.</strong> <span class="sym">&tau;</span> is the Greek letter <strong>tau</strong> &mdash; rhymes with &ldquo;now&rdquo;, and it is their letter <em>t</em>. It is used across physics for <em>a gap in time</em>, which is exactly what it is counting: how many rows apart.</p>
+        <p><strong>The symbol.</strong> <span class="sym">&tau;</span> is the Greek letter tau &mdash; rhymes with &ldquo;now&rdquo;, and it is their letter <em>t</em>. It is used across physics for <em>a gap in time</em>, which is exactly what it is counting: how many rows apart.</p>
       </div>
-      <p style="margin-top:14px">By construction <span class="mono">C(0)</span> is every row compared with itself, so it is the biggest value there is. Divide everything by it and the list starts at 1 and falls away. <strong>How fast it falls is the whole read.</strong></p>
+      <p style="margin-top:14px">By construction <span class="mono">C(0)</span> is every row compared with itself, so it is the biggest value there is. Divide everything by it and the list starts at 1 and falls away. How fast it falls is the whole read.</p>
       <div class="note">
-        <p>Opticians have a name for this curve. Shine a point of light through a lens and it does not come out a point &mdash; it comes out a small blur. The shape of that blur is the <strong>point-spread function</strong>, and it is this curve.</p>
+        <p>Opticians have a name for this curve. Shine a point of light through a lens and it does not come out a point &mdash; it comes out a small blur. The shape of that blur is the point-spread function, and it is this curve.</p>
       </div>
     </div>
     <figure class="card">
@@ -256,7 +256,7 @@ button.nb:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
       <p>The flat teal line is a finding, and one of the most robust facts in finance.</p>
       <div class="eq">the market   C(1)/C(0) = <b>&minus;0.053</b>
 the EEG      C(1)/C(0) = <b>+0.884</b></div>
-      <p style="margin-top:14px">Knowing how eight companies moved last month tells you <strong>nothing</strong> about how they will move next month. If it did, somebody would already have traded on it until it stopped being true.</p>
+      <p style="margin-top:14px">Knowing how eight companies moved last month tells you nothing about how they will move next month. If it did, somebody would already have traded on it until it stopped being true.</p>
       <div class="note">
         <p><strong>And lesson one said the same thing by another route.</strong> The ordered-coherence score there read <span class="mono">z = +0.13</span> for the market &mdash; near zero &mdash; and <span class="mono">+9.30</span> for raw prices, which is the smoothness of a price series being misread as predictability.</p>
         <p style="margin-bottom:0">Two different constructions, one on the correlation between rows and one on a permutation null, agreeing that monthly returns have no memory. That agreement is worth more than either read alone.</p>
@@ -268,7 +268,7 @@ the EEG      C(1)/C(0) = <b>+0.884</b></div>
         <p style="margin:0 0 10px; font-size:14.5px">Brain activity is continuous. A voltage measured now is physically connected to the voltage a moment ago &mdash; there is no arbitrage to compete it away.</p>
         <div class="eq" style="font-size:12.5px">&tau;    0     1     2     3     4     5
     1.000 0.884 0.692 0.519 0.378 0.264</div>
-        <p style="margin:11px 0 0; font-size:14.5px">Still 26% alike five samples later. <strong>That is the shape of the blur</strong>, and everything left in this lesson is a way of putting a number on how wide it is.</p>
+        <p style="margin:11px 0 0; font-size:14.5px">Still 26% alike five samples later. That is the shape of the blur, and everything left in this lesson is a way of putting a number on how wide it is.</p>
       </div>
       <div class="note cool">
         <p><strong>A read that returns &ldquo;no structure&rdquo; has still measured something.</strong> The instrument did not fail on the market; it reported, correctly, that the ordered axis carries no usable memory. Confusing those two &mdash; a failed measurement and a measurement of absence &mdash; is how people end up trading on noise.</p>
@@ -285,14 +285,14 @@ the EEG      C(1)/C(0) = <b>+0.884</b></div>
     <div>
       <p>You have a curve that starts at 1 and falls. How wide is it? There is more than one defensible answer, and the construction takes two.</p>
       <h3>1 &middot; Add it up</h3>
-      <p>Walk along the curve adding values until it first crosses zero. That total is the <strong>correlation length</strong>, written <span class="mono">&xi;</span>.</p>
+      <p>Walk along the curve adding values until it first crosses zero. That total is the correlation length, written <span class="mono">&xi;</span>.</p>
       <div class="note cool" style="margin-top:10px">
-        <p style="margin-bottom:0"><strong>The symbol.</strong> <span class="sym">&xi;</span> is the Greek letter <strong>xi</strong> &mdash; usually said &ldquo;zigh&rdquo; or &ldquo;ksee&rdquo;. Physics uses it for <em>a characteristic length</em>, which is what it is here: how many steps the memory runs.</p>
+        <p style="margin-bottom:0"><strong>The symbol.</strong> <span class="sym">&xi;</span> is the Greek letter xi &mdash; usually said &ldquo;zigh&rdquo; or &ldquo;ksee&rdquo;. Physics uses it for <em>a characteristic length</em>, which is what it is here: how many steps the memory runs.</p>
       </div>
       <h3 style="margin-top:16px">2 &middot; Take its entropy</h3>
       <p>Square the curve, turn it into shares, take the entropy &mdash; <em>the same four lines as always</em> &mdash; and you get how many lags are really in play. Its reciprocal is the resolution:</p>
       <div class="eq">a<sub>&delta;</sub> = 2<sup>&minus;H<sub>C</sub></sup></div>
-      <p style="font-size:13.5px">The small <span class="mono">&delta;</span> hanging off the <span class="mono">a</span> is the Greek letter <strong>delta</strong>, their letter <em>d</em>, which across science means <em>a difference or a spacing</em>. So <span class="mono">a<sub>&delta;</sub></span> reads as &ldquo;the smallest spacing this record can resolve&rdquo;.</p>
+      <p style="font-size:13.5px">The small <span class="mono">&delta;</span> hanging off the <span class="mono">a</span> is the Greek letter delta, their letter <em>d</em>, which across science means <em>a difference or a spacing</em>. So <span class="mono">a<sub>&delta;</sub></span> reads as &ldquo;the smallest spacing this record can resolve&rdquo;.</p>
       <p style="margin-top:12px">Reading, for the EEG: <span class="mono">H<sub>C</sub> = 4.569</span> bits, so <span class="mono">2<sup>4.569</sup> = 23.73</span> lags are in play, and <span class="mono">a<sub>&delta;</sub> = 1 &divide; 23.73 = 0.0421</span>.</p>
     </div>
     <div class="stack">
@@ -324,11 +324,11 @@ the EEG      C(1)/C(0) = <b>+0.884</b></div>
   <div class="two nl">
     <div>
       <p>Everything so far is plausible. To know whether the widths are <em>right</em>, build records whose memory you set yourself, and see what the read returns.</p>
-      <p>These are made by a rule so simple you can say it in a sentence: <strong>each row is the previous row faded a little, plus a fresh random kick.</strong> How much it fades sets how long the memory runs, and we choose it.</p>
+      <p>These are made by a rule so simple you can say it in a sentence: each row is the previous row faded a little, plus a fresh random kick. How much it fades sets how long the memory runs, and we choose it.</p>
       <div class="eq">planted memory:  &rho; = 1, 2, 4, 8, 16 steps
 4000 rows, 48 channels, nothing tuned</div>
       <div class="note cool" style="margin-top:12px">
-        <p style="margin-bottom:0"><strong>The symbol.</strong> <span class="sym">&rho;</span> is the Greek letter <strong>rho</strong> &mdash; said &ldquo;row&rdquo;. It is their letter <em>r</em>, and it is standing for the memory length we planted.</p>
+        <p style="margin-bottom:0"><strong>The symbol.</strong> <span class="sym">&rho;</span> is the Greek letter rho &mdash; said &ldquo;row&rdquo;. It is their letter <em>r</em>, and it is standing for the memory length we planted.</p>
       </div>
       <p style="margin-top:14px">The instrument is told none of it. It sees only the numbers.</p>
     </div>
@@ -350,7 +350,7 @@ the EEG      C(1)/C(0) = <b>+0.884</b></div>
         <figcaption><span class="mono">&xi;</span> tracks the planted length almost exactly &mdash; 4.632 for a planted 4, 8.572 for an 8, 16.253 for a 16 &mdash; over a sixteenfold range, with no parameter adjusted between rows. The entropy width runs about 1.7&times; higher throughout, which is the next slide.</figcaption>
       </div>
       <div class="note">
-        <p><strong>That is what a ground-truth check looks like</strong>, and it is the same discipline as lesson one&rsquo;s planted noise level (a noise level of <span class="mono">&sigma; = 1.0</span> planted and <span class="mono">0.9957</span> read back &mdash; <span class="mono">&sigma;</span> is small <strong>sigma</strong>, the Greek <em>s</em>, used everywhere for the typical size of one noisy value). A read you can mark against a known answer is a read you are testing.</p>
+        <p>That is what a ground-truth check looks like, and it is the same discipline as lesson one&rsquo;s planted noise level (a noise level of <span class="mono">&sigma; = 1.0</span> planted and <span class="mono">0.9957</span> read back &mdash; <span class="mono">&sigma;</span> is small sigma, the Greek <em>s</em>, used everywhere for the typical size of one noisy value). A read you can mark against a known answer is a read you are testing.</p>
       </div>
     </div>
   </div>
@@ -367,7 +367,7 @@ the EEG      C(1)/C(0) = <b>+0.884</b></div>
       <div class="eq">g = &xi; &times; a<sub>&delta;</sub></div>
       <p style="margin-top:14px">Abbe&rsquo;s rule has exactly this form: the resolution is a length times <em>a constant fixed by the shape of the aperture</em>. The famous <span class="mono">1.22</span> for a round lens is such a constant &mdash; it comes from the shape of the hole, not its size.</p>
       <div class="note">
-        <p><strong>What it does and does not do.</strong> Measured over the same sixteenfold range: <span class="mono">&xi;</span> moves by <strong>10.2&times;</strong>, <span class="mono">a<sub>&delta;</sub></span> by <strong>15.2&times;</strong>, and <span class="mono">g</span> by <strong>1.49&times;</strong>. So it is far steadier than either width alone &mdash; but it is <em>not</em> a constant, and a decay of genuinely different shape moves it.</p>
+        <p><strong>What it does and does not do.</strong> Measured over the same sixteenfold range: <span class="mono">&xi;</span> moves by 10.2&times;, <span class="mono">a<sub>&delta;</sub></span> by 15.2&times;, and <span class="mono">g</span> by 1.49&times;. So it is far steadier than either width alone &mdash; but it is <em>not</em> a constant, and a decay of genuinely different shape moves it.</p>
       </div>
     </div>
     <div class="stack">
@@ -404,7 +404,7 @@ the EEG      C(1)/C(0) = <b>+0.884</b></div>
       <div class="eq">temporal   from the curve      a<sub>&delta;</sub>
 spectral   from its eigenvalues a<sub>&delta;</sub><sup>spec</sup>
            their ratio           &rho;<sub>M</sub></div>
-      <p style="margin-top:14px">For a steady, well-behaved record the two readings sit in a fixed proportion. So their <strong>ratio</strong> is a built-in consistency check &mdash; the instrument marking its own homework, with no model and nothing fitted.</p>
+      <p style="margin-top:14px">For a steady, well-behaved record the two readings sit in a fixed proportion. So their ratio is a built-in consistency check &mdash; the instrument marking its own homework, with no model and nothing fitted.</p>
       <div class="note">
         <p><strong>And when the ratio moves, that is information.</strong> A record whose behaviour changes partway through &mdash; a regime switch, an instrument drifting, a subject falling asleep &mdash; breaks the fixed proportion, because the two routes weight the change differently.</p>
       </div>
@@ -416,7 +416,7 @@ spectral   from its eigenvalues a<sub>&delta;</sub><sup>spec</sup>
         <p style="margin:0 0 10px; font-size:14.5px">Two records, each cut into four blocks, with the ratio read on each block separately. One keeps the same memory throughout; the other changes from a memory of 2 to a memory of 16 halfway down.</p>
         <div class="eq" style="font-size:12.5px">steady    2.737 2.517 2.606 2.685   spread <b>3.2%</b>
 switching 2.153 2.046 3.691 3.123   spread <b>24.9%</b></div>
-        <p style="margin:11px 0 0; font-size:14.5px">A <strong>7.8&times;</strong> separation, and you can see the switch land between the second and third blocks. Neither record was labelled.</p>
+        <p style="margin:11px 0 0; font-size:14.5px">A 7.8&times; separation, and you can see the switch land between the second and third blocks. Neither record was labelled.</p>
       </div>
       <div class="note cool">
         <p><strong>Our two:</strong> the EEG reads a ratio of <span class="mono">6.11</span>, the market <span class="mono">1.90</span>. Those are not comparable to each other &mdash; the check is about whether a ratio <em>stays put across a record</em>, not about what value it takes.</p>
@@ -435,7 +435,7 @@ switching 2.153 2.046 3.691 3.123   spread <b>24.9%</b></div>
       <div class="eq"><b>&alpha;</b>  how fast it fades      (a rate)
 <b>&beta;</b>  how far it turns per step (a frequency)</div>
       <div class="note cool" style="margin-top:12px">
-        <p style="margin-bottom:0"><strong>The symbols.</strong> <span class="sym">&alpha;</span> is <strong>alpha</strong>, their letter <em>a</em> &mdash; used in lesson one for a false-alarm level and here for a decay rate, which is the same overloading problem as sigma and worth naming twice. <span class="sym">&beta;</span> is <strong>beta</strong>, their letter <em>b</em>, and it is a per-step angle.</p>
+        <p style="margin-bottom:0"><strong>The symbols.</strong> <span class="sym">&alpha;</span> is alpha, their letter <em>a</em> &mdash; used in lesson one for a false-alarm level and here for a decay rate, which is the same overloading problem as sigma and worth naming twice. <span class="sym">&beta;</span> is beta, their letter <em>b</em>, and it is a per-step angle.</p>
       </div>
       <p style="margin-top:14px">A big <span class="mono">&alpha;</span> means that pattern is gone almost immediately. A small one means it persists. And a non-zero <span class="mono">&beta;</span> means the pattern <em>rotates</em> as it fades &mdash; oscillating at a definite frequency.</p>
     </div>
@@ -458,7 +458,7 @@ switching 2.153 2.046 3.691 3.123   spread <b>24.9%</b></div>
         <div class="eq" style="font-size:13px">the market   &beta; = <b>0.0000</b>
 the EEG      &beta; = <b>3.1416</b></div>
         <p style="margin:11px 0 0; font-size:14.5px">The market&rsquo;s dominant pattern does not rotate at all &mdash; it just fades. The EEG&rsquo;s advances by <span class="mono">3.1416</span> radians per sample, which is <span class="mono">&pi;</span> &mdash; a half turn every step, so the pattern flips sign each sample.</p>
-        <p style="margin:9px 0 0; font-size:14px">That is the fastest rotation a sampled record can represent, and a value sitting exactly at that limit is as likely to be an artefact of the recording as a fact about the brain. <strong>Worth reporting and worth doubting</strong> &mdash; the read is right, its interpretation needs the instrument's manual.</p>
+        <p style="margin:9px 0 0; font-size:14px">That is the fastest rotation a sampled record can represent, and a value sitting exactly at that limit is as likely to be an artefact of the recording as a fact about the brain. Worth reporting and worth doubting &mdash; the read is right, its interpretation needs the instrument's manual.</p>
       </div>
     </div>
   </div>
@@ -487,7 +487,7 @@ the EEG      &beta; = <b>3.1416</b></div>
   <div class="two" style="margin-top:22px">
     <div class="note">
       <p><strong>Nine reads, one object.</strong> Every one of them came from the same decay curve or from the operator fitted to the same rows, and every one is a different question about it. None needed a threshold, a model, or a setting.</p>
-      <p style="margin-bottom:0">And they agree. The EEG remembers and the market does not, and it shows up nine times independently &mdash; in the curve, in both widths, in the limit, in the rates. <strong>Reads that agree from different constructions are worth more than any one of them.</strong></p>
+      <p style="margin-bottom:0">And they agree. The EEG remembers and the market does not, and it shows up nine times independently &mdash; in the curve, in both widths, in the limit, in the rates. Reads that agree from different constructions are worth more than any one of them.</p>
     </div>
     <div class="card sunk">
       <h3>The three lessons together</h3>
@@ -510,7 +510,7 @@ the EEG      &beta; = <b>3.1416</b></div>
     1.00  0.50  0.25  0.12  0.06</div>
         <p style="margin-top:12px; font-size:14.5px">What is <span class="mono">&xi;</span>, and does this record remember?</p>
         <details><summary>Answer</summary>
-          <p>Add until it would cross zero &mdash; it never quite does here, so add what you have: <span class="mono">1.00 + 0.50 + 0.25 + 0.12 + 0.06 &asymp; <strong>1.93</strong></span> (<span class="mono">&asymp;</span> is <strong>approximately equal to</strong>).<br>
+          <p>Add until it would cross zero &mdash; it never quite does here, so add what you have: <span class="mono">1.00 + 0.50 + 0.25 + 0.12 + 0.06 &asymp; 1.93</span> (<span class="mono">&asymp;</span> is approximately equal to).<br>
           It remembers, but barely: each step keeps about half of what came before, so after four steps only 6% survives. Compare the EEG&rsquo;s <span class="mono">4.47</span>.</p>
         </details>
       </div>
@@ -518,14 +518,14 @@ the EEG      &beta; = <b>3.1416</b></div>
         <h3>2 &middot; Use the limit</h3>
         <p style="font-size:14.5px">A record of 500 rows reads <span class="mono">a<sub>&delta;</sub> = 0.01</span>. Two events happen 3 rows apart. Can the record tell them apart?</p>
         <details><summary>Answer</summary>
-          <p><span class="mono">a<sub>&delta;</sub></span> is a fraction of the record&rsquo;s length, so the finest resolvable gap is <span class="mono">0.01 &times; 500 = <strong>5 rows</strong></span>. Two events 3 rows apart are <strong>inside the limit</strong> &mdash; they will blur into one, and no amount of re-processing separates them. You would need a finer recording, not a cleverer method.</p>
+          <p><span class="mono">a<sub>&delta;</sub></span> is a fraction of the record&rsquo;s length, so the finest resolvable gap is <span class="mono">0.01 &times; 500 = 5 rows</span>. Two events 3 rows apart are inside the limit &mdash; they will blur into one, and no amount of re-processing separates them. You would need a finer recording, not a cleverer method.</p>
         </details>
       </div>
       <div class="card">
         <h3>3 &middot; Judge a check</h3>
         <p style="font-size:14.5px">You cut a record into five blocks and the Mercer ratio reads <span class="mono">4.1, 4.0, 4.2, 7.9, 8.1</span>. What has happened, and where?</p>
         <details><summary>Answer</summary>
-          <p>Something changed <strong>between the third and fourth blocks</strong>. The ratio is stable at about 4.1 and then stable at about 8.0 &mdash; two steady regimes with a switch between them, not drift and not noise.</p>
+          <p>Something changed between the third and fourth blocks. The ratio is stable at about 4.1 and then stable at about 8.0 &mdash; two steady regimes with a switch between them, not drift and not noise.</p>
           <p>The reads either side are each fine; what you must not do is quote a single number for the whole record, because there is no single record.</p>
         </details>
       </div>
@@ -533,7 +533,7 @@ the EEG      &beta; = <b>3.1416</b></div>
     <div class="stack">
       <div class="note">
         <p><strong>The thread through all three.</strong> Every read in these lessons is built the same way: <em>square something, turn it into shares, take the entropy, and divide by a count.</em></p>
-        <p style="margin-bottom:0">Lesson one pointed it at the column powers and got a scale. Lesson two pointed it at the layer strengths and got a fill fraction. Lesson three pointed it at the decay curve and got a resolution limit. <strong>One procedure, three objects, three completely different questions answered.</strong></p>
+        <p style="margin-bottom:0">Lesson one pointed it at the column powers and got a scale. Lesson two pointed it at the layer strengths and got a fill fraction. Lesson three pointed it at the decay curve and got a resolution limit. One procedure, three objects, three completely different questions answered.</p>
       </div>
       <div class="card sunk">
         <h3>What none of it needed</h3>

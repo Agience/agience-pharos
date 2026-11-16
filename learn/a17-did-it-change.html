@@ -190,10 +190,10 @@ table.tab td.dim{opacity:0.62}
 </style><section class="slide on" data-act="change">
 <h1>Did the Record Change?</h1>
 <p class="lede">Every read so far answers a question about a record taken as one thing. This unit is
-the case where a record is <strong>two things end to end</strong> &mdash; behaving one way, then
+the case where a record is two things end to end &mdash; behaving one way, then
 another &mdash; and the reads have no way to say so.</p>
 <p>The record is built, so the answer is known in advance:
-<strong>800 rows</strong>, the first half with influence decaying at a rate of <span class="mono">
+800 rows, the first half with influence decaying at a rate of <span class="mono">
 0.05</span> and the second half at <span class="mono">1.50</span>. Slow, then fast.</p>
 <table class="tab"><thead><tr><th>record</th><th>spots</th></tr></thead><tbody>
 <tr><td>one that decays at 0.05 throughout</td><td>73.82</td></tr>
@@ -202,14 +202,14 @@ another &mdash; and the reads have no way to say so.</p>
 <tr><td>one that decays at 1.50 throughout</td><td>3.31</td></tr>
 </tbody></table>
 <p>Six of the seven reads in this course separate that middle row from a stationary one at eight
-seeds, with no overlap. <strong>It looks like detection.</strong></p>
+seeds, with no overlap. It looks like detection.</p>
 <p class="warn">It is not. The changed record sits between its own two halves and close to the slow
 one &mdash; which is what an average looks like, not what a discovery looks like.</p>
 </section>
 
 <section class="slide" data-act="change">
 <h2>What the reads are really answering</h2>
-<p>Take the changed record and <strong>shuffle its rows</strong>. Every value survives; both halves
+<p>Take the changed record and shuffle its rows. Every value survives; both halves
 are still there in the same proportion; only the <em>order</em> of the change is destroyed:</p>
 <table class="tab"><thead><tr><th></th><th>spots</th></tr></thead><tbody>
 <tr><td>a record decaying at 0.05 throughout</td><td>73.82</td></tr>
@@ -218,14 +218,14 @@ are still there in the same proportion; only the <em>order</em> of the change is
 <td class="hit"><strong>3.04</strong></td></tr>
 <tr><td>a record decaying at 1.50 throughout</td><td>3.31</td></tr>
 </tbody></table>
-<p>Interleaving takes it from <strong>56.81</strong> to <strong>3.04</strong> &mdash; down to what
+<p>Interleaving takes it from 56.81 to 3.04 &mdash; down to what
 the <em>fast</em> record reads. Nothing was added or removed.</p>
-<p class="formula">the reads answer <strong>how correlated</strong> &nbsp;&middot;&nbsp; not
-<strong>one thing or two</strong></p>
+<p class="formula">the reads answer how correlated &nbsp;&middot;&nbsp; not
+one thing or two</p>
 <p>So the separation on the previous slide was real arithmetic about the wrong question. A reader
 comparing 56.81 against 73.82 would call the changed record <em>slightly less resolved</em>, when it
 is half one thing and half another.</p>
-<p class="note cool">Unit <strong>A11</strong>'s second test asks whether a null removes what the
+<p class="note cool">Unit A11's second test asks whether a null removes what the
 read measures. This is the same question asked of the <em>read</em>: shuffle the record and see what
 survives, and what survived here was everything except the thing being looked for.</p>
 </section>
@@ -240,20 +240,20 @@ do not.</p>
 <tr><td>the EEG</td><td class="hit"><strong>1.16</strong></td><td>one thing</td></tr><tr><td>the terrain grid</td><td class="hit"><strong>1.82</strong></td><td>one thing</td></tr><tr><td>a record decaying at 0.30</td><td class="hit"><strong>1.07 to 1.49</strong></td><td>one thing</td></tr><tr><td>a record decaying at 1.50</td><td class="hit"><strong>1.05 to 1.14</strong></td><td>one thing</td></tr><tr><td>a record decaying at 0.05</td><td class="hit"><strong>1.02 to 3.48</strong></td><td>one thing</td></tr><tr class="hi"><td>0.05 then 1.50</td><td class="hit"><strong>8.65 to 25.92</strong></td><td><strong>two things</strong></td></tr>
 </tbody></table>
 <p><strong>Clean separation.</strong> Everything that is one thing stays under
-<strong>3.48</strong>; the record that changed starts at <strong>8.65</strong>. And the check holds
-on records this course has carried the whole way down &mdash; the EEG reads <strong>1.16</strong>
-and the terrain grid <strong>1.82</strong>, both as unchanged.</p>
-<p class="note cool">This is unit <strong>C3</strong>'s control turned along the ordered axis. There
+3.48; the record that changed starts at 8.65. And the check holds
+on records this course has carried the whole way down &mdash; the EEG reads 1.16
+and the terrain grid 1.82, both as unchanged.</p>
+<p class="note cool">This is unit C3's control turned along the ordered axis. There
 the two populations were land and sea and the control was a size-matched random draw; here they are
 early and late, and the control is the other half of the same record.</p>
 </section>
 
 <section class="slide" data-act="change">
 <h2>Where the line goes, and what it costs</h2>
-<p class="warn">The margin is real and it is not large. <strong>A slow record's halves genuinely
-differ more</strong>: one decaying at 0.05 throughout reaches <strong>3.48</strong> between its
+<p class="warn">The margin is real and it is not large. A slow record's halves genuinely
+differ more: one decaying at 0.05 throughout reaches 3.48 between its
 halves, where one at 1.50 stays under 1.14. The line has to be drawn against the slowest record a
-reader expects, and what this table offers is <strong>3.48 against 8.65</strong>.</p>
+reader expects, and what this table offers is 3.48 against 8.65.</p>
 <ul class="pieces">
 <li><strong>Whole-record reads cannot see a change.</strong> Six of seven separated a changed
 record from a stationary one, and shuffling the rows &mdash; same values, order destroyed &mdash;
@@ -268,8 +268,8 @@ number.</li>
 </ul>
 <p class="note">What this unit establishes is that a change in a record's structure is invisible to
 a read taken over the whole of it, and visible to the same read taken over halves. Two questions
-remain for a reader working on their own records: <strong>where to split one you did not
-build</strong>, and <strong>what to do when the change falls away from the midpoint.</strong></p>
+remain for a reader working on their own records: where to split one you did not
+build, and what to do when the change falls away from the midpoint.</p>
 </section>
 
 </div></main>

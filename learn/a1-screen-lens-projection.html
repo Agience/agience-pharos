@@ -210,15 +210,15 @@ button.nb:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
     <div>
       <p class="lead">Every measurement you will ever meet arrives as a grid of numbers &mdash; a photo, a brain scan, a share price, a radio telescope pointed at a galaxy.</p>
       <p><strong>Entroptics</strong> reads that grid the way an optician reads a lens: it asks the data itself how sharply it can be seen, throws away what is only blur, and keeps what is really there.</p>
-      <p>We follow <strong>two real grids</strong> the whole way down &mdash; the same two, at every step &mdash; so each new idea can be checked against something you already understand. Both are small enough to print in full.</p>
+      <p>We follow two real grids the whole way down &mdash; the same two, at every step &mdash; so each new idea can be checked against something you already understand. Both are small enough to print in full.</p>
       <p style="font-size:14px">Everything is done with maths you already have: <span class="amber">squares, fractions, logs, square roots, averages and ratios</span>. Every number was computed from the real data with the real software.</p>
     </div>
     <div class="stack">
       <div class="card">
         <p class="exA">the scan</p>
-        <p style="margin:0; font-size:14.5px">One handwritten <strong>0</strong>, read by a scanner in 1998. <strong>8 rows &times; 8 columns</strong> of whole numbers, 0 to 16.</p>
+        <p style="margin:0; font-size:14.5px">One handwritten 0, read by a scanner in 1998. 8 rows &times; 8 columns of whole numbers, 0 to 16.</p>
         <p class="exB" style="margin-top:18px">the market</p>
-        <p style="margin:0; font-size:14.5px">Eight companies, seventeen months of closing prices in dollars &mdash; <strong>17 rows &times; 8 columns</strong>, ending September 2020. Step 0 turns it into sixteen rows of change.</p>
+        <p style="margin:0; font-size:14.5px">Eight companies, seventeen months of closing prices in dollars &mdash; 17 rows &times; 8 columns, ending September 2020. Step 0 turns it into sixteen rows of change.</p>
       </div>
       <div class="card sunk">
         <h3>Step 0, then seven</h3>
@@ -244,17 +244,17 @@ button.nb:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
       <p class="exA">the scan &mdash; 8 &times; 8</p>
       <div class="scroll"><table class="grid8" id="g8"></table></div>
       <p style="margin-top:12px; font-size:14px">A scanner read 43 people&rsquo;s handwriting in 1998 and reduced each digit to 64 numbers &mdash; 0 for white, 16 for black. Read the numbers: the big values trace a loop.</p>
-      <p style="font-size:14px">Each cell already holds <strong>a measurement</strong>: how much ink landed at that spot. Nothing needs doing to it.</p>
+      <p style="font-size:14px">Each cell already holds a measurement: how much ink landed at that spot. Nothing needs doing to it.</p>
     </div>
     <div>
       <p class="exB">the market &mdash; 17 &times; 8</p>
       <div class="scroll"><table class="gridM gridP" id="gp"></table></div>
       <p style="margin-top:12px; font-size:14px">Seventeen months of closing prices for eight technology companies (Yahoo Finance), in dollars. Darker means bigger.</p>
-      <p style="font-size:14px">Each cell holds <strong>a level</strong> &mdash; what one share cost that month. And you can see the trouble already: GOOGL&rsquo;s column is dark all the way down and XRX&rsquo;s is pale all the way down, <span class="mono">1629.5</span> against <span class="mono">13.9</span>, a factor of <strong>117</strong>.</p>
+      <p style="font-size:14px">Each cell holds a level &mdash; what one share cost that month. And you can see the trouble already: GOOGL&rsquo;s column is dark all the way down and XRX&rsquo;s is pale all the way down, <span class="mono">1629.5</span> against <span class="mono">13.9</span>, a factor of 117.</p>
     </div>
   </div>
   <div class="note" style="margin-top:20px">
-    <p>Both are <strong>matrices</strong> &mdash; rectangles of numbers &mdash; and that is the only kind of object in this lesson. But only one of them is ready to be read, and the next slide is the difference.</p>
+    <p>Both are matrices &mdash; rectangles of numbers &mdash; and that is the only kind of object in this lesson. But only one of them is ready to be read, and the next slide is the difference.</p>
   </div>
 </section>
 
@@ -282,7 +282,7 @@ changes  <b>z = +0.13</b>   <u>&larr; about zero</u></div>
 
 GOOGL   May 1106.5 &rarr;  Jun 1082.8
   (1082.8 &minus; 1106.5) &divide; 1106.5 = <b>&minus;2.1%</b></div>
-        <p style="margin-top:12px; font-size:14.5px">Seventeen rows of prices become <strong>sixteen rows of change</strong> &mdash; you lose one, because the first month has nothing before it.</p>
+        <p style="margin-top:12px; font-size:14.5px">Seventeen rows of prices become sixteen rows of change &mdash; you lose one, because the first month has nothing before it.</p>
         <p style="margin:8px 0 0; font-size:14.5px">Both problems go at once. A change is not smooth, so the spurious order disappears. And a per cent is a per cent whether the share costs $14 or $1600, so the eight columns are finally the same kind of number.</p>
       </div>
       <div class="note">
@@ -290,7 +290,7 @@ GOOGL   May 1106.5 &rarr;  Jun 1082.8
       </div>
       <div class="card sunk">
         <h3>Two different things, easily confused</h3>
-        <p style="margin:0; font-size:14.5px"><strong>Converting to a common unit</strong> &mdash; dollars to per cent &mdash; is what we just did, and it is required. <strong>Dividing each column by its own measured spread</strong> is a different operation, the instrument does it for you at step 5, and doing it yourself first breaks something. Act&nbsp;II shows exactly what.</p>
+        <p style="margin:0; font-size:14.5px"><strong>Converting to a common unit</strong> &mdash; dollars to per cent &mdash; is what we just did, and it is required. Dividing each column by its own measured spread is a different operation, the instrument does it for you at step 5, and doing it yourself first breaks something. Act&nbsp;II shows exactly what.</p>
       </div>
     </div>
   </div>
@@ -381,7 +381,7 @@ the market, XRX
         <p style="margin:9px 0 0; font-size:13.5px">XRX moved most, and one month of &minus;41.2% did most of that alone &mdash; squaring is precisely why it weighs so heavily.</p>
       </div>
       <div class="note">
-        <p>The two totals are nothing alike: <strong>3070</strong> against <strong>11980</strong>. Different units, not comparable, no sentence true of both. Step 2 fixes that permanently.</p>
+        <p>The two totals are nothing alike: 3070 against 11980. Different units, not comparable, no sentence true of both. Step 2 fixes that permanently.</p>
       </div>
     </div>
   </div>
@@ -393,14 +393,14 @@ the market, XRX
   <h2>Turn the totals into shares that add up to 1.</h2>
   <div class="two">
     <div>
-      <p>Divide each column total by the grand total. Every column now holds a <strong>share</strong> of the movement, and the shares must add to exactly 1 &mdash; a free check on your arithmetic.</p>
+      <p>Divide each column total by the grand total. Every column now holds a share of the movement, and the shares must add to exactly 1 &mdash; a free check on your arithmetic.</p>
       <div class="eq">the scan     980.0 &divide;  3070.0 = <b>0.3192</b>
 the market  3165.3 &divide; 11979.9 = <b>0.2642</b></div>
       <p>Here is what that buys. A moment ago one grid was measured in <em>ink</em> and the other in <em>per cent</em>. Now both are just eight numbers that add to 1, and every remaining step treats them identically.</p>
       <div class="note">
         <p><strong>The units are gone, on purpose.</strong> Whether the scanner reported 0&ndash;16 or 0&ndash;255, whether the market is in dollars or yen, the shares come out the same. This is why one piece of software can read a handwriting scan and a radio telescope without being told which is which.</p>
       </div>
-      <p style="font-size:14px">A list of non-negative numbers that adds to 1 is a <strong>probability distribution</strong>. That is the door into step 3.</p>
+      <p style="font-size:14px">A list of non-negative numbers that adds to 1 is a probability distribution. That is the door into step 3.</p>
     </div>
     <div class="card">
       <h3>Share of the power, per column</h3>
@@ -454,11 +454,11 @@ the market  3165.3 &divide; 11979.9 = <b>0.2642</b></div>
       <p>&ldquo;It has 8 columns&rdquo; is a fact about the file. &ldquo;It is really using about 5 of them&rdquo; is a fact about the <em>signal</em>. Shannon&rsquo;s entropy turns the second sentence into a number, and it works on any list of shares &mdash; which is exactly what step 2 handed us.</p>
       <div class="eq">H = &minus; <b>&Sigma;</b> p &times; log<sub>2</sub> p        then    <i>effective count</i> = 2<sup>H</sup></div>
       <h3 style="margin-top:16px">First, that symbol</h3>
-      <p><span class="mono amber" style="font-size:17px">&Sigma;</span> is a Greek capital S. You say it &ldquo;<strong>sigma</strong>&rdquo;, and the S stands for <strong>sum</strong>. It is an instruction:</p>
+      <p><span class="mono amber" style="font-size:17px">&Sigma;</span> is a Greek capital S. You say it &ldquo;sigma&rdquo;, and the S stands for sum. It is an instruction:</p>
       <div class="note">
-        <p><strong>&ldquo;Work out whatever comes after me &mdash; once for every item in the list &mdash; then add all the answers together.&rdquo;</strong></p>
+        <p>&ldquo;Work out whatever comes after me &mdash; once for every item in the list &mdash; then add all the answers together.&rdquo;</p>
       </div>
-      <p>So <span class="mono">&Sigma; p &times; log<sub>2</sub> p</span> is not one calculation. It is <strong>eight</strong> calculations, one per column, added up at the end. And <span class="mono">p</span> is the <em>list of shares</em> step 2 handed us, one for each column.</p>
+      <p>So <span class="mono">&Sigma; p &times; log<sub>2</sub> p</span> is not one calculation. It is eight calculations, one per column, added up at the end. And <span class="mono">p</span> is the <em>list of shares</em> step 2 handed us, one for each column.</p>
       <h3 style="margin-top:16px">Both <span class="mono">p</span>&rsquo;s in a term are the same number</h3>
       <p>That is the part worth pausing on. Inside one calculation, the <span class="mono">p</span> on the left and the <span class="mono">p</span> inside the log are <em>the same single share</em> &mdash; you use it twice.</p>
       <p style="font-size:14px">Reminder: <span class="mono">log<sub>2</sub> x</span> asks &ldquo;2 to what power gives <span class="mono">x</span>?&rdquo; So <span class="mono">log<sub>2</sub> 8 = 3</span> and <span class="mono">log<sub>2</sub>(1/8) = &minus;3</span>. Shares are below 1, so their logs are negative &mdash; which is exactly why the formula opens with a minus sign.</p>
@@ -469,7 +469,7 @@ the market  3165.3 &divide; 11979.9 = <b>0.2642</b></div>
         <p style="margin:0 0 10px; font-size:14px">Step 2 gave us this list of eight shares:</p>
         <div class="eq" style="font-size:12.5px">p = 0.0000  0.0228  <b>0.3192</b>  0.1928
     0.1244  0.2541  0.0866  0.0000</div>
-        <p style="margin:11px 0 8px; font-size:14px">Take the third one. Use it <strong>twice</strong> in the same calculation:</p>
+        <p style="margin:11px 0 8px; font-size:14px">Take the third one. Use it twice in the same calculation:</p>
         <div class="eq" style="font-size:12.5px">&minus; <b>0.3192</b> &times; log<sub>2</sub>(<b>0.3192</b>)
   = &minus; <b>0.3192</b> &times; (&minus;1.647)
   = <b>0.5259</b></div>
@@ -559,25 +559,25 @@ one column holds everything, p = 1
   <h2>Divide by the width, and the number starts to travel.</h2>
   <div class="two nr">
     <div>
-      <p><span class="mono">2<sup>H</sup></span> is a <strong>count</strong>: 4.89 columns of the scan, 7.10 of the market. Useful &mdash; and useless the moment you want to compare two records that are not the same width. A count of 148 on a 256-wide image and a count of 4.89 on an 8-wide scan cannot be put beside each other at all.</p>
+      <p><span class="mono">2<sup>H</sup></span> is a count: 4.89 columns of the scan, 7.10 of the market. Useful &mdash; and useless the moment you want to compare two records that are not the same width. A count of 148 on a 256-wide image and a count of 4.89 on an 8-wide scan cannot be put beside each other at all.</p>
       <p>So divide it by the width you had:</p>
       <div class="eq"><b>2<sup>H</sup></b> &divide; <i>F</i>        <u>the fraction of the axis in use</u></div>
       <div class="note cool" style="margin-top:12px">
         <p><strong>Two new letters, so: what they are called and what they stand for.</strong></p>
-        <p style="margin-bottom:0"><span class="mono amber" style="font-size:17px">&delta;</span> is the Greek letter <strong>delta</strong> &mdash; their letter <em>d</em>, and in every branch of science it means <strong>a difference or a spacing</strong>. Here it is the spacing between cells you can actually tell apart, and it is never below 1. The fraction above is simply <span class="mono">1 &divide; &delta;</span>, the same fact upside down.</p>
+        <p style="margin-bottom:0"><span class="mono amber" style="font-size:17px">&delta;</span> is the Greek letter delta &mdash; their letter <em>d</em>, and in every branch of science it means a difference or a spacing. Here it is the spacing between cells you can actually tell apart, and it is never below 1. The fraction above is simply <span class="mono">1 &divide; &delta;</span>, the same fact upside down.</p>
       </div>
       <div class="eq" style="margin-top:12px">the scan   4.89 &divide; 8 = <b>0.61</b>   &rarr; &delta; = <b>1.64</b>
 the market 7.10 &divide; 8 = <b>0.89</b>   &rarr; &delta; = <b>1.13</b></div>
-      <p style="margin-top:14px">Now it is a <strong>fraction of the axis actually in use</strong>, it has no units, it cannot exceed 1, and it means the same thing on a grid of any size. <em>That</em> is what the entropy was for.</p>
+      <p style="margin-top:14px">Now it is a fraction of the axis actually in use, it has no units, it cannot exceed 1, and it means the same thing on a grid of any size. <em>That</em> is what the entropy was for.</p>
       <div class="note">
         <p><strong>Read it as a zoom level.</strong> <span class="mono">0.89</span> says the market is using nearly all the room it was given &mdash; it is not zoomed in on anything. <span class="mono">0.61</span> says the scan is spending about two fifths of its width on nothing.</p>
       </div>
-      <p style="font-size:14px">The library reports the reciprocal, <span class="mono">&delta; = F &divide; 2<sup>H</sup></span> &mdash; the scan&rsquo;s <span class="mono">1.64</span> says it spends 1.64 columns per column&rsquo;s worth. Fraction or spacing, it is one measurement. <strong>Act III has a different fill fraction, of a different object; this one is the axis.</strong></p>
+      <p style="font-size:14px">The library reports the reciprocal, <span class="mono">&delta; = F &divide; 2<sup>H</sup></span> &mdash; the scan&rsquo;s <span class="mono">1.64</span> says it spends 1.64 columns per column&rsquo;s worth. Fraction or spacing, it is one measurement. Act III has a different fill fraction, of a different object; this one is the axis.</p>
     </div>
     <div class="stack">
       <figure class="card">
         <h3>The same structure, at five widths</h3>
-        <p style="margin:0 0 10px; font-size:14px">One planted line, always filling <strong>10%</strong> of its axis, measured at five axis widths:</p>
+        <p style="margin:0 0 10px; font-size:14px">One planted line, always filling 10% of its axis, measured at five axis widths:</p>
         <div class="scroll">
         <table>
           <thead><tr><th>F</th><th>2<sup>H</sup></th><th>2<sup>H</sup>/F</th></tr></thead>
@@ -618,12 +618,12 @@ the market 7.10 &divide; 8 = <b>0.89</b>   &rarr; &delta; = <b>1.13</b></div>
   <div class="two nr">
     <div>
       <p><span class="mono">&delta;</span> also answers a practical question. If the scan is using 4.89 columns&rsquo; worth, why store 8? Replace neighbouring columns with their weighted average &mdash; exactly how your phone resizes a photo &mdash; and keep <span class="mono">round(F / &delta;)</span> of them.</p>
-      <p>That is the <strong>fold</strong>, and it is only valid if <em>neighbouring columns are actually related</em>. Two separate facts are needed:</p>
+      <p>That is the fold, and it is only valid if <em>neighbouring columns are actually related</em>. Two separate facts are needed:</p>
       <ul>
-        <li><span class="amber"><strong>Concentration</strong></span> &mdash; how far a fold <em>could</em> go. That is <span class="mono">&delta;</span>, which we have.</li>
-        <li><span class="teal"><strong>Continuity</strong></span> &mdash; whether folding is allowed <em>at all</em>. Is column 3 next to column 4 in any real sense?</li>
+        <li><span class="amber">Concentration</span> &mdash; how far a fold <em>could</em> go. That is <span class="mono">&delta;</span>, which we have.</li>
+        <li><span class="teal">Continuity</span> &mdash; whether folding is allowed <em>at all</em>. Is column 3 next to column 4 in any real sense?</li>
       </ul>
-      <p>Entropy cannot tell you the second, because shuffling the columns does not change <span class="mono">H</span> by one bit. So a second test runs: <strong>are neighbouring columns more alike than a random reshuffle would make them?</strong> The score must beat <span class="mono">1.645</span> &mdash; the level a reshuffle passes only 5% of the time.</p>
+      <p>Entropy cannot tell you the second, because shuffling the columns does not change <span class="mono">H</span> by one bit. So a second test runs: are neighbouring columns more alike than a random reshuffle would make them? The score must beat <span class="mono">1.645</span> &mdash; the level a reshuffle passes only 5% of the time.</p>
       <div class="note">
         <p><strong>The market fails it in the most obvious way possible.</strong> IBM, AAPL, MSFT, XRX &mdash; that order came from a spreadsheet. Averaging MSFT with XRX because they are adjacent is not a summary of anything. It scores <span class="mono teal">&minus;1.12</span>: neighbours are, if anything, slightly <em>less</em> alike than strangers.</p>
       </div>
@@ -651,7 +651,7 @@ the market 7.10 &divide; 8 = <b>0.89</b>   &rarr; &delta; = <b>1.13</b></div>
         <figcaption>What a fold looks like when it <em>is</em> allowed. Narrower, and still a head.</figcaption>
       </figure>
       <div class="note cool">
-        <p><strong>And be clear what the fold is for: cost, not accuracy.</strong> Measured on a planted signal, rebuilding from a folded screen is never <em>more</em> accurate than rebuilding from the full one &mdash; it converges on the same answer as the signal gets smoother. What it buys is a smaller screen and a cheaper decomposition, for a penalty measured at about zero. <strong>The fraction in use is the read; the fold is free compression that it licenses.</strong></p>
+        <p><strong>And be clear what the fold is for: cost, not accuracy.</strong> Measured on a planted signal, rebuilding from a folded screen is never <em>more</em> accurate than rebuilding from the full one &mdash; it converges on the same answer as the signal gets smoother. What it buys is a smaller screen and a cheaper decomposition, for a penalty measured at about zero. The fraction in use is the read; the fold is free compression that it licenses.</p>
       </div>
     </div>
   </div>
@@ -663,7 +663,7 @@ the market 7.10 &divide; 8 = <b>0.89</b>   &rarr; &delta; = <b>1.13</b></div>
   <h2>Whiten &mdash; and a third case where the read returns nothing.</h2>
   <div class="two nr">
     <div>
-      <p>One step still has to happen, and it comes <strong>after</strong> the fill fraction was read, not before. That ordering matters, and the next slide is why. Two things happen to each channel:</p>
+      <p>One step still has to happen, and it comes after the fill fraction was read, not before. That ordering matters, and the next slide is why. Two things happen to each channel:</p>
       <ol style="color:var(--ink2); padding-left:22px; max-width:62ch">
         <li style="margin-bottom:8px"><strong>Subtract its middle.</strong> Each column&rsquo;s own median, so every channel is centred on zero.</li>
         <li><strong>Divide by its typical wobble</strong> &mdash; the median distance from that middle, not the standard deviation, because one enormous month drags a standard deviation around and XRX has exactly such a month.</li>
@@ -671,12 +671,12 @@ the market 7.10 &divide; 8 = <b>0.89</b>   &rarr; &delta; = <b>1.13</b></div>
       <p style="margin-top:14px">Here are the eight companies&rsquo; wobbles. They are not the same:</p>
       <div class="eq">IBM  AAPL  MSFT   XRX  AMZN  DELL  GOOG  ADBE
 10.30 9.34  5.93  9.56  8.15 <b>11.49</b>  6.75  9.49</div>
-      <p style="margin-top:14px">DELL wobbles about twice as much as MSFT. So divide each by its own and be done? <strong>The read returns nothing</strong> &mdash; and for the third time in this lesson the reason is evidence.</p>
+      <p style="margin-top:14px">DELL wobbles about twice as much as MSFT. So divide each by its own and be done? The read returns nothing &mdash; and for the third time in this lesson the reason is evidence.</p>
       <div class="note">
-        <p>A wobble measured from only 16 rows is itself a noisy number. So it asks: <strong>is the spread across these eight bigger than what sixteen rows of pure luck would produce anyway?</strong></p>
+        <p>A wobble measured from only 16 rows is itself a noisy number. So it asks: is the spread across these eight bigger than what sixteen rows of pure luck would produce anyway?</p>
         <div class="eq" style="margin-top:10px; background:transparent; border:0; padding:0">spread actually seen    <b>0.0429</b>
 what 16 rows give free  <b>0.0850</b>   <u>&larr; bigger</u></div>
-        <p style="margin-top:10px">It is not. The eight wobbles sit inside the noise of measuring a wobble at all. So all eight are pooled and divided by <strong>one</strong> number, <span class="mono">9.4145</span>.</p>
+        <p style="margin-top:10px">It is not. The eight wobbles sit inside the noise of measuring a wobble at all. So all eight are pooled and divided by one number, <span class="mono">9.4145</span>.</p>
       </div>
     </div>
     <div class="stack">
@@ -700,7 +700,7 @@ what 16 rows give free  <b>0.0850</b>   <u>&larr; bigger</u></div>
       </div>
       <div class="card sunk">
         <h3>This one <em>does</em> change the answer</h3>
-        <p style="margin:0; font-size:14.5px">Measured against a planted truth: when the channels are genuinely equal, whitening costs a little (RMSE <span class="mono">0.85&times;</span>, slightly worse). When one channel is a hundred times louder it is <strong><span class="mono">8.88&times;</span> better</strong>, because without it the loudest channel simply wins the decomposition and layer 1 becomes that channel. It is insurance with a small premium.</p>
+        <p style="margin:0; font-size:14.5px">Measured against a planted truth: when the channels are genuinely equal, whitening costs a little (RMSE <span class="mono">0.85&times;</span>, slightly worse). When one channel is a hundred times louder it is <span class="mono">8.88&times;</span> better, because without it the loudest channel simply wins the decomposition and layer 1 becomes that channel. It is insurance with a small premium.</p>
       </div>
     </div>
   </div>
@@ -757,13 +757,13 @@ the line holds  <b>2.1%</b> of the power
   <div class="two nr">
     <div>
       <p>Take a column of numbers and a row of numbers and fill in the times table between them. Cell <span class="mono">(i,&thinsp;j)</span> is just <span class="mono">row-value<sub>i</sub> &times; column-value<sub>j</sub></span>.</p>
-      <p>Something remarkable is true of every table built this way: <strong>every row is a multiple of the same row</strong>, and every column a multiple of the same column. The whole 4&times;3 table &mdash; 12 numbers &mdash; is really 7 numbers in disguise.</p>
+      <p>Something remarkable is true of every table built this way: every row is a multiple of the same row, and every column a multiple of the same column. The whole 4&times;3 table &mdash; 12 numbers &mdash; is really 7 numbers in disguise.</p>
       <p>That is what a <strong class="amber">layer</strong> is: <em>one shape down the rows</em> multiplied by <em>one shape across the columns</em>. One thing happening; a pattern in time, and a pattern across the channels.</p>
       <div class="note">
-        <p>Now the big fact. <strong>Any grid at all can be written as a stack of layers added together</strong>, and there is exactly one way to do it that puts them in order of strength.</p>
+        <p>Now the big fact. Any grid at all can be written as a stack of layers added together, and there is exactly one way to do it that puts them in order of strength.</p>
         <div class="eq" style="margin-top:10px; background:transparent; border:0; padding:0">S = s<sub>1</sub>&middot;layer<sub>1</sub> + s<sub>2</sub>&middot;layer<sub>2</sub> + s<sub>3</sub>&middot;layer<sub>3</sub> + &hellip;
         <b>s<sub>1</sub> &ge; s<sub>2</sub> &ge; s<sub>3</sub> &ge; &hellip; &ge; 0</b></div>
-        <p style="margin:10px 0 0; font-size:13.5px"><span class="mono">&ge;</span> is <strong>greater than or equal to</strong> &mdash; the ordinary <span class="mono">&gt;</span> with a line under it, allowing ties. So the strengths never increase as you go down the stack, though two may be equal.</p>
+        <p style="margin:10px 0 0; font-size:13.5px"><span class="mono">&ge;</span> is greater than or equal to &mdash; the ordinary <span class="mono">&gt;</span> with a line under it, allowing ties. So the strengths never increase as you go down the stack, though two may be equal.</p>
       </div>
       <p style="font-size:14px">Where those layers come from is the next two slides, and it turns out to be multiply-and-add repeated. Nothing you cannot do on paper.</p>
     </div>
@@ -794,9 +794,9 @@ the line holds  <b>2.1%</b> of the power
     <div>
       <p>The layers are not handed to you. You find them one at a time, by the most obvious method there is.</p>
       <ol style="color:var(--ink2); padding-left:22px; max-width:60ch">
-        <li style="margin-bottom:8px">Of every multiplication table you could possibly write down, find the <strong>one that comes closest</strong> to your grid. That is layer&nbsp;1.</li>
+        <li style="margin-bottom:8px">Of every multiplication table you could possibly write down, find the one that comes closest to your grid. That is layer&nbsp;1.</li>
         <li style="margin-bottom:8px"><strong>Subtract it.</strong> What is left is a new grid &mdash; everything layer&nbsp;1 could not explain.</li>
-        <li>Do the whole thing again on <strong>what is left</strong>. That is layer&nbsp;2. Then layer&nbsp;3. Keep going until nothing is left.</li>
+        <li>Do the whole thing again on what is left. That is layer&nbsp;2. Then layer&nbsp;3. Keep going until nothing is left.</li>
       </ol>
       <div class="note" style="margin-top:16px">
         <p><strong>This is also why they come out in order.</strong> Nobody sorts them. Each round takes the biggest thing still standing, so the next can only be smaller. <span class="mono">s<sub>1</sub> &ge; s<sub>2</sub> &ge; s<sub>3</sub></span> is a consequence of the method, not a step in it.</p>
@@ -863,7 +863,7 @@ the line holds  <b>2.1%</b> of the power
       <div class="note">
         <p><strong>Why it lands on the strongest one.</strong> Every pattern hidden in the grid is amplified on each round trip, but not equally &mdash; each grows by its own strength. Below, the top pattern grows <span class="mono">21.79&times;</span> per round and the runner-up only <span class="mono">2.89&times;</span>. After three rounds the leader is ahead by <span class="mono">(21.79 &divide; 2.89)<sup>3</sup> &asymp; 430</span> and everything else has effectively vanished.</p>
       </div>
-      <p style="font-size:13.5px">A symbol in passing: <span class="mono">&asymp;</span> is <strong>approximately equal to</strong> &mdash; an equals sign that has been shaken. It marks a number close enough for the purpose but not exact.</p>
+      <p style="font-size:13.5px">A symbol in passing: <span class="mono">&asymp;</span> is approximately equal to &mdash; an equals sign that has been shaken. It marks a number close enough for the purpose but not exact.</p>
       <p style="font-size:14px">So you never search for the best table. You start anywhere and let the grid amplify its own loudest pattern until that is all you can see.</p>
     </div>
     <div class="stack">
@@ -890,7 +890,7 @@ numpy&rsquo;s own answer:        <b>21.7866</b></div>
       </div>
       <div class="card sunk">
         <h3>What this is called</h3>
-        <p style="margin:0 0 10px; font-size:14.5px">Everything in these two slides has a name: it is the <strong>singular value decomposition</strong>, the SVD. You will meet it again in linear algebra, in statistics as principal component analysis, and in every image-compression course there is. The dictionary is exact:</p>
+        <p style="margin:0 0 10px; font-size:14.5px">Everything in these two slides has a name: it is the singular value decomposition, the SVD. You will meet it again in linear algebra, in statistics as principal component analysis, and in every image-compression course there is. The dictionary is exact:</p>
         <div class="eq" style="background:transparent; border:0; padding:0; font-size:13px">our word              the textbook&rsquo;s word
 &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
 a layer               a rank-1 component
@@ -969,10 +969,10 @@ the two strengths squared:
         <p><strong>Careful: that is the same letter as before, in its small form, and it means something completely different.</strong></p>
         <p><span class="mono amber" style="font-size:17px">&Sigma;</span> &mdash; big sigma &mdash; was an <em>instruction</em>: add these up.<br>
         <span class="mono amber" style="font-size:17px">&sigma;</span> &mdash; small sigma &mdash; is a <em>quantity</em>: the typical size of one noisy cell. It is the standard name for &ldquo;how much this wobbles&rdquo; throughout statistics, which is why it is worth keeping even though the letter is doing double duty.</p>
-        <p style="margin-bottom:0"><span class="mono">&radic;</span> is the <strong>square root</strong> &mdash; <span class="mono">&radic;9 = 3</span>, the number that gives 9 when multiplied by itself. <span class="mono">N</span> is the rows and <span class="mono">F</span> the live columns, so after Act II we have all three for both grids.</p>
+        <p style="margin-bottom:0"><span class="mono">&radic;</span> is the square root &mdash; <span class="mono">&radic;9 = 3</span>, the number that gives 9 when multiplied by itself. <span class="mono">N</span> is the rows and <span class="mono">F</span> the live columns, so after Act II we have all three for both grids.</p>
       </div>
       <h3>Why square roots?</h3>
-      <p>Because random things cancel. Add 100 random numbers that are equally likely to be plus or minus and you do not get 100 &mdash; you get about <span class="mono">&radic;100 = 10</span>. It is the same rule that says a coin flipped 100 times lands about 50&plusmn;5 heads &mdash; <span class="mono">&plusmn;</span> is <strong>plus or minus</strong>, so anywhere from 45 to 55 &mdash; not 50&plusmn;50. Luck grows, but it grows like a square root.</p>
+      <p>Because random things cancel. Add 100 random numbers that are equally likely to be plus or minus and you do not get 100 &mdash; you get about <span class="mono">&radic;100 = 10</span>. It is the same rule that says a coin flipped 100 times lands about 50&plusmn;5 heads &mdash; <span class="mono">&plusmn;</span> is plus or minus, so anywhere from 45 to 55 &mdash; not 50&plusmn;50. Luck grows, but it grows like a square root.</p>
       <div class="note">
         <p><strong>So the bar rises with the grid.</strong> A bigger grid gives luck more chances, so it needs a higher bar. That is why you cannot pick one threshold and use it everywhere &mdash; and why nobody has to, because the shape of the grid already says where the bar goes.</p>
       </div>
@@ -993,7 +993,7 @@ the two strengths squared:
         <figcaption>Our two are the top rows &mdash; the scan is 8&times;6 because two of its columns were dropped as dead. Multiply the right-hand column by that grid&rsquo;s own <span class="mono">&sigma;</span> and you have its floor.</figcaption>
       </figure>
       <div class="note cool">
-        <p><strong>The one thing you choose.</strong> The formula marks the <em>middle</em> of where noise lands; half the time luck does a bit better. So a small extra allowance is added, set by one number: <span class="mono amber">&alpha;</span>. That is <strong>alpha</strong>, the Greek letter <em>a</em> and the first of their alphabet; statistics uses it for exactly this quantity &mdash; how often you are willing to be fooled. At <span class="mono">&alpha; = 5%</span>, one pure-noise grid in twenty will fool this test. That number cannot be measured &mdash; it is a judgement about whether a false alarm or a missed crash costs you more. Everything else here is arithmetic.</p>
+        <p><strong>The one thing you choose.</strong> The formula marks the <em>middle</em> of where noise lands; half the time luck does a bit better. So a small extra allowance is added, set by one number: <span class="mono amber">&alpha;</span>. That is alpha, the Greek letter <em>a</em> and the first of their alphabet; statistics uses it for exactly this quantity &mdash; how often you are willing to be fooled. At <span class="mono">&alpha; = 5%</span>, one pure-noise grid in twenty will fool this test. That number cannot be measured &mdash; it is a judgement about whether a false alarm or a missed crash costs you more. Everything else here is arithmetic.</p>
       </div>
     </div>
   </div>
@@ -1003,7 +1003,7 @@ the two strengths squared:
 <section class="slide" data-act="3">
   <p class="eyebrow">Act III &middot; Project &middot; Step 6</p>
   <h2>The floor for both, every step shown.</h2>
-  <p>Two numbers are still missing: <span class="mono">&sigma;</span> for each grid. Both are read the same way &mdash; take the total power of every row, then the <strong>middle</strong> row. Not the mean: a few violent rows must not set the noise level for all the rest, and the market has two of those.</p>
+  <p>Two numbers are still missing: <span class="mono">&sigma;</span> for each grid. Both are read the same way &mdash; take the total power of every row, then the middle row. Not the mean: a few violent rows must not set the noise level for all the rest, and the market has two of those.</p>
   <div class="pair" style="margin-top:18px">
     <div class="card">
       <p class="exA">the scan &mdash; 8 rows, 6 live columns</p>
@@ -1058,13 +1058,13 @@ lands a digit below what the printed factor alone gives.</p>
     <div>
       <p>One layer cleared the floor on the market. So rebuild the whole 16&times;8 grid out of that one layer, and leave out the other seven.</p>
       <div class="eq">S&#770; = s<sub>1</sub>L<sub>1</sub>   <u>(and stop)</u></div>
-      <p style="font-size:13.5px">The little roof on <span class="mono">S&#770;</span> is a <strong>hat</strong>, said &ldquo;S-hat&rdquo;. It is the standard mark for <strong>an estimate of something</strong>: <span class="mono">S</span> is the screen we measured, <span class="mono">S&#770;</span> is our reconstruction of it.</p>
+      <p style="font-size:13.5px">The little roof on <span class="mono">S&#770;</span> is a hat, said &ldquo;S-hat&rdquo;. It is the standard mark for an estimate of something: <span class="mono">S</span> is the screen we measured, <span class="mono">S&#770;</span> is our reconstruction of it.</p>
       <p>That is the whole of step 7. It is addition, and on this grid it is one term.</p>
       <div class="note">
         <p><strong>You subtract. You never add.</strong> That layer was read out of the measurement itself &mdash; nothing was drawn in, no template matched, no shape assumed. If the crash were not in the numbers it could not appear in <span class="mono">S&#770;</span>.</p>
       </div>
       <p>This is why it is called a <em>projection</em>: the same word as a shadow on a wall. A shadow can lose information about the object. It cannot invent any.</p>
-      <p>And on this grid it has a plain-English reading. <span class="mono">S&#770;</span> is <strong>what each month would have looked like if only the market had moved</strong>. Whatever is left over is what each company did on its own.</p>
+      <p>And on this grid it has a plain-English reading. <span class="mono">S&#770;</span> is what each month would have looked like if only the market had moved. Whatever is left over is what each company did on its own.</p>
       <p style="font-size:14px">Do it twice and nothing changes the second time &mdash; the layer you kept is the only layer there. That property has a name, <em>idempotence</em>, and it is what tells you this is a projection: applying it twice gives what applying it once gave.</p>
     </div>
     <div class="stack">
@@ -1171,7 +1171,7 @@ the tone on channel 41
       <div class="eq"><b>56.7%</b> of the cells are exactly 0
 smallest value that is not 0:  <b>256</b>
         <u>nothing at all in between</u></div>
-      <p style="margin-top:12px">The background is a <strong>hard mask</strong> &mdash; somebody thresholded that scan and set the outside to zero before saving it. There is no noise in the file at all. And a typical column of it is <strong>77% anatomy</strong>, so the middle row is not noise either.</p>
+      <p style="margin-top:12px">The background is a hard mask &mdash; somebody thresholded that scan and set the outside to zero before saving it. There is no noise in the file at all. And a typical column of it is 77% anatomy, so the middle row is not noise either.</p>
       <p>The floor returned a number anyway, because the formula always returns a number. It just measured the spread of the <em>head</em>.</p>
     </div>
     <div class="stack">
@@ -1347,14 +1347,14 @@ floor 26.22   <b>K = 5</b></div>
         <details><summary>Answer</summary>
           <p>Powers per column: 8, 0, 8, 0. Total 16. Shares: 0.5, 0, 0.5, 0.<br>
           <span class="mono">H = &minus;(0.5&times;(&minus;1) + 0.5&times;(&minus;1)) = 1 bit</span>, so <span class="mono">2<sup>H</sup> = 2</span>.<br>
-          <span class="mono">&delta; = 4 &divide; 2 = 2</span> &mdash; twice as wide as it needs to be. Fold to <strong>2 columns</strong> &mdash; if, and only if, the columns pass the continuity test too.</p>
+          <span class="mono">&delta; = 4 &divide; 2 = 2</span> &mdash; twice as wide as it needs to be. Fold to 2 columns &mdash; if, and only if, the columns pass the continuity test too.</p>
         </details>
       </div>
       <div class="card">
         <h3>2 &middot; Find the floor</h3>
         <p style="font-size:14.5px">A screen has <span class="mono">N = 100</span> rows and <span class="mono">F = 25</span> live columns, and its typical noisy cell is <span class="mono">&sigma; = 2</span>. How strong is the strongest layer pure noise could produce?</p>
         <details><summary>Answer</summary>
-          <p><span class="mono">&radic;99 = 9.95</span>, <span class="mono">&radic;25 = 5</span>, sum <span class="mono">14.95</span>. Times <span class="mono">&sigma; = 2</span> gives about <strong>29.9</strong>.<br>
+          <p><span class="mono">&radic;99 = 9.95</span>, <span class="mono">&radic;25 = 5</span>, sum <span class="mono">14.95</span>. Times <span class="mono">&sigma; = 2</span> gives about 29.9.<br>
           So a layer at 40 is signal; a layer at 22 is not distinguishable from luck.</p>
         </details>
       </div>
@@ -1366,8 +1366,8 @@ floor 26.22   <b>K = 5</b></div>
 record Q:  F = 512  2<sup>H</sup> = 128.0</div>
         <p style="margin-top:12px; font-size:14.5px">Which record is using more of the room it was given? The counts say Q by a mile. Work out the <em>fraction in use</em> for each and answer properly.</p>
         <details><summary>Answer</summary>
-          <p><span class="mono">P: 12.8 &divide; 32 = <strong>0.40</strong></span> &nbsp;&middot;&nbsp; <span class="mono">Q: 128 &divide; 512 = <strong>0.25</strong></span>.<br>
-          <strong>P is, by a good margin.</strong> Q has ten times the count and uses a smaller fraction of its axis &mdash; which is exactly why the count cannot be compared across widths and the fraction can.</p>
+          <p><span class="mono">P: 12.8 &divide; 32 = 0.40</span> &nbsp;&middot;&nbsp; <span class="mono">Q: 128 &divide; 512 = 0.25</span>.<br>
+          P is, by a good margin. Q has ten times the count and uses a smaller fraction of its axis &mdash; which is exactly why the count cannot be compared across widths and the fraction can.</p>
         </details>
       </div>
       <div class="card">

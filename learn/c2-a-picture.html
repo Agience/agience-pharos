@@ -190,7 +190,7 @@ table.tab td.dim{opacity:0.62}
 </style><section class="slide on" data-act="picture">
 <h1>A Record That Is a Picture</h1>
 <p class="lede">Track C is about records that arrive as something other than a table. A photograph
-is the case where <strong>a reader already knows what the record is</strong>, so every number the
+is the case where a reader already knows what the record is, so every number the
 instrument returns can be checked against something they can see.</p>
 <table class="tab"><thead><tr><th>the record</th><th></th></tr></thead><tbody>
 <tr><td>what it is</td><td>a photograph &mdash; Grace Hopper, shipped with the plotting
@@ -198,8 +198,8 @@ library</td></tr>
 <tr class="hi"><td>shape</td><td>600 rows &times; 512 columns of pixels, averaged to grey</td></tr>
 <tr><td>values</td><td>whole numbers, 0 to 255</td></tr>
 </tbody></table>
-<p>Read it the way unit <strong>A1</strong> reads anything, and then ask unit
-<strong>A4</strong>'s question about the answer:</p>
+<p>Read it the way unit A1 reads anything, and then ask unit
+A4's question about the answer:</p>
 <table class="tab"><thead><tr><th>read</th><th>the picture</th><th>its rows shuffled</th>
 <th>noise of the same shape</th></tr></thead><tbody>
 <tr class="hi"><td>coherence z</td><td class="hit">+74.1215</td><td>-1.4948 to +0.8269</td>
@@ -216,7 +216,7 @@ findings off a page of large numbers.</p>
 <h2>Three colours, one mode</h2>
 <p>A photograph has three colour channels. Take each image row's average colour and you have a
 record 600 rows tall and three columns wide &mdash; red, green, blue.</p>
-<p>Now ask the two questions units <strong>A12</strong> and <strong>A15</strong> separate:</p>
+<p>Now ask the two questions units A12 and A15 separate:</p>
 <table class="tab"><thead><tr><th>question</th><th>read</th><th>answer</th></tr></thead><tbody>
 <tr class="hi"><td>how many columns are carrying the record?</td><td>2<sup>H</sup> of the power
 share</td><td class="hit"><strong>2.9681</strong> of 3</td></tr>
@@ -237,7 +237,7 @@ a count of modes answer different questions. Here you can see it.</p>
 <h2>Blur it, and watch the resolution</h2>
 <p>Average the pixels in <span class="mono">k &times; k</span> blocks. That is a blur, and everyone
 knows what it does to a photograph: it takes away the fine detail and leaves the shape. Unit
-<strong>B5</strong>'s spot count says how much:</p>
+B5's spot count says how much:</p>
 <table class="tab"><thead><tr><th>blur k</th><th>shape</th><th>K<sub>signal</sub></th>
 <th>spots</th><th></th></tr></thead><tbody>
 <tr class="hi"><td>1</td><td>600 &times; 512</td><td>16</td><td class="hit"><strong>87.8037</strong></td><td>&mdash;</td></tr><tr><td>2</td><td>300 &times; 256</td><td>10</td><td class="hit"><strong>43.6731</strong></td><td>2.010&times; fewer</td></tr><tr><td>4</td><td>150 &times; 128</td><td>6</td><td class="hit"><strong>21.8445</strong></td><td>1.999&times; fewer</td></tr><tr><td>8</td><td>75 &times; 64</td><td>5</td><td class="hit"><strong>11.2519</strong></td><td>1.941&times; fewer</td></tr>
@@ -254,7 +254,7 @@ they would have predicted.</p>
 
 <section class="slide" data-act="picture">
 <h2>Turned on its side</h2>
-<p>Unit <strong>E3</strong> read a terrain grid in two directions and got two answers. A photograph
+<p>Unit E3 read a terrain grid in two directions and got two answers. A photograph
 makes the reason plain: up-and-down and left-and-right are different things in a picture of a
 person standing up.</p>
 <table class="tab"><thead><tr><th>read down</th><th>shape</th><th>K<sub>signal</sub></th>
@@ -270,7 +270,7 @@ the spot count runs 87.80 against 61.53 and the coherence +74.121 against +46.30
 and <em>as you go across</em>, and in a portrait those are different questions &mdash; a face has
 more going on vertically than a shoulder does horizontally.</p>
 <p class="note">So a spot count quoted without the direction it was read in is an answer with the
-question thrown away, which is unit <strong>A11</strong>'s rule and unit <strong>E3</strong>'s
+question thrown away, which is unit A11's rule and unit E3's
 finding on a record where the reason is visible.</p>
 </section>
 
@@ -290,8 +290,8 @@ the same shape reads K<sub>signal</sub> 0.</li>
 </ul>
 <p class="note">Every read in this unit is one an earlier unit built on the EEG or on eight
 companies' share prices, where a reader has to take the meaning on trust. A photograph is the
-control for the whole A-track: <strong>put the instrument on a record whose structure you already
-know, and see whether it agrees with you.</strong></p>
+control for the whole A-track: put the instrument on a record whose structure you already
+know, and see whether it agrees with you.</p>
 </section>
 
 </div></main>

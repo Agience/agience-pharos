@@ -190,7 +190,7 @@ table.tab td.dim{opacity:0.62}
 </style><section class="slide on" data-act="two">
 <h1>Two Populations in One Record</h1>
 <p class="lede">Every read in this course returns a number about a record. This unit is about a
-record that is <strong>two things</strong> &mdash; where the obvious comparison is available, and
+record that is two things &mdash; where the obvious comparison is available, and
 wrong, and the control that fixes it costs one line.</p>
 <table class="tab"><thead><tr><th>the record</th><th></th></tr></thead><tbody>
 <tr><td>what it is</td><td>ground height in metres, on a grid that crosses a coastline</td></tr>
@@ -199,23 +199,23 @@ wrong, and the control that fixes it costs one line.</p>
 <tr><td>above sea level</td><td><strong>55.6%</strong> of its cells</td></tr>
 </tbody></table>
 <p>So some rows are mostly land and some are mostly sea. Split them on that, count the separable
-spots unit <strong>B5</strong> measures, and here is the table anyone would build first:</p>
+spots unit B5 measures, and here is the table anyone would build first:</p>
 <table class="tab"><thead><tr><th></th><th>rows</th><th>spots</th></tr></thead><tbody>
 <tr><td>the whole grid</td><td>91</td><td class="hit">29.36</td></tr>
 <tr><td>mostly-land rows</td><td>59</td><td class="hit">23.64</td></tr>
 <tr><td>mostly-sea rows</td><td>31</td><td class="hit">9.84</td></tr>
 </tbody></table>
 <p class="warn">Read straight down, that says the land is finer than the sea and the whole grid
-beats either part. <strong>The second is false and the first is unearned</strong> &mdash; and the
+beats either part. The second is false and the first is unearned &mdash; and the
 reason is in the middle column.</p>
 </section>
 
 <section class="slide" data-act="two">
 <h2>The three rows are three different sizes</h2>
-<p>91 rows, 59 rows, 31 rows. Unit <strong>A11</strong>'s first test is that a read moves with how
+<p>91 rows, 59 rows, 31 rows. Unit A11's first test is that a read moves with how
 much record it is given, so a table whose rows differ in size is a table that has not asked its
 question yet.</p>
-<p>The control is one line: <strong>draw the same number of rows at random from the whole grid</strong>,
+<p>The control is one line: draw the same number of rows at random from the whole grid,
 and see what a slice of that size reads. 12 draws each:</p>
 <table class="tab"><thead><tr><th></th><th>rows</th><th>observed</th>
 <th>a random slice of that size</th><th>z</th><th></th></tr></thead><tbody>
@@ -226,20 +226,20 @@ and see what a slice of that size reads. 12 draws each:</p>
 </tbody></table>
 <p><strong>The land sits outside the band; the sea sits on its mean.</strong> 23.64 against a band
 running 16.81 to 20.61 is +4.12 standard deviations out. And 9.84 against 8.08 to 11.03 is
-<strong>+0.04</strong> &mdash; not near the middle of what a random slice gives, but on it.</p>
++0.04 &mdash; not near the middle of what a random slice gives, but on it.</p>
 <p class="note cool">Which is the finding, and it is not the one the first table suggested.
-<strong>The land carries structure its size does not explain. The sea floor reads exactly what any
-31 rows of this grid read.</strong></p>
+The land carries structure its size does not explain. The sea floor reads exactly what any
+31 rows of this grid read.</p>
 </section>
 
 <section class="slide" data-act="two">
 <h2>And the whole grid was never beating either part</h2>
-<p>The first table's other reading was that 91 rows of everything resolve <strong>29.36</strong>
+<p>The first table's other reading was that 91 rows of everything resolve 29.36
 spots where 59 rows of land resolve 23.64 &mdash; so pooling the two populations found something
 neither had.</p>
-<p>It did not. A random 59 rows of this grid resolve <strong>16.81 to 20.61</strong>, and 31 rows
-resolve 9.84. <strong>More rows resolve more spots</strong>, whatever is in them, which is the same
-thing unit <strong>A11</strong> measures on the EEG and unit <strong>E3</strong> on terrain.</p>
+<p>It did not. A random 59 rows of this grid resolve 16.81 to 20.61, and 31 rows
+resolve 9.84. More rows resolve more spots, whatever is in them, which is the same
+thing unit A11 measures on the EEG and unit E3 on terrain.</p>
 <p class="formula">91 rows &rarr; 29.36 &nbsp;&middot;&nbsp; 59 rows &rarr; 16.81 to 20.61
 &nbsp;&middot;&nbsp; 31 rows &rarr; 8.08 to 11.03</p>
 <p>So the pooled number carries no finding at all. It is the biggest of the three because it is the
@@ -248,8 +248,8 @@ a fact about how many rows the file happens to have.</p>
 <p class="note">Pooling can work the other way too: mix a small population into a large one and
 the average reports the majority, so what the minority shows is diluted away. Here pooling
 <em>inflates</em>, for a different reason &mdash; more record. Both are the same instruction, and
-it is unit <strong>A11</strong>'s: <strong>say what population a number is about, and match it
-before comparing.</strong></p>
+it is unit A11's: say what population a number is about, and match it
+before comparing.</p>
 </section>
 
 <section class="slide" data-act="two">

@@ -189,9 +189,9 @@ table.tab td.hit,table.tab th.hit{color:var(--amber)}
 table.tab td.dim{opacity:0.62}
 </style><section class="slide on" data-act="where">
 <h1>Where Did It Change?</h1>
-<p class="lede">Unit <strong>A18</strong> says whether a record is one thing or two by splitting it
-down the middle. Its closing slide names what it leaves open: <strong>what to do when the change is
-not at the midpoint.</strong></p>
+<p class="lede">Unit A18 says whether a record is one thing or two by splitting it
+down the middle. Its closing slide names what it leaves open: what to do when the change is
+not at the midpoint.</p>
 <p>The obvious method is to try every split point, take the ratio between the parts each time, and
 report where that ratio is largest. Here it is on three records, each changing at a row we chose:</p>
 <table class="tab"><thead><tr><th>where it really changed</th><th>where the largest ratio says</th>
@@ -206,24 +206,24 @@ slide is what that question turns out to be.</p>
 
 <section class="slide" data-act="where">
 <h2>Past the change, every split still works</h2>
-<p>Here is the whole scan for the record that changes at row <strong>200</strong>. Each column is a
+<p>Here is the whole scan for the record that changes at row 200. Each column is a
 split point; each number is the ratio between the two parts:</p>
 <table class="tab"><thead><tr><th>split at</th><th>100</th><th>150</th><th>200</th><th>250</th><th>300</th><th>350</th><th>400</th><th>450</th><th>500</th><th>550</th><th>600</th><th>650</th><th>700</th></tr></thead><tbody>
 <tr><td>ratio</td><td>2.0</td><td>2.3</td><td class="hit">9.9</td><td class="hit">10.3</td><td class="hit">10.6</td><td class="hit">11.4</td><td class="hit">11.4</td><td class="hit">11.5</td><td class="hit">10.4</td><td class="hit">12.2</td><td class="hit">12.8</td><td class="hit">12.4</td><td class="hit">12.4</td></tr>
 </tbody></table>
 <p>Once the split has passed row 200, the first part holds <em>all</em> of the early stretch and the
-second holds only the late one &mdash; <strong>so every later split still separates the two</strong>.
+second holds only the late one &mdash; so every later split still separates the two.
 The ratio stays up there and drifts, for reasons that have nothing to do with where the change
 was.</p>
-<p class="formula">the peak is not the signal &nbsp;&middot;&nbsp; the <strong>edge</strong> is</p>
+<p class="formula">the peak is not the signal &nbsp;&middot;&nbsp; the edge is</p>
 <p>Read the row again from the left. It sits near two while the split is inside the early stretch,
-and then it does not. <strong>The change is where the number stops being small.</strong></p>
+and then it does not. The change is where the number stops being small.</p>
 </section>
 
 <section class="slide" data-act="where">
 <h2>Take the first jump, not the largest number</h2>
-<p>The rule: <strong>the first split where the ratio grows by a factor of 3 on the one before
-it.</strong> Three is enough because no record that stayed the same got past two.</p>
+<p>The rule: the first split where the ratio grows by a factor of 3 on the one before
+it. Three is enough because no record that stayed the same got past two.</p>
 <table class="tab"><thead><tr><th>where it changed</th><th>largest ratio</th><th>first jump</th>
 <th></th></tr></thead><tbody>
 <tr><td>200</td><td>600</td><td class="hit"><strong>200</strong></td><td>exact</td></tr><tr><td>400</td><td>700</td><td class="hit"><strong>400</strong></td><td>exact</td></tr><tr><td>600</td><td>700</td><td class="hit"><strong>600</strong></td><td>exact</td></tr>

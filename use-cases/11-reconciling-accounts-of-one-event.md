@@ -1,6 +1,6 @@
 # 11 — Reconciling several accounts of one event
 
-**For:** anyone who must establish what happened from several people's memories — an incident
+For: anyone who must establish what happened from several people's memories — an incident
 review, a site inspection, a meeting with no recording.
 
 ## The story

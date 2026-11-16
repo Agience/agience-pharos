@@ -1,7 +1,6 @@
 # Agience: An Operating System for the Knowledge Economy
 
-Status: **Draft**
-Date: 2026-03-05
+Status: Draft
 
 ---
 
@@ -11,7 +10,7 @@ This document describes the structural reality of the system being built, at ful
 
 Agience looks like a knowledge management platform. It is an operating system for the knowledge economy — a full-stack, non-custodial infrastructure that makes truth provable, governance accountable, and capture structurally pointless.
 
-> **The chain layer here is research (measured 2026-07-31).** Everything below that speaks of a
+> The chain layer here is research (measured 2026-07-31). Everything below that speaks of a
 > chain, a block, a validator set, a merit token or a DAO — the layer-4 stack entry, the artifact
 > stamp and validation-record rows, *The Trust Economy*, *Governance Resilience*, *Community
 > Handover* — is written in the present indicative but describes nothing that exists. There is no
@@ -34,12 +33,12 @@ The Information OS Analogy maps Agience to filesystem and operating system conce
 | **Save / publish** | Every write | An artifact is live the moment it is written; in the design, it joins the record continuously, by the mass observers' agreement gives it |
 | **File checksums** | Artifact stamps | Content hash — tamper-evident provenance (the on-chain block reference is research) |
 | **Signed certificates** | Validation records | Authority-signed, policy-bound proof of validation (chain anchoring is research) |
-| **Kernel services** | Persona servers (Aria, Astra, Iris, Lumen, Ophan, Sage, Seraph — seven, measured 2026-07-31; Verso was renamed Lumen, and Atlas and Nexus were never built) | Core platform capabilities — ingestion, retrieval, provenance, reasoning, presentation, security, finance |
+| **Kernel services** | Persona servers (Aria, Astra, Iris, Lumen, Ophan, Sage, Seraph — seven) | Core platform capabilities — ingestion, retrieval, provenance, reasoning, presentation, security, finance |
 | **Peripheral drivers** | Third-party MCP servers | Standard interface, anyone writes them, they plug in |
 | **Processes / jobs** | Agents / operators | Take inputs, call tools, produce outputs — generate explicit artifacts with provenance |
 | **System calls** | MCP tool calls | Agents call tools through MCP the same way applications call the OS through an API |
 | **Disk blocks** | S3-compatible object storage | Large bytes live outside the database — the DB is metadata, permissions, and history |
-| **Filesystem indexer** | Mantle's own index | Lexical/BM25 search — a projection, not the source of truth. OpenSearch was retired 2026-05-09 and kNN needs vectors no embeddings provider produces. |
+| **Filesystem indexer** | Mantle's own index | Lexical/BM25 search — a projection, not the source of truth. kNN needs vectors no embeddings provider produces. |
 | **Capability-based access** | Scoped grant tokens / API keys | Explicit capabilities, not ambient access |
 | **Audit trail** | Built-in provenance | What ran, on what inputs, producing what outputs — carried in each artifact's context, not a separate receipt object |
 
@@ -114,7 +113,7 @@ Any validation authority can run their own chain (Federated Authority Chains), i
 - A government runs a chain and stamps regulatory records — their currency reflects trust in their institutional integrity
 - A news organization runs a chain and stamps investigative reports — their currency reflects trust in their editorial standards
 
-Each authority's currency value is determined by market discipline, not central enforcement. The chain software would be AGPL-3.0-only — open-source with copyleft, and proprietary/white-label deployments require a commercial license. **Measured 2026-07-31: AGPL-3.0-only is NOT the licence of the rest of the platform.** The package manifests govern, and they split: Apache-2.0 for beam, crystal, mantle, prism, entroptics and bundle; AGPL-3.0-only for ember, origin and chorus. Agience has no claim on the economic activity that runs on an authority's chain.
+Each authority's currency value is determined by market discipline, not central enforcement. The chain software would be AGPL-3.0-only — open-source with copyleft, and proprietary/white-label deployments require a commercial license. Measured 2026-07-31: AGPL-3.0-only is NOT the licence of the rest of the platform. The package manifests govern, and they split: Apache-2.0 for beam, crystal, mantle, prism, entroptics and bundle; AGPL-3.0-only for ember, origin and chorus. Agience has no claim on the economic activity that runs on an authority's chain.
 
 This is the Mint model: Agience gets paid for the tooling. The currency, the economy, and sovereignty belong to the issuing authority.
 
@@ -131,7 +130,7 @@ Marketplace transactions can be settled on-chain where that is useful. Cross-cha
 
 ## Non-Custodial All the Way Down
 
-This is the architectural property that makes everything else work. Every layer is designed so that no single entity — including Agience Inc. — can hold participants hostage:
+This is the architectural property that makes everything else work. Every layer is designed so that no single entity — including Ikailo Inc. — can hold participants hostage:
 
 | Layer | Non-custodial property |
 |---|---|
@@ -140,11 +139,11 @@ This is the architectural property that makes everything else work. Every layer 
 | **Authority chains** | Independent — sovereignty of each authority is structural, not granted |
 | **Artifact stamps** | Content hashes are portable — can be re-stamped on a new chain |
 | **Content** | Lives in Mantle's lattice — each node a shard, in-process, with no external database to provision, linking to its peers by signed sync — not on any chain |
-| **Software** | Open source; commercial license for proprietary/white-label use. Per-repo (measured 2026-07-31): Apache-2.0 for beam, crystal, mantle, prism, entroptics, bundle; AGPL-3.0-only for ember, origin, chorus |
+| **Software** | Open source; commercial licence for proprietary/white-label use. Apache-2.0 for entroptics, mantle, crystal, prism, build and cloud; AGPL-3.0-only or commercial for origin, chorus, ember and observe |
 | **Governance** | Merit-weighted DAO with constitutional limits — designed for community handover |
 | **Transport** | Multi-transport (IP, LoRa, BLE, offline) — no single network dependency |
 
-The consequence: **capture is structurally pointless.** If the Agience DAO is captured — by fraud, by slow accumulation, by state coercion — any subset of operators can fork the chain, take their nodes, their zones, their authority chains, and leave. The captured chain becomes an empty shell governing nothing, because there is nothing it can hold hostage.
+The consequence: capture is structurally pointless. If the Agience DAO is captured — by fraud, by slow accumulation, by state coercion — any subset of operators can fork the chain, take their nodes, their zones, their authority chains, and leave. The captured chain becomes an empty shell governing nothing, because there is nothing it can hold hostage.
 
 A governance system you can leave is a governance system that has to earn your participation every day.
 
@@ -169,16 +168,16 @@ Transparency is meant to be the immune system: every proposal, vote, merit mint,
 
 ## Community Handover
 
-Agience Inc. is a temporary steward. The system is designed to outlive its creator:
+Ikailo Inc. is a temporary steward. The system is designed to outlive its creator:
 
-1. **Phase 1-3**: Agience Inc. operates as founding steward — builds the software, launches the chain, establishes the cooperative
+1. **Phase 1-3**: Ikailo Inc. operates as founding steward — builds the software, launches the chain, establishes the cooperative
 2. **Phase 4**: Governance handover — once merit distribution is broad enough across independent operators, the community governs itself
-3. **Post-handover**: Agience Inc. becomes one participant among many, with no protocol-level privilege
+3. **Post-handover**: Ikailo Inc. becomes one participant among many, with no protocol-level privilege
 
 What survives the handover:
-- The AGPL-3.0-only license (permanent open-source copyleft)
+- The AGPL-3.0-only licence (permanent open-source copyleft)
 - The AGIENCE trademark (brand protection persists)
-- The genesis block attribution (immutable, every full node holds a copy)
+- The attribution in the chain's first block (immutable, every full node holds a copy)
 - The protocol specification (IANA/IETF registration is permanent)
 
 What transfers:
@@ -186,7 +185,7 @@ What transfers:
 - Governance proposal authority
 - Software release decisions (validators still choose whether to adopt)
 
-The chain, the cooperative, the marketplace, and the protocol continue to function whether or not Agience Inc. exists. That is the design requirement, not a side effect.
+The chain, the cooperative, the marketplace, and the protocol continue to function whether or not Ikailo Inc. exists. That is the design requirement, not a side effect.
 
 ---
 
@@ -205,7 +204,7 @@ A system where:
 
 ## Related Documents
 
-**None of the documents below is in the corpus (measured 2026-07-31).** There is no .dev/, no docs/
+None of the documents below is in the corpus (measured 2026-07-31). There is no .dev/, no docs/
 and no vision/future/ directory in pharos. They are unlinked here so the titles survive as a record
 of what this vision referred to, without implying any of them can be opened.
 

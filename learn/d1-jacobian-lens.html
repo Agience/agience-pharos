@@ -204,13 +204,13 @@ machine, in about a minute.</p>
 <section class="slide">
 <h2>What is being measured</h2>
 <p>A language model builds its answer in layers. Something enters at layer 1, gets worked on, and
-what comes out the far end is the answer. The natural question is: <strong>if I nudge what is
-happening at layer 12, how does that show up at the end?</strong></p>
+what comes out the far end is the answer. The natural question is: if I nudge what is
+happening at layer 12, how does that show up at the end?</p>
 <p>You can answer it with a big square table. Down the side, every direction you could nudge; across
 the top, every direction the nudge could arrive in; and in each cell, how much. Averaged over a lot
-of real text, that table is one number per pair &mdash; here <strong>2,560 &times; 2,560</strong> of
+of real text, that table is one number per pair &mdash; here 2,560 &times; 2,560 of
 them.</p>
-<p>That table is the <strong>transport</strong>, and it is exactly the kind of object units A1 to A6
+<p>That table is the transport, and it is exactly the kind of object units A1 to A6
 know how to read. It is a lens: it carries something from one place into another set of
 coordinates.</p>
 <p class="note">Everything below reads that table as geometry. Nothing here trains anything, runs
@@ -221,9 +221,9 @@ the model, or looks at what any direction &ldquo;means&rdquo;.</p>
 <h2>One number for &ldquo;how many directions&rdquo;</h2>
 <p>Any such table can be summarised as a row of bars, tallest first &mdash; like a graphic
 equaliser. A tall bar is a direction the transport really uses; a short one barely matters.</p>
-<p>Counting the bars that are &ldquo;up&rdquo; needs no cutoff. Instead ask: <strong>if all the
-energy were spread evenly over some number of bars, how many would that be?</strong> That number is
-the <strong>effective rank</strong>.</p>
+<p>Counting the bars that are &ldquo;up&rdquo; needs no cutoff. Instead ask: if all the
+energy were spread evenly over some number of bars, how many would that be? That number is
+the effective rank.</p>
 <p class="formula">effective rank &nbsp;=&nbsp; (sum of s&sup2;)&sup2; &nbsp;&divide;&nbsp; sum of s&#8308;</p>
 <p>It is exact in the way that matters: for exactly <em>r</em> equal bars it returns exactly
 <em>r</em>, and there is no threshold anywhere in it. One tall bar and a thousand tiny ones gives a
@@ -235,18 +235,18 @@ a floor.</p>
 <section class="slide">
 <h2>Something is in the way</h2>
 <p>Before measuring anything, one thing can be predicted. These models carry a
-<strong>running total</strong>: each layer adds its contribution to what came before. So whatever a late layer does, most of what arrives at the end is
+running total: each layer adds its contribution to what came before. So whatever a late layer does, most of what arrives at the end is
 <em>the running total simply being passed along</em>.</p>
 <p>In the transport that shows up as a &ldquo;do nothing&rdquo; component &mdash; and it should grow
 with depth, because there is less left to do above. Measured:</p>
 <table class="tab"><thead><tr><th>layer</th><th>0</th><th>6</th><th>12</th><th>18</th><th>24</th><th>26</th><th>28</th><th>30</th></tr></thead>
 <tbody><tr><td>&ldquo;do nothing&rdquo; share</td><td>0.0080</td><td>0.0261</td><td>0.0703</td><td>0.2357</td><td>0.5832</td><td>0.6294</td><td>0.7059</td><td>0.7896</td></tr></tbody></table>
-<p>From <strong>0.0080</strong> to <strong>0.7896</strong>. By the last layer nearly
-<strong>four-fifths</strong> of the transport is just passing the total along.</p>
+<p>From 0.0080 to 0.7896. By the last layer nearly
+four-fifths of the transport is just passing the total along.</p>
 <p class="warn">So it has to come off before anything else can be seen &mdash; and how you remove it
-matters. It is <strong>not fitted</strong>. There is exactly one right amount to subtract, the same
+matters. It is not fitted. There is exactly one right amount to subtract, the same
 way there is exactly one right shadow to remove, and taking it out leaves a table whose diagonal
-sums to <strong>1.1e-13</strong> at layer <strong>30</strong> &mdash; zero, to the machine's precision.
+sums to 1.1e-13 at layer 30 &mdash; zero, to the machine's precision.
 Nothing was tuned. That is one layer; the closing slide reports the same subtraction at every layer
 in the table above, which is what a claim about an <em>operation</em> requires.</p>
 </section>
@@ -264,8 +264,8 @@ says only &ldquo;deeper is bigger&rdquo;, which is what the pass-through does. N
 <p><strong>Row three rises to 345.0 at layer 26 and then collapses to 124.4.</strong> A band &mdash;
 somewhere around four-fifths of the way up, the transport resolves far more directions than it does
 at either end.</p>
-<p class="warn">This is the rarest thing in a measurement: <strong>the control is inside the
-figure.</strong> Rows two and three are the same read of the same object, differing by one
+<p class="warn">This is the rarest thing in a measurement: the control is inside the
+figure. Rows two and three are the same read of the same object, differing by one
 subtraction, and row one says exactly what was subtracted and how much. Nobody has to be trusted
 about the method &mdash; the comparison is right there.</p>
 </section>
@@ -283,8 +283,8 @@ they produce this:</p>
 by the total a second time. The effective-rank function takes <em>a row of bar heights</em> and was
 handed the whole table; it returned a number for that too.</p>
 <p class="warn">The tell is the second column. An effective rank counts directions, so it cannot
-exceed the number of directions there are &mdash; <strong>2,560</strong>. A reading of
-<strong>166,672</strong> is an impossible one, and an impossible
+exceed the number of directions there are &mdash; 2,560. A reading of
+166,672 is an impossible one, and an impossible
 result is the cheapest kind to catch. A plausible-looking 300 would have passed.</p>
 <p class="note">The habit worth copying: before believing a number, ask what range it is even
 allowed to be in. Most broken measurements announce themselves that way, and only that way.</p>
@@ -303,7 +303,7 @@ directly against the same file that produced everything else, and the file reads
 <table class="tab"><thead><tr><th>where it falls</th><th>from &rarr; to</th></tr></thead><tbody><tr><td>layer 0 &rarr; 1</td><td>12.4 &rarr; 9.5</td></tr><tr><td>layer 11 &rarr; 12</td><td>93.8 &rarr; 88.7</td></tr></tbody></table>
 <p>The finding stands on either reading: the band is there, the peak is at the same layer, and the
 pass-through removal is exact. What moves is the summary's two figures.</p>
-<p class="warn">And one of the two was <strong>already corrected by the project itself</strong>. Its
+<p class="warn">And one of the two was already corrected by the project itself. Its
 own findings file carries the corrected number. The summary, the paper, and three separate places
 in the source carry the earlier one &mdash; a correction made in one place out of five.</p>
 </section>
@@ -315,21 +315,21 @@ one. A transport is a table; a table has a spectrum; a spectrum has an effective
 component of the table was predictable from the architecture before anything was measured.</p>
 <ul class="pieces">
 <li><strong>The structure was invisible until something was removed.</strong> Effective rank as
-measured says nothing. With the pass-through taken out it peaks at <strong>345.0</strong> around
+measured says nothing. With the pass-through taken out it peaks at 345.0 around
 layer 26 and collapses at both ends.</li>
 <li><strong>The removal is exact, not fitted</strong> &mdash; and that is a claim about the
 operation, so it is checked at <em>every</em> layer. The corrected table's
-diagonal sums to <strong>exactly zero</strong> at <strong>5</strong> of the 8 layers; the worst
-of the rest is <strong>2.3e-13</strong>, at layer 24, against the <strong>2654.2373</strong> the removal
-cancelled there &mdash; a relative size of <strong>9e-17</strong>, which is smaller than the
-<strong>2.2e-16</strong> that double-precision arithmetic can resolve at all. The projection is
+diagonal sums to exactly zero at 5 of the 8 layers; the worst
+of the rest is 2.3e-13, at layer 24, against the 2654.2373 the removal
+cancelled there &mdash; a relative size of 9e-17, which is smaller than the
+2.2e-16 that double-precision arithmetic can resolve at all. The projection is
 exact to the last bit the machine has.</li>
 <li><strong>The control sits inside the figure</strong>, so the method does not have to be trusted
 separately from the result.</li>
 </ul>
 <p class="warn">And the lesson that outlives the numbers: this project lints its own prose and
 records its own corrections, and a corrected number still stands in four other places.
-<strong>A correction travels only as far as something carries it.</strong> Every figure on these
+A correction travels only as far as something carries it. Every figure on these
 pages is re-derived from the live code on every build for exactly that reason.</p>
 </section>
 

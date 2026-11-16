@@ -1,6 +1,6 @@
 # 08 — Credit for contributions in an open collaboration
 
-**For:** large open groups — a long-running public puzzle, an open research effort — that stall
+For: large open groups — a long-running public puzzle, an open research effort — that stall
 because contributors will not share ideas without credit.
 
 ## The story

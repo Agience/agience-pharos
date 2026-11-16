@@ -190,12 +190,12 @@ pre.src{font-family:"IBM Plex Mono",monospace; font-size:12.5px; line-height:1.7
         border-left:2px solid var(--edge); padding:10px 14px; overflow-x:auto}
 </style><section class="slide on" data-act="read">
 <h1>The Read</h1>
-<p class="lede">Two units fixed the inequality: the floor <strong>&kappa;<sub>0</sub></strong> from
-counting, and the tension <strong>&mu;(&beta;)</strong> from bounds. This unit is the instrument
+<p class="lede">Two units fixed the inequality: the floor &kappa;<sub>0</sub> from
+counting, and the tension &mu;(&beta;) from bounds. This unit is the instrument
 that takes a lattice field and returns numbers.</p>
-<p class="note">The symbols here, said aloud: <strong>&Delta;</strong> is <em>delta</em>, the gap; <strong>&mu;</strong> is <em>mu</em>, a multiplier per step; <strong>&rho;</strong> is <em>rho</em>; <strong>&phi;</strong> is <em>phi</em>; and <strong>&Sigma;</strong> is a capital <em>sigma</em>, meaning <em>add up what follows</em>. <span class="mono">&plusmn;</span> is <em>plus or minus</em> and <span class="mono">&infin;</span> is <em>infinity</em>.</p>
+<p class="note">The symbols here, said aloud: &Delta; is <em>delta</em>, the gap; &mu; is <em>mu</em>, a multiplier per step; &rho; is <em>rho</em>; &phi; is <em>phi</em>; and &Sigma; is a capital <em>sigma</em>, meaning <em>add up what follows</em>. <span class="mono">&plusmn;</span> is <em>plus or minus</em> and <span class="mono">&infin;</span> is <em>infinity</em>.</p>
 <p>The gauge configuration is a four-dimensional field of matrices. What the read takes from it is a
-<strong>screen</strong>: an ordered axis and a set of channels. The reduction is one line of
+screen: an ordered axis and a set of channels. The reduction is one line of
 physics &mdash; the local gauge-invariant action density at each site:</p>
 <p class="formula">&phi;(x) &nbsp;=&nbsp; &Sigma;<sub>p</sub> (1 &minus; &frac1N; Re tr
 U<sub>p</sub>)</p>
@@ -223,15 +223,15 @@ steps:</p>
 <th>after 3 steps</th></tr></thead><tbody><tr><td>0.30</td><td class="hit">0.7408</td><td>0.406540</td></tr><tr><td>0.75</td><td class="hit">0.4724</td><td>0.105422</td></tr><tr><td>1.40</td><td class="hit">0.2466</td><td>0.014996</td></tr><tr><td>2.20</td><td class="hit">0.1108</td><td>0.001360</td></tr><tr><td>3.00</td><td class="hit">0.0498</td><td>0.000124</td></tr><tr><td>4.10</td><td class="hit">0.0166</td><td>0.000005</td></tr></tbody></table>
 <p class="note">The third column is the second one cubed, worked from the four places printed beside
 it &mdash; so what you type is what the table shows.</p>
-<p>And back the other way, which is what the instrument does: a factor of <strong>0.7408</strong> per
-step is a rate of <strong>&minus;ln(0.7408) = 0.30</strong>. The two forms carry the same fact, and
-the logarithm is only there because <strong>factors multiply and rates add</strong>.</p>
-<p class="note cool">You have met this curve three times already. Unit <strong>A3</strong> measured
-it along an ordered axis and called it a <em>point-spread</em>. Unit <strong>B3</strong> measured it
+<p>And back the other way, which is what the instrument does: a factor of 0.7408 per
+step is a rate of &minus;ln(0.7408) = 0.30. The two forms carry the same fact, and
+the logarithm is only there because factors multiply and rates add.</p>
+<p class="note cool">You have met this curve three times already. Unit A3 measured
+it along an ordered axis and called it a <em>point-spread</em>. Unit B3 measured it
 across a distance and called it <em>survival</em>,
-<code>e<sup>&minus;d/&xi;</sup></code>. Unit <strong>C4</strong> used it to decide what a running
+<code>e<sup>&minus;d/&xi;</sup></code>. Unit C4 used it to decide what a running
 system still treats as current. Here it is on the time axis of a lattice, and the rate has a name:
-the <strong>mass gap</strong>.</p>
+the mass gap.</p>
 </section>
 
 <section class="slide" data-act="read">
@@ -241,22 +241,22 @@ slowest eigenvalue. A mode that is multiplied by <code>&mu;</code> each step dec
 <code>&minus;log|&mu;|</code>, so the slowest mode's rate is the gap:</p>
 <p class="formula">&Delta; &nbsp;=&nbsp; &minus;log |&mu;<sub>1</sub>|</p>
 <p>Before pointing that at physics, point it at something with a known answer. A field is built here
-from <strong>6</strong> modes decaying at rates chosen in advance, and handed to the read:</p>
+from 6 modes decaying at rates chosen in advance, and handed to the read:</p>
 <table class="tab"><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody>
 <tr><td>planted rate</td><td>0.3000</td><td>0.7500</td><td>1.4000</td><td>2.2000</td><td>3.0000</td><td>4.1000</td></tr>
 <tr><td class="hit">read back</td><td class="hit">0.3000</td><td class="hit">0.7500</td><td class="hit">1.4000</td><td class="hit">2.2000</td><td class="hit">3.0000</td><td class="hit">4.1000</td></tr>
 </tbody></table>
 <p>Every rate returns, to the digits shown. The slowest of them is what the gap read reports:
-<strong>0.300000</strong> against a planted <strong>0.30</strong>.</p>
+0.300000 against a planted 0.30.</p>
 <p class="note cool">The read is an eigenvalue of the record's own dynamics. It works out the operator that carries one step
 into the next, and then asks what that operation <em>multiplies by</em> &mdash; those multipliers
-are its <strong>eigenvalues</strong>, one per mode, and each is a factor per step. The record
+are its eigenvalues, one per mode, and each is a factor per step. The record
 supplies them, and no setting decides how many to keep.</p>
 </section>
 
 <section class="slide" data-act="read">
 <h2>Why the read subtracts the vacuum</h2>
-<p>An equilibrium field sits at a <strong>vacuum expectation</strong> and fluctuates about it. That constant is itself a mode of the
+<p>An equilibrium field sits at a vacuum expectation and fluctuates about it. That constant is itself a mode of the
 dynamics, and it is the slowest one there is &mdash; a constant never decays.</p>
 <p>So the slowest mode of the raw dynamics is the vacuum, and a read that takes it reports
 <em>gapless</em> on every equilibrium ensemble it is ever handed. Measured here on stationary fields
@@ -264,12 +264,12 @@ whose fluctuations decay at a rate known in closed form:</p>
 <table class="tab"><thead><tr><th>fluctuation decay planted</th>
 <th>raw: slowest mode</th><th class="hit">connected: slowest fluctuation</th>
 <th>read against planted</th></tr></thead><tbody><tr><td>0.0513</td><td>0.000074</td><td class="hit">0.0422</td><td>-17.7%</td></tr><tr><td>0.1054</td><td>0.000026</td><td class="hit">0.0680</td><td>-35.4%</td></tr><tr><td>0.3011</td><td>0.000014</td><td class="hit">0.2777</td><td>-7.8%</td></tr></tbody></table>
-<p>The raw column is the vacuum, every time. The <strong>connected</strong> read subtracts the mean
+<p>The raw column is the vacuum, every time. The connected read subtracts the mean
 first, so the slowest mode it can find is the slowest <em>fluctuation about</em> the vacuum, which
 is what the gap is.</p>
 <p class="formula">&Delta; &nbsp;=&nbsp; &minus;log |&mu;<sub>1</sub>| &nbsp;&nbsp;on the connected
 dynamics</p>
-<p class="note">The read comes in <strong>low</strong>: 0.2777 against a planted 0.3011 at the fastest
+<p class="note">The read comes in low: 0.2777 against a planted 0.3011 at the fastest
 rate on the table. A slow mode needs a long record to resolve, so a finite record understates the
 rate &mdash; and understating the decay rate understates the gap, which is the conservative
 direction for a claim that the gap is positive.</p>
@@ -284,10 +284,10 @@ numbers:</p>
 <table class="tab"><thead><tr><th>planted mass m</th><th>E<sub>0</sub> expected</th>
 <th>&Delta; read</th><th>relative error</th></tr></thead><tbody><tr><td>0.20</td><td>0.1997</td><td class="hit">0.1819</td><td>-8.90%</td></tr><tr><td>0.35</td><td>0.3482</td><td class="hit">0.3267</td><td>-6.19%</td></tr><tr><td>0.50</td><td>0.4949</td><td class="hit">0.4706</td><td>-4.92%</td></tr><tr><td>0.70</td><td>0.6864</td><td class="hit">0.6597</td><td>-3.90%</td></tr><tr><td>0.90</td><td>0.8721</td><td class="hit">0.8486</td><td>-2.69%</td></tr><tr><td>1.10</td><td>1.0510</td><td class="hit">1.0488</td><td>-0.21%</td></tr></tbody></table>
 <p>The pattern is the one the planted sweep showed on the previous slide, and it holds here on a
-different field, a different code path and a different author: <strong>the read comes in low, and
-the shortfall shrinks as the gap grows</strong> &mdash; from <strong>-8.90%</strong> at
-m&nbsp;=&nbsp;0.20 to <strong>-0.21%</strong> at m&nbsp;=&nbsp;1.1.</p>
-<p class="note cool">Read on <strong>8x8x64</strong> lattices, 40 configurations each. The figures on
+different field, a different code path and a different author: the read comes in low, and
+the shortfall shrinks as the gap grows &mdash; from -8.90% at
+m&nbsp;=&nbsp;0.20 to -0.21% at m&nbsp;=&nbsp;1.1.</p>
+<p class="note cool">Read on 8x8x64 lattices, 40 configurations each. The figures on
 this slide are parsed from <code>research/data/8_5_dat_gap_calibration.csv</code> when the deck is built. They are the
 repository's measurements, and the deck states them and names the file.</p>
 </section>
@@ -297,19 +297,19 @@ repository's measurements, and the deck states them and names the file.</p>
 <p>The gap read answers <em>how fast</em>, along the time axis. The confinement read answers
 <em>which phase</em>, and it works on the spatial correlation.</p>
 <p>Each <code>L&times;L</code> spatial plane is kept intact and read on its own, and the results are
-averaged over planes. <strong>K<sub>signal</sub></strong> counts the modes standing above a
-<strong>confined-vacuum reference null</strong> &mdash; a floor set by a deeply confined ensemble,
+averaged over planes. K<sub>signal</sub> counts the modes standing above a
+confined-vacuum reference null &mdash; a floor set by a deeply confined ensemble,
 so the comparison is against the theory's own disorder.</p>
 <p class="warn">The direction takes a moment, and it is the point of the slide.
-K<sub>signal</sub> counts coherent modes, so it reads <strong>order</strong>. Confinement is the
-<strong>disordered</strong> phase: the field is scrambled, its spectrum sits in the random-matrix
+K<sub>signal</sub> counts coherent modes, so it reads order. Confinement is the
+disordered phase: the field is scrambled, its spectrum sits in the random-matrix
 bulk, and nothing resolves. So K<sub>signal</sub> is <em>low</em> exactly where the gap lives, and
 rises when a massless mode appears and resolves above the sea.</p>
 <table class="tab"><thead><tr><th>&beta;</th><th>K<sub>signal</sub></th><th>phase</th>
 </tr></thead><tbody><tr><td>0.40</td><td class="hit">0.0378</td><td>confined</td></tr><tr><td>0.50</td><td class="hit">0.0413</td><td>confined</td></tr><tr><td>0.60</td><td class="hit">0.0319</td><td>confined</td></tr><tr><td>0.70</td><td class="hit">0.0374</td><td>confined</td></tr><tr><td>0.80</td><td class="hit">0.0433</td><td>confined</td></tr><tr><td>0.90</td><td class="hit">0.0492</td><td>confined</td></tr><tr><td>0.95</td><td class="hit">0.0599</td><td>confined</td></tr><tr><td>1.00</td><td class="hit">0.0959</td><td>confined</td></tr><tr class="hi"><td>1.05</td><td class="hit">0.1532</td><td>Coulomb</td></tr><tr class="hi"><td>1.10</td><td class="hit">0.1960</td><td>Coulomb</td></tr><tr class="hi"><td>1.20</td><td class="hit">0.2290</td><td>Coulomb</td></tr><tr class="hi"><td>1.30</td><td class="hit">0.2673</td><td>Coulomb</td></tr><tr class="hi"><td>1.40</td><td class="hit">0.2945</td><td>Coulomb</td></tr><tr class="hi"><td>1.50</td><td class="hit">0.2957</td><td>Coulomb</td></tr><tr class="hi"><td>1.60</td><td class="hit">0.4048</td><td>Coulomb</td></tr><tr class="hi"><td>1.70</td><td class="hit">0.3390</td><td>Coulomb</td></tr></tbody></table>
-<p>The step is the deconfinement. The highest confined reading is <strong>0.0959
-&plusmn;&nbsp;0.0039</strong> at &beta;&nbsp;=&nbsp;1.00, and the lowest Coulomb reading is
-<strong>0.1532 &plusmn;&nbsp;0.0045</strong> at &beta;&nbsp;=&nbsp;1.05: the two bands stay apart by
+<p>The step is the deconfinement. The highest confined reading is 0.0959
+&plusmn;&nbsp;0.0039 at &beta;&nbsp;=&nbsp;1.00, and the lowest Coulomb reading is
+0.1532 &plusmn;&nbsp;0.0045 at &beta;&nbsp;=&nbsp;1.05: the two bands stay apart by
 more than their intervals.</p>
 </section>
 
@@ -325,7 +325,7 @@ coupling</td></tr>
 deconfinement transition</td></tr>
 </tbody></table>
 <p>SU(2) stays confined across the whole range, with no rise anywhere &mdash; that flatness is the
-<strong>no-bump</strong>, and it is the disorder-operator form of the statement the gap argument
+no-bump, and it is the disorder-operator form of the statement the gap argument
 needs. Compact U(1) has a transition, and the same read finds it: that is what makes the flat SU(2)
 line evidence about SU(2).</p>
 <p class="note cool">Same read, same null, same code, two theories. The control for &ldquo;this
@@ -352,7 +352,7 @@ comes in low &mdash; the safe direction for a claim that &Delta; is positive.</l
 is disorder. The flat SU(2) line beside the U(1) step is the pair that makes each of them
 readable.</li>
 </ul>
-<p class="note cool">Next: unit <strong>D5d</strong> takes the decay rate to a spectrum &mdash;
+<p class="note cool">Next: unit D5d takes the decay rate to a spectrum &mdash;
 reflection positivity, &rho;'(n) = &rho;'(1)<sup>n</sup>, and how a rate becomes a Hamiltonian with
 spec &sube; {0} &cup; [&Delta;, &infin;).</p>
 </section>

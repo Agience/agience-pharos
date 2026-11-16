@@ -192,7 +192,7 @@ pre.rec{font-family:"IBM Plex Mono",monospace; font-size:12.5px; line-height:1.7
 <h1>From Decay to Spectrum</h1>
 <p class="lede">The measurement returns a rate. The claim is about a Hamiltonian. This unit is the
 step between them, and it is where the track closes.</p>
-<p class="note">The symbols here, said aloud: <strong>&rho;</strong> is <em>rho</em>, a magnitude across one cut; <strong>&kappa;</strong> is <em>kappa</em> and <strong>&Delta;</strong> is <em>delta</em>. <span class="mono">&ge;</span> is <em>greater than or equal</em>, <span class="mono">&le;</span> is <em>less than or equal</em>, <span class="mono">&plusmn;</span> is <em>plus or minus</em>, and <span class="mono">&infin;</span> is <em>infinity</em>.</p>
+<p class="note">The symbols here, said aloud: &rho; is <em>rho</em>, a magnitude across one cut; &kappa; is <em>kappa</em> and &Delta; is <em>delta</em>. <span class="mono">&ge;</span> is <em>greater than or equal</em>, <span class="mono">&le;</span> is <em>less than or equal</em>, <span class="mono">&plusmn;</span> is <em>plus or minus</em>, and <span class="mono">&infin;</span> is <em>infinity</em>.</p>
 <table class="tab"><thead><tr><th>unit</th><th>what it established</th></tr></thead><tbody>
 <tr><td>D5a</td><td>the floor, by counting: &kappa;<sub>0</sub> = &frac14; ln 3 = 0.274653</td></tr>
 <tr><td>D5b</td><td>the tension stays under it at every coupling</td></tr>
@@ -203,17 +203,17 @@ spectrum</td></tr>
 <p>The target, written out. <code>H</code> is the Hamiltonian, <code>spec</code> its set of energy
 levels, and the vacuum sits at zero:</p>
 <p class="formula">spec H &nbsp;&sube;&nbsp; {0} &nbsp;&cup;&nbsp; [&Delta;, &infin;)</p>
-<p>Which says: the vacuum, then <strong>nothing at all</strong> until &Delta;. That empty interval
+<p>Which says: the vacuum, then nothing at all until &Delta;. That empty interval
 is the mass gap.</p>
 </section>
 
 <section class="slide" data-act="spectrum">
 <h2>One cut settles every cut</h2>
-<p>The Euclidean lattice has a <strong>transfer operator</strong>: the object that advances the
+<p>The Euclidean lattice has a transfer operator: the object that advances the
 state by one step along the time axis. Correlations across <em>n</em> steps are that operator
 applied <em>n</em> times.</p>
 <p><strong>Reflection positivity</strong> is the property that makes the operator
-<strong>self-adjoint</strong>, which is the well-behaved case: its modes are independent of each
+self-adjoint, which is the well-behaved case: its modes are independent of each
 other, and each one is simply multiplied by its own factor at every step. Repeating the step
 <em>n</em> times therefore multiplies by that factor <em>n</em> times, so the magnitude across
 <em>n</em> cuts is the magnitude across one, raised to the power <em>n</em>:</p>
@@ -241,7 +241,7 @@ shows exactly which theorems lean on it.</p>
 most <code>e</code> to the minus that rate, so the same statement reads as a ceiling on the
 single-cut magnitude:</p>
 <p class="formula">rate &ge; &kappa;<sub>0</sub> &nbsp;&hArr;&nbsp; magnitude &le;
-e<sup>&minus;&kappa;<sub>0</sub></sup> = 3<sup>&minus;&frac14;</sup> = <strong>0.7598</strong></p>
+e<sup>&minus;&kappa;<sub>0</sub></sup> = 3<sup>&minus;&frac14;</sup> = 0.7598</p>
 <p>So the single-plaquette statement to establish is
 <code>&rho;&prime;(1) = m<sub>cell</sub> &le; 0.7598</code>, and reflection positivity carries it to
 every separation. That inequality is machine-checked at one cell.</p>
@@ -249,16 +249,16 @@ every separation. That inequality is machine-checked at one cell.</p>
 sizes:</p>
 <table class="tab"><thead><tr><th>L</th><th>configs</th><th>&Delta;</th>
 <th>m<sub>hi</sub></th><th>error</th><th>against 0.7598</th></tr></thead><tbody><tr class="hi"><td>8</td><td>128</td><td>0.233</td><td class="hit">0.792</td><td>&plusmn;1.078</td><td>above</td></tr><tr><td>12</td><td>128</td><td>1.187</td><td class="hit">0.305</td><td>&plusmn;0.110</td><td>under</td></tr><tr><td>16</td><td>96</td><td>1.160</td><td class="hit">0.314</td><td>&plusmn;0.025</td><td>under</td></tr><tr><td>20</td><td>128</td><td>1.112</td><td class="hit">0.329</td><td>&plusmn;0.015</td><td>under</td></tr><tr><td>24</td><td>128</td><td>0.739</td><td class="hit">0.477</td><td>&plusmn;0.113</td><td>under</td></tr><tr><td>28</td><td>128</td><td>0.997</td><td class="hit">0.369</td><td>&plusmn;0.013</td><td>under</td></tr><tr class="hi"><td>32</td><td>128</td><td>0.376</td><td class="hit">0.687</td><td>&plusmn;0.263</td><td>under</td></tr></tbody></table>
-<p>Across the scaling window <strong>L = 12&ndash;28</strong> the read sits between
-<strong>0.305</strong> and <strong>0.477</strong>, mean <strong>0.359</strong> &mdash; comfortably
+<p>Across the scaling window L = 12&ndash;28 the read sits between
+0.305 and 0.477, mean 0.359 &mdash; comfortably
 under the ceiling, with no trend toward it.</p>
 </section>
 
 <section class="slide" data-act="spectrum">
 <h2>The endpoints say so themselves</h2>
 <p>Two rows sit outside the window, and their own error bars are what put them there.</p>
-<p class="warn">At <strong>L = 8</strong> the read is <strong>0.792 &plusmn; 1.078</strong>. The
-error is <strong>1.4&times; the value</strong>. A measurement whose uncertainty exceeds its own
+<p class="warn">At L = 8 the read is 0.792 &plusmn; 1.078. The
+error is 1.4&times; the value. A measurement whose uncertainty exceeds its own
 result has established nothing in either direction, and this is the only row above the ceiling
 &mdash; which is what a read at the edge of its resolution looks like.</p>
 <table class="tab"><thead><tr><th>L</th><th>m<sub>hi</sub></th><th>error &divide; value</th>
@@ -271,16 +271,16 @@ before its answer means anything? Here the answer is written in the error column
 
 <section class="slide" data-act="spectrum">
 <h2>Two reads, two jobs</h2>
-<p>The aperture read establishes that a mode <strong>decays</strong>: the magnitude sits below the
+<p>The aperture read establishes that a mode decays: the magnitude sits below the
 ceiling and off the unit circle. That is its job, and the numbers below show exactly where its job
 ends and another read's begins.</p>
 <p class="warn"><strong>The phase is K<sub>signal</sub>'s to answer.</strong> Coulomb U(1), above
-its deconfinement transition, reads a finite aperture too: <strong>0.410</strong> at
-&beta;&nbsp;=&nbsp;1.70 and <strong>0.379</strong> at &beta;&nbsp;=&nbsp;2.50, both under the
-0.7598 ceiling. Confined SU(2) at L&nbsp;=&nbsp;32 reads <strong>0.687</strong>, above both of them.
+its deconfinement transition, reads a finite aperture too: 0.410 at
+&beta;&nbsp;=&nbsp;1.70 and 0.379 at &beta;&nbsp;=&nbsp;2.50, both under the
+0.7598 ceiling. Confined SU(2) at L&nbsp;=&nbsp;32 reads 0.687, above both of them.
 So the two orderings run opposite ways: aperture magnitude and phase are independent readings, and
 each needs its own instrument.</p>
-<p>So the deconfinement transition is carried by <strong>K<sub>signal</sub></strong>, the order
+<p>So the deconfinement transition is carried by K<sub>signal</sub>, the order
 parameter of unit D5c, and the aperture read supplies something narrower and still load-bearing:
 that the SU(N) ensemble the theorem concerns satisfies the aperture condition, verified at runtime
 on that ensemble.</p>
@@ -291,31 +291,31 @@ what keeps a measurement from being asked to do somebody else's work.</p>
 
 <section class="slide" data-act="spectrum">
 <h2>The whole thing, on a calculator</h2>
-<p>Every quantity in this argument is a <strong>factor per step</strong>. The measurement gives one
+<p>Every quantity in this argument is a factor per step. The measurement gives one
 number &mdash; how much of a fluctuation survives one step along the time axis &mdash; and
 everything else follows by multiplying, dividing and taking a logarithm.</p>
-<p class="formula">measured: <strong>0.3588</strong> survives each step</p>
+<p class="formula">measured: 0.3588 survives each step</p>
 <p class="note">Rounded to four places, and everything below is worked from <em>that</em> number, so
 what you type is what the table shows.</p>
 <p><strong>One.</strong> Multiply it by itself to walk down the axis. This is the same arithmetic
-unit <strong>B3</strong> used for travel across a distance, and unit <strong>A3</strong> measured as
+unit B3 used for travel across a distance, and unit A3 measured as
 a point-spread along an ordered axis:</p>
 <table class="tab"><thead><tr><th>steps</th><th>what is left</th></tr></thead><tbody><tr><td>1</td><td class="hit">0.358800</td></tr><tr><td>2</td><td class="hit">0.128737</td></tr><tr><td>5</td><td class="hit">0.005947</td></tr><tr><td>10</td><td class="hit">3.54e-05</td></tr></tbody></table>
-<p>After ten steps the fluctuation is down to <strong>3.54e-05</strong> of itself. That is what
+<p>After ten steps the fluctuation is down to 3.54e-05 of itself. That is what
 &ldquo;the screen forgets&rdquo; means, and it is why the correlation has a finite reach.</p>
-<p><strong>Two.</strong> Compare it against the ceiling unit <strong>D5a</strong> counted. A
+<p><strong>Two.</strong> Compare it against the ceiling unit D5a counted. A
 plaquette carries 3<sup>&frac14;</sup> = 1.3161 times as many shapes, so a step has to lose at least
 one part in that:</p>
 <table class="tab"><thead><tr><th></th><th>survives</th><th>lost per step</th></tr></thead><tbody>
 <tr><td>the ceiling, 1 &divide; 3<sup>&frac14;</sup></td><td>0.7598</td><td>24.0&percnt;</td></tr>
 <tr class="hi"><td>this measurement</td><td class="hit">0.3588</td><td class="hit">64.1&percnt;</td></tr>
 </tbody></table>
-<p>The measured step loses <strong>64.1&percnt;</strong> where it needed to lose
-<strong>24.0&percnt;</strong>. It clears, with room.</p>
+<p>The measured step loses 64.1&percnt; where it needed to lose
+24.0&percnt;. It clears, with room.</p>
 <p><strong>Three.</strong> Write the factor as a rate, which is what a gap is:</p>
-<p class="formula">&Delta; &nbsp;=&nbsp; &minus;ln(0.3588) &nbsp;=&nbsp; <strong>1.0250</strong>
+<p class="formula">&Delta; &nbsp;=&nbsp; &minus;ln(0.3588) &nbsp;=&nbsp; 1.0250
 &nbsp;&nbsp;against&nbsp;&nbsp; &kappa;<sub>0</sub> = 0.2747</p>
-<p class="note">A positive number, and it clears the floor by <strong>0.7503</strong>. That subtraction
+<p class="note">A positive number, and it clears the floor by 0.7503. That subtraction
 is the mass gap: the vacuum, then a clear interval, then everything else.</p>
 <p class="note cool">Nothing on this slide needs an eigenvalue. The operator finds the factor; the
 reader checks what the factor implies. Those are two different jobs, and only the first one needs
@@ -344,7 +344,7 @@ which is what applies a function to an operator's spectrum. The step is
 <code>hamiltonian_spectrum_ge_gap</code>, and the assembled statement is
 <code>hamiltonian_mass_gap</code>.</p>
 <p class="note"><strong>This step imports no physics.</strong>
-<code>ym_mass_gap_spectral</code> carries <strong>3</strong> axioms, and they are the three foundational ones every
+<code>ym_mass_gap_spectral</code> carries 3 axioms, and they are the three foundational ones every
 Lean development uses: <code>Classical.choice, Quot.sound, propext</code>. The bridge from decay to spectrum is mathematics, and the
 footprint table says so.</p>
 </section>
@@ -363,9 +363,9 @@ physics. Everything beyond them is a stated input, and the top-level results dif
 take:</p>
 <table class="tab"><thead><tr><th>declaration</th><th>axioms</th><th>beyond the foundational
 three</th></tr></thead><tbody><tr><td><code>ym_mass_gap_spectral</code></td><td class="hit">3</td><td>&mdash;</td></tr><tr><td><code>ym_mass_gap_grid_certified</code></td><td class="hit">4</td><td><code>wilson_reflection_positive</code></td></tr><tr><td><code>ym_mass_gap</code></td><td class="hit">7</td><td><code>d2_le_bound</code>, <code>wilson_reflection_positive</code>, <code>ym_asymfree</code>, <code>ym_character</code></td></tr></tbody></table>
-<p>Reading that table is the point of having it. The <strong>spectral</strong> step takes nothing.
-The <strong>grid-certified</strong> route takes reflection positivity and closes the interior with a
-finite grid instead. The <strong>direct</strong> route takes four cited results, each named, each
+<p>Reading that table is the point of having it. The spectral step takes nothing.
+The grid-certified route takes reflection positivity and closes the interior with a
+finite grid instead. The direct route takes four cited results, each named, each
 pointing at published work.</p>
 <p class="note">Parsed from <code>research/data/13_dat_axiom_footprints.csv</code> at build time, so this table is the
 development's own report.</p>
@@ -395,7 +395,7 @@ the rate, a mode count for the phase.</li>
 <p class="note">What this track establishes is what the sources say, measured where they can be
 measured. Running the toolchain is a separate act, and judging whether the cited inputs are the
 right ones is a physics question.</p>
-<p class="note cool">Next: unit <strong>D5e</strong> runs the whole thing on a
+<p class="note cool">Next: unit D5e runs the whole thing on a
 calculator &mdash; eight lines, from a cube's six faces to a positive gap, each one an operation on
 the line above it. Everything these four units established, in the order a reader would do it, with
 no value carried in from outside.</p>

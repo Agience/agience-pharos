@@ -204,7 +204,7 @@ ul.pieces{line-height:1.9}
 make that grid. This is the first unit about the machinery that does &mdash; the part of the system
 whose whole job is turning something that is <em>not</em> numbers into something the instrument can
 read.</p>
-<p>The something here is <strong>words</strong>. And the striking part is what it does
+<p>The something here is words. And the striking part is what it does
 <em>without</em>: nothing trained and nothing fitted to a corpus. The
 geometry falls out of a dictionary's own shape.</p>
 </section>
@@ -216,8 +216,8 @@ geometry falls out of a dictionary's own shape.</p>
 <pre class="rec">entity → physical entity → object → whole → living thing → organism
        → animal → chordate → vertebrate → mammal → placental
        → carnivore → canine → <strong>dog</strong></pre>
-<p>The tree used here holds <strong>82,115</strong> noun concepts.</p>
-<p>Now attach one number to each node: <strong>how specific is it?</strong> Count how many concepts
+<p>The tree used here holds 82,115 noun concepts.</p>
+<p>Now attach one number to each node: how specific is it? Count how many concepts
 sit underneath it. <em>Entity</em> has everything underneath, so it is the least specific thing
 there is. <em>Abyssinian cat</em> has almost nothing underneath, so it is very specific.</p>
 <p class="formula">specificity &nbsp;=&nbsp; 1 &nbsp;&minus;&nbsp; log(descendants + 1) &divide; log(total + 1)</p>
@@ -234,11 +234,11 @@ how much specificity you throw away climbing to it from each side, added togethe
 <tbody><tr><td>sun / star</td><td>0.1989</td><td>star</td></tr><tr><td>piano / violin</td><td>0.6042</td><td>musical instrument</td></tr><tr><td>dog / cat</td><td>0.6909</td><td>animal</td></tr><tr><td>sun / moon</td><td>0.5295</td><td>celestial body</td></tr><tr><td>dog / wolf</td><td>0.8331</td><td>animal</td></tr><tr><td>dog / car</td><td>1.0321</td><td>whole</td></tr><tr><td>piano / hammer</td><td>1.1453</td><td>instrumentality</td></tr><tr><td>democracy / tyranny</td><td>1.7217</td><td>abstraction</td></tr></tbody></table>
 <p class="warn">Two of these should stop you.</p>
 <p><strong>dog and wolf (0.8331) are farther apart than dog and cat (0.6909)</strong> &mdash; even
-though a wolf is obviously more dog-like than a cat is. And <strong>democracy and tyranny are the
-farthest apart of all (1.7217)</strong>, though they are opposites, and opposites are about the same
+though a wolf is obviously more dog-like than a cat is. And democracy and tyranny are the
+farthest apart of all (1.7217), though they are opposites, and opposites are about the same
 thing.</p>
-<p>Both are correct, because this distance measures <strong>shared ancestry, not
-similarity</strong>. Dog and cat both stop at <em>carnivore</em>; wolf is a more specific word, so
+<p>Both are correct, because this distance measures shared ancestry, not
+similarity. Dog and cat both stop at <em>carnivore</em>; wolf is a more specific word, so
 there is more specificity to throw away getting to the meeting point. Democracy and tyranny share
 nothing until <em>abstraction</em>, near the very top.</p>
 <p class="note">Knowing what a number measures is not optional. This one is exactly as useful as it
@@ -247,7 +247,7 @@ is &mdash; and using it as a similarity score would be wrong in a way nothing wo
 
 <section class="slide">
 <h2>Every word is a point</h2>
-<p>Give each word a <strong>position</strong>, and every pair distance follows from the two
+<p>Give each word a position, and every pair distance follows from the two
 positions. Walk
 from the word up to the root, and at each step write down how much specificity that step cost. Those
 steps <em>are</em> the coordinates.</p>
@@ -273,15 +273,15 @@ machine carries.</p>
     return {name: math.sqrt(d) for name, d in _path_edges(synset, ic) if d &gt; 0.0}</pre>
 <p>The claim in that comment is strong: the straight-line distance between two of these positions is
 <em>exactly</em> the tree distance from the previous slide &mdash; not an approximation of it.</p>
-<p>Checked on <strong>150</strong> randomly chosen pairs of deep words, drawn from the
-<strong>52,747</strong> concepts that sit at least 8 levels down:</p>
+<p>Checked on 150 randomly chosen pairs of deep words, drawn from the
+52,747 concepts that sit at least 8 levels down:</p>
 <div class="two">
 <div><span class="exA">largest disagreement</span><p class="big">2.220e-16</p></div>
 <div><span class="exB">what that is</span><p class="note" style="margin-top:14px">One step of
 floating-point rounding &mdash; the smallest difference this machine can represent at that
 magnitude. There is no error, only arithmetic.</p></div>
 </div>
-<p>It works because the steps <strong>telescope</strong>: walking up from one word and down to the
+<p>It works because the steps telescope: walking up from one word and down to the
 other, every shared step cancels, and what survives is precisely the two climbs to the meeting
 point.</p>
 <p class="warn">The identity is specific to the walk. The path taken here follows <em>one</em>
@@ -294,13 +294,13 @@ identity is about has to be defined before it can be checked.</p>
 <h2>Squeezing it into a fixed size</h2>
 <p>There is a problem with those exact positions: every word uses a different set of coordinates, so
 the space has as many dimensions as there are concepts. The instrument needs a
-<strong>fixed-width</strong> frame.</p>
+fixed-width frame.</p>
 <p>So each coordinate is assigned a slot by hashing its name, and slots are shared. Collisions are
 real and they cost accuracy &mdash; the question is how much.</p>
 <svg class="fig-bars" viewBox="0 0 520 172" width="520" height="172" role="img" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block"><text x="8.0" y="14.0" font-family="'Libre Franklin',system-ui,sans-serif" font-size="12.5" font-weight="600" fill="var(--ink,#1b1d22)" text-anchor="start">agreement with the exact distance, after squeezing into D numbers</text><rect x="34.4" y="28" width="319.5" height="19" fill="var(--teal,#20635f)" opacity="0.45"/><text x="26.4" y="42.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">256</text><text x="464.0" y="42.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.7390</text><rect x="34.4" y="56" width="366.4" height="19" fill="var(--teal,#20635f)" opacity="0.45"/><text x="26.4" y="70.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">512</text><text x="464.0" y="70.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.8476</text><rect x="34.4" y="84" width="401.3" height="19" fill="var(--teal,#20635f)" opacity="0.45"/><text x="26.4" y="98.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">1024</text><text x="464.0" y="98.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.9283</text><rect x="34.4" y="112" width="422.9" height="19" fill="var(--amber,#a5620c)" opacity="1.0"/><text x="26.4" y="126.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="end">2048</text><text x="464.0" y="126.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--amber,#a5620c)" text-anchor="start" opacity="0.9">0.9782</text><rect x="34.4" y="140" width="423.6" height="19" fill="var(--teal,#20635f)" opacity="0.45"/><text x="26.4" y="154.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">4096</text><text x="464.0" y="154.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.9798</text></svg>
 <table class="tab"><thead><tr><th>width</th><th>agreement</th></tr></thead><tbody><tr><td>256</td><td>0.7390</td></tr><tr><td>512</td><td>0.8476</td></tr><tr><td>1024</td><td>0.9283</td></tr><tr><td>2048</td><td>0.9782</td></tr><tr><td>4096</td><td>0.9798</td></tr></tbody></table>
-<p>Monotone, and then <strong>flat</strong>. Going 2048 &rarr; 4096 buys +0.0017 &mdash; nothing. The
-code picks <strong>2048</strong>, and <strong>256</strong> for a small device, and those two numbers
+<p>Monotone, and then flat. Going 2048 &rarr; 4096 buys +0.0017 &mdash; nothing. The
+code picks 2048, and 256 for a small device, and those two numbers
 are where the curve says to put them.</p>
 <p class="note">The two widths do not mix: asking for a distance between a 2048-wide position and
 a 256-wide one raises. A dimension mismatch that passes silently is a wrong answer that looks
@@ -309,7 +309,7 @@ fine.</p>
 
 <section class="slide">
 <h2>Which nouns was that measured on?</h2>
-<p>Everything above draws its 150 pairs from one place: nouns sitting <strong>eight levels or more</strong>
+<p>Everything above draws its 150 pairs from one place: nouns sitting eight levels or more
 below the root. That is a reasonable sample and it is not the population either claim is about
 &mdash; neither &ldquo;the coordinate reproduces the distance&rdquo; nor &ldquo;the projection
 keeps the order&rdquo; says anything about depth. So both were run again on two more populations,
@@ -317,40 +317,40 @@ same 150 pairs each, nothing else changed.</p>
 <table class="tab"><thead><tr><th>drawn from</th><th>pool</th><th>largest error</th><th>D = 256</th><th>D = 1,024</th><th>D = 4,096</th></tr></thead>
 <tbody><tr class='hi'><td>nouns at depth 8 or more</td><td>52,747</td><td>2.2e-16</td><td>0.7390</td><td>0.9283</td><td>0.9798</td></tr><tr><td>nouns at depth 4 or less</td><td>1,790</td><td>2.2e-16</td><td>0.9107</td><td>0.9699</td><td>0.9985</td></tr><tr><td>every noun in the dictionary</td><td>82,115</td><td>2.2e-16</td><td>0.6776</td><td>0.8428</td><td>0.9645</td></tr></tbody></table>
 <p class="note cool"><strong>The identity does not care.</strong> The largest disagreement between
-the coordinate's squared distance and the tree distance is <strong>2.2e-16</strong> on every
+the coordinate's squared distance and the tree distance is 2.2e-16 on every
 population &mdash; machine epsilon, on shallow nouns, deep nouns and all 82,115 of them alike. That is
 what a structural claim looks like when it is actually structural.</p>
 <p class="warn"><strong>The ordering does care, and the sample was the flattering one.</strong> At
-D&nbsp;=&nbsp;256 the deep-only sample gives <strong>0.7390</strong>; across every noun in the
-dictionary it is <strong>0.6776</strong>. Quoting the first as the quality of the projection would
+D&nbsp;=&nbsp;256 the deep-only sample gives 0.7390; across every noun in the
+dictionary it is 0.6776. Quoting the first as the quality of the projection would
 overstate what it does on an arbitrary pair of words &mdash; which is the case a real caller has.</p>
 <p>The shape is worth a moment. Shallow nouns are the <em>easiest</em> of the three, and the mixed
 population is harder than either half, because mixing depths widens the range of distances the
 projection has to keep in order.</p>
 <p class="note">None of which changes the conclusion that enough dimensions preserve the ordering
 &mdash; at D&nbsp;=&nbsp;4,096 every population is above 0.96. What it changes is that
-<strong>&ldquo;enough&rdquo; depends on the population</strong>, and a figure quoted without one is
+&ldquo;enough&rdquo; depends on the population, and a figure quoted without one is
 a figure about somebody else's words.</p>
 </section>
 
 <section class="slide">
 <h2>What counts as a letter decides the record</h2>
 <p>Everything above assumes you can get from a word as written to the concept it names. That step
-looks trivial and is not. The code that does it once defined &ldquo;a letter&rdquo; as
-<code>A&ndash;Z</code> or <code>a&ndash;z</code>, and treated every other letter as a
-<strong>separator</strong>.</p>
-<table class="tab"><thead><tr><th>written</th><th>now</th><th>under the old rule</th></tr></thead>
+looks trivial and is not. An ASCII-only letter rule &mdash; one that defines &ldquo;a letter&rdquo; as
+<code>A&ndash;Z</code> or <code>a&ndash;z</code> and treats every other letter as a
+separator &mdash; would split the words below.</p>
+<table class="tab"><thead><tr><th>written</th><th>folded</th><th>an ASCII-only rule</th></tr></thead>
 <tbody><tr><td>Zürich</td><td>Zurich</td><td class='hit'>Z &middot; rich</td></tr><tr><td>naïve</td><td>naive</td><td class='hit'>na &middot; ve</td></tr><tr><td>résumé</td><td>resume</td><td class='hit'>r &middot; sum</td></tr><tr><td>El Niño</td><td>El Nino</td><td class='hit'>El &middot; Ni &middot; o</td></tr><tr><td>café</td><td>cafe</td><td class='hit'>caf</td></tr><tr><td>Bjørn</td><td>Bjørn</td><td class='hit'>Bj &middot; rn</td></tr></tbody></table>
-<p class="warn">Those fragments are real words. The record kept by the code names where they landed:
-<strong>Z&uuml;rich</strong> became <code>rich</code> and was read as <em>rich people</em>.
-<strong>na&iuml;ve</strong> became <code>na</code> and was read as <em>sodium</em>. <strong>El
-Ni&ntilde;o</strong> became <code>ni</code> and was read as <em>nickel</em>. Across the
-<strong>40</strong> accented spellings tested here &mdash; place names, loanwords and personal
-names &mdash; the old rule broke <strong>40</strong>, and <strong>14</strong> of those landed on a
+<p class="warn">Those fragments are real words, and an ASCII-only rule lands on them:
+Z&uuml;rich becomes <code>rich</code> and reads as <em>rich people</em>.
+na&iuml;ve becomes <code>na</code> and reads as <em>sodium</em>. El
+Ni&ntilde;o becomes <code>ni</code> and reads as <em>nickel</em>. Across the
+40 accented spellings tested here &mdash; place names, loanwords and personal
+names &mdash; an ASCII-only rule breaks 40, and 14 of those land on a
 concept the dictionary really holds: the wrong one, with no error and no log line.</p>
-<p>The fix is not a bigger list of letters. A character the rule does not recognise now
-<strong>stays inside the word</strong>, so <code>Bj&oslash;rn</code> folds to something the
-dictionary does not hold, matches nothing, and is <strong>reported as unplaced</strong>.</p>
+<p>The rule is not a bigger list of letters. A character the rule does not recognise
+stays inside the word, so <code>Bj&oslash;rn</code> folds to something the
+dictionary does not hold, matches nothing, and is reported as unplaced.</p>
 <blockquote>&ldquo;A wrong concept is worse than no concept, and nothing downstream can tell the two
 apart. <strong>Absence is a measurement and a mis-grounding is not.</strong>&rdquo;</blockquote>
 </section>
@@ -364,7 +364,7 @@ decisions completely.</p>
 <li><strong>The geometry is derived, not learned.</strong> One dictionary's shape, one logarithm,
 and a walk to the root. No corpus was fitted and no weights exist to go stale.</li>
 <li><strong>The coordinates are exact</strong> &mdash; agreeing with the closed form to
-<strong>2.220e-16</strong> &mdash; and only after they are squeezed into a fixed width does any
+2.220e-16 &mdash; and only after they are squeezed into a fixed width does any
 approximation enter. The sweep says where to stop squeezing.</li>
 <li><strong>The hard part was not the mathematics.</strong> It was deciding what counts as a letter.
 The geometry was always exact while <code>Z&uuml;rich</code> was being read as <em>rich

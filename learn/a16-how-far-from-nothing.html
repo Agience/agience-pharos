@@ -190,7 +190,7 @@ table.tab td.dim{opacity:0.62}
 </style><section class="slide on" data-act="far">
 <h1>How Far Is That From Nothing?</h1>
 <p class="lede">Units A11 to A15 each teach a read. This one answers the question a reader has about
-a read they have never used: <strong>does this number differ from what nothing would give?</strong>
+a read they have never used: does this number differ from what nothing would give?
 The answer costs one line, and the first slide is a trap worth falling into.</p>
 <p>Here is <span class="mono">phi_T</span> on the EEG, and on a record built to contain nothing,
 printed the way a table prints them:</p>
@@ -200,7 +200,7 @@ printed the way a table prints them:</p>
 </tbody></table>
 <p><strong>The same number.</strong> Four decimal places, no difference, and the correct reading of
 that table is that this read tells you nothing about this record.</p>
-<p class="warn">It is <strong>16.67 standard deviations</strong> apart. The next slide is why, and
+<p class="warn">It is 16.67 standard deviations apart. The next slide is why, and
 the reason this deck opens with it is that its author wrote the read off from exactly that table
 before measuring the spread.</p>
 <p class="note cool">A difference is only large or small <em>compared with something</em>. Printed
@@ -209,7 +209,7 @@ decimal places are a property of the printing.</p>
 
 <section class="slide" data-act="far">
 <h2>The band the comparison needs</h2>
-<p>Run the read on <strong>12</strong> independent draws of noise, all at the EEG's own shape of
+<p>Run the read on 12 independent draws of noise, all at the EEG's own shape of
 800&times;4 so nothing can be told apart by size. That gives a band:</p>
 <table class="tab"><thead><tr><th></th><th><span class="mono">phi_T</span></th></tr></thead><tbody>
 <tr><td>lowest of the 12 draws</td><td>0.00373880772256</td></tr>
@@ -217,12 +217,12 @@ decimal places are a property of the printing.</p>
 <tr><td>the band's width</td><td>9.862e-06</td></tr>
 <tr class="hi"><td><strong>the EEG</strong></td><td class="hit"><strong>0.00369152463822</strong></td></tr>
 </tbody></table>
-<p>The EEG sits <strong>below every one of the 12 draws</strong>. The band is 9.862e-06 wide, and the
+<p>The EEG sits below every one of the 12 draws. The band is 9.862e-06 wide, and the
 EEG is outside it &mdash; which the four-place table on the previous slide had no way of showing,
 because the whole band is narrower than one place of what was printed.</p>
 <p class="formula">z = (the reading &minus; the noise mean) &divide; the noise spread
-&nbsp;=&nbsp; <strong>-16.67</strong></p>
-<p class="note cool">This is the same construction unit <strong>A4</strong> uses to ask whether an
+&nbsp;=&nbsp; -16.67</p>
+<p class="note cool">This is the same construction unit A4 uses to ask whether an
 ordered record carries any order: a value, a null, and the null's own spread as the ruler. Here it
 is turned on the reads themselves.</p>
 </section>
@@ -234,14 +234,14 @@ is turned on the reads themselves.</p>
 <tr class="hi"><td><span class="mono">resolved_power</span></td><td>0.37532</td><td>0.00000</td><td>0</td><td class="hit"><strong>infinite</strong></td></tr><tr><td><span class="mono">sigma_F</span></td><td>1.24519</td><td>1.04167</td><td>0.009736</td><td class="hit"><strong>+20.9</strong></td></tr><tr class="hi"><td><span class="mono">phi_T</span></td><td>0.00369</td><td>0.00375</td><td>0.000003</td><td class="hit"><strong>-16.7</strong></td></tr><tr><td><span class="mono">intensity</span></td><td>268.87119</td><td>216.87526</td><td>4.979428</td><td class="hit"><strong>+10.4</strong></td></tr><tr><td><span class="mono">dominant_decay_rate</span></td><td>0.09854</td><td>2.58219</td><td>0.238593</td><td class="hit"><strong>-10.4</strong></td></tr><tr><td><span class="mono">sigma_T</span></td><td>18.20404</td><td>16.77863</td><td>0.171991</td><td class="hit"><strong>+8.3</strong></td></tr>
 </tbody></table>
 <p><strong>All six separate.</strong> Every one of them puts the EEG outside the band its own noise
-draws occupy, and they do it by margins running from <strong>8.3</strong> to
-<strong>infinite</strong>.</p>
-<p><span class="mono">resolved_power</span> returns <strong>exactly zero</strong> on all 12 draws, so its band
+draws occupy, and they do it by margins running from 8.3 to
+infinite.</p>
+<p><span class="mono">resolved_power</span> returns exactly zero on all 12 draws, so its band
 has no width and any non-zero reading is infinitely far outside it. That is unit
-<strong>A15</strong>'s exact zero doing work: a null with no spread is the strongest ruler there
+A15's exact zero doing work: a null with no spread is the strongest ruler there
 is.</p>
 <p><span class="mono">dominant_decay_rate</span> runs the other way &mdash; the noise mean is
-<strong>2.58219</strong> against the EEG's <strong>0.09854</strong>. A record with no memory loses it
+2.58219 against the EEG's 0.09854. A record with no memory loses it
 immediately, so <em>fast</em> decay is the signature of nothing here, and a reader who assumed
 bigger meant more structure would have read the sign backwards.</p>
 <p class="note">Two of these six read the EEG <em>below</em> the noise. A separation has a
@@ -257,7 +257,7 @@ direction, and the direction belongs to the read.</p>
 prints 0.0037 on the EEG and 0.0037 on noise. The gap is 16.67 standard deviations, and the band is
 narrower than the last place printed.</li>
 <li><strong>The null supplies the ruler.</strong> A gap means nothing until it is divided by the
-spread of what it is compared against, which is unit <strong>A4</strong>'s construction turned on
+spread of what it is compared against, which is unit A4's construction turned on
 the reads themselves.</li>
 <li><strong>A band with no width is the strongest ruler.</strong>
 <span class="mono">resolved_power</span> returns exactly zero on every draw, so anything non-zero is outside
@@ -267,7 +267,7 @@ means <em>more structure</em> is a fact about the read.</li>
 </ul>
 <p class="note">Match the shape. Every noise record here is 800&times;4, the EEG's own shape,
 because a read that separates two differently shaped records may be separating the shapes &mdash;
-which is unit <strong>A11</strong>'s third test, and unit <strong>E3</strong> is where the same
+which is unit A11's third test, and unit E3 is where the same
 record read two ways gives two answers.</p>
 </section>
 

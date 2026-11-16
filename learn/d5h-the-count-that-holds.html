@@ -191,7 +191,7 @@ button.nb:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
 <section class="slide on" data-act="hold">
 <h1>The Count That Holds</h1>
 <p class="lede">Every unit before this one measures a record at <em>one</em> level of detail. This
-one takes a single structure, looks at it <strong>7 ways from coarse to fine</strong>, and asks
+one takes a single structure, looks at it 7 ways from coarse to fine, and asks
 which of its readings stay put.</p>
 <p><strong>Why that question matters.</strong> A lattice calculation is done at some spacing, and
 its answer is supposed to describe the world. So a reading worth having is one that gives the same
@@ -206,7 +206,7 @@ number when you look more finely.</p>
 slide is why</td></tr>
 </tbody></table>
 <p class="note cool">The count is <code>K_signal</code>: how many modes of a record stand above its
-own noise edge. Unit <strong>A7</strong> measured that edge and unit <strong>D5g</strong> used it as
+own noise edge. Unit A7 measured that edge and unit D5g used it as
 the bottom of a ratio; here the question is whether the count above it depends on how many rows you
 happened to take.</p>
 </section>
@@ -214,7 +214,7 @@ happened to take.</p>
 <section class="slide" data-act="hold">
 <h2>Start with nothing in the record</h2>
 <p>24 columns of pure noise, 5 independent draws at each of 7 sizes &mdash;
-<strong>35 records in all</strong>. The count of modes standing above the edge:</p>
+35 records in all. The count of modes standing above the edge:</p>
 <table class="tab hold"><thead><tr><th>rows</th><th>K at each of 5 seeds</th></tr></thead><tbody>
 <tr><td>50</td><td class="same">0, 0, 0, 0, 0</td></tr><tr><td>100</td><td class="same">0, 0, 0, 0, 0</td></tr><tr><td>200</td><td class="same">0, 0, 0, 0, 0</td></tr><tr><td>400</td><td class="same">0, 0, 0, 0, 0</td></tr><tr><td>800</td><td class="same">0, 0, 0, 0, 0</td></tr><tr><td>1600</td><td class="same">0, 0, 0, 0, 0</td></tr><tr><td>3200</td><td class="same">0, 0, 0, 0, 0</td></tr>
 </tbody></table>
@@ -224,20 +224,20 @@ grows and the modes move with it.</p>
 <p><strong>This is the measurement that makes the rest of the page mean something.</strong> A count
 that rose with the number of rows on an empty record would rise on every record, and no reading
 taken at one size could be compared with a reading taken at another.</p>
-<p class="note">Unit <strong>A7</strong> built this edge and showed what a record with nothing in it
+<p class="note">Unit A7 built this edge and showed what a record with nothing in it
 looks like. This is that result again, asked as a question about scale.</p>
 </section>
 
 <section class="slide" data-act="hold">
 <h2>Now put something in it</h2>
-<p>One structure: three smooth shapes, mixed into <strong>24</strong> columns. Sample the same
+<p>One structure: three smooth shapes, mixed into 24 columns. Sample the same
 structure at each size &mdash; the same shapes, read at 7 different levels of detail:</p>
 <table class="tab hold"><thead><tr><th>rows</th><th>50</th><th>100</th><th>200</th><th>400</th><th>800</th><th>1600</th><th>3200</th></tr></thead><tbody>
 <tr><td>K</td><td class="same">3</td><td class="same">3</td><td class="same">3</td><td class="same">3</td><td class="same">3</td><td class="same">3</td><td class="same">3</td></tr>
 </tbody></table>
 <p class="formula">3, at every size, across a 64-fold range</p>
 <p><strong>The structure carries three things and the count says three.</strong> Its rank &mdash;
-the number of genuinely independent shapes in it &mdash; is <strong>3, 3, 3, 3, 3, 3, 3</strong> at those same sizes,
+the number of genuinely independent shapes in it &mdash; is 3, 3, 3, 3, 3, 3, 3 at those same sizes,
 so the count is returning what is actually there.</p>
 <p><strong>This is the property the existence argument needs.</strong> The answer is a fact about
 the structure, and taking more rows gives the same answer. A reader can check it: the shapes are
@@ -256,12 +256,12 @@ on top of them:</p>
 <p><strong>The first two rows hold at 3 all the way across.</strong> A quarter of a unit of noise
 is enough to see through, so the count is the structure's own.</p>
 <p><strong>At one unit of noise the count climbs past the truth</strong> &mdash; 2, 3, 3, 3, 4, 5, 5 &mdash; ending
-at <strong>5</strong> when the structure carries <strong>3</strong>. At four units it starts at
-<strong>1</strong> and climbs to <strong>3</strong>, arriving at the right answer from below as
+at 5 when the structure carries 3. At four units it starts at
+1 and climbs to 3, arriving at the right answer from below as
 the rows accumulate.</p>
-<p><strong>Two different things are happening.</strong> Reading <strong>1</strong> on a
+<p><strong>Two different things are happening.</strong> Reading 1 on a
 three-shape structure is the count arriving late: there is too little data to separate three shapes
-from the noise, and more rows fix it. Reading <strong>5</strong> is the count going past, and the
+from the noise, and more rows fix it. Reading 5 is the count going past, and the
 next slide is about that one.</p>
 </section>
 
@@ -272,7 +272,7 @@ outside ruler: the instrument reads a record, works out how large a mode could g
 held nothing, and counts the modes above that. Both halves come from the one record.</p>
 <p>So when a record carries three strong modes <em>and</em> noise, the strong modes are part of what
 the edge is estimated from. The edge sits a little low, and a mode that is really noise clears it.
-That is the count reading <strong>5</strong> where the structure carries <strong>3</strong>.</p>
+That is the count reading 5 where the structure carries 3.</p>
 <table class="tab hold"><thead><tr><th>the record</th><th>what the edge is estimated from</th>
 <th>the count</th></tr></thead><tbody>
 <tr><td>pure noise</td><td>noise only</td><td class="same">0, every size and seed</td></tr>
@@ -284,27 +284,27 @@ That is the count reading <strong>5</strong> where the structure carries <strong
 <p><strong>The two clean rows are what make this readable.</strong> Each one is a population of a
 single kind, and on each the count is exact and holds at every size. The drift belongs to the mixed
 case, which is the case every real record is in.</p>
-<p class="note">Unit <strong>A13</strong> measures how much of a record's decay is the record's own
-scatter, and unit <strong>A14</strong> is about where a line between signal and noise gets drawn.
+<p class="note">Unit A13 measures how much of a record's decay is the record's own
+scatter, and unit A14 is about where a line between signal and noise gets drawn.
 Both are the reading to take before trusting a count on a noisy record.</p>
 </section>
 
 <section class="slide" data-act="hold">
 <h2>What a limit carries</h2>
-<p>The other half of this step is one line of arithmetic. <strong>If every number in a list is
-above zero and the list settles on a value, that value is zero or above.</strong> It cannot come out
+<p>The other half of this step is one line of arithmetic. If every number in a list is
+above zero and the list settles on a value, that value is zero or above. It cannot come out
 negative &mdash; there is nowhere for it to come from.</p>
 <table class="tab hold"><thead><tr><th>the list</th><th>1</th><th>2</th><th>4</th><th>8</th><th>16</th><th>32</th><th>64</th><th>settles on</th></tr></thead><tbody>
 <tr><td>1 &divide; n</td><td>1.000000</td><td>0.500000</td><td>0.250000</td><td>0.125000</td><td>0.062500</td><td>0.031250</td><td>0.015625</td><td class="moved"><strong>0.0</strong></td></tr><tr class="hi"><td>1 &divide; n + &frac12;</td><td>1.500000</td><td>1.000000</td><td>0.750000</td><td>0.625000</td><td>0.562500</td><td>0.531250</td><td>0.515625</td><td class="same"><strong>0.5</strong></td></tr>
 </tbody></table>
 <p><strong>Both lists are positive at every term.</strong> The smallest number in the first is
-<strong>0.015625</strong> and in the second <strong>0.515625</strong>. Both are above zero, and both lists
+0.015625 and in the second 0.515625. Both are above zero, and both lists
 keep going.</p>
 <p><strong>The first settles on 0.0 and the second on 0.5.</strong> That is the whole of it:
 "above zero" survives the limit as "zero or above", and the first list shows what that costs.
 Every one of its terms is genuinely positive, and the value it settles on is exactly zero.</p>
 <p><strong>A floor is what keeps the strictness.</strong> Every term of the second list is at least
-<strong>0.5</strong> &mdash; one fixed number that holds for all of them at once &mdash; so what it
+0.5 &mdash; one fixed number that holds for all of them at once &mdash; so what it
 settles on is at least 0.5 too. The floor travels through the limit; being positive one term at a
 time does not.</p>
 </section>
@@ -326,7 +326,7 @@ nonnegativity has arrived at a statement compatible with the thing it set out to
 is what closes that, and it has to hold at every spacing at once.</p>
 <p><strong>That is why the paper's gap is uniform.</strong> Not a gap at each spacing, which is the
 first list above and settles on zero, but one number that every spacing clears. Unit
-<strong>D5g</strong> is that number in its exponentiated form, and unit <strong>D5a</strong> counts
+D5g is that number in its exponentiated form, and unit D5a counts
 it out.</p>
 <p><strong>What a reader can do with this.</strong> Take any structure, sample it coarse and fine,
 and compare the counts. If they agree, the count is telling you about the structure. Where they

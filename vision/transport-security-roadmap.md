@@ -10,28 +10,25 @@ resolution, which exists in Mantle but feeds only the rate limiter, not any cred
 Nothing else here — no IP-origin binding on a credential, no DPoP, no mTLS — exists in the code.
 The gaps are collected in *What is still outstanding* at the end.
 
-The original design was written against an API-key entity that no longer exists. API keys have been
-retired: the bearer credential is now a **grant key** — a `Grant` row with
-`grantee_type="grant_key"`, minted at `POST /grants/keys`, carrying the `agk_` token prefix. A
-presented `agc_` API key is refused with a 401 that names the replacement. The design below is
-restated against the credential that exists.
+The bearer credential is a grant key (`Grant`, `grantee_type="grant_key"`, `POST /grants/keys`,
+prefix `agk_`); an `agc_` token is refused with a 401 that names the replacement.
 
 ## IP-Origin Binding (Grant Keys)
 
 No credential this platform issues is bound to the transport it arrives over. Neither
 `transport_policy` nor `allowed_networks` exists on the `Grant` entity or on
 `CreateGrantKeyRequest`, and no code path rejects a credential for the address it came from.
-`CreateGrantKeyRequest` does not forbid extra fields, so **a POST built from the request bodies in
+`CreateGrantKeyRequest` does not forbid extra fields, so a POST built from the request bodies in
 *Transport Policy* or *API Surface* below is accepted with the extra field dropped, and the key is
-not network-bound.** Nothing in the response signals this.
+not network-bound. Nothing in the response signals this.
 
 ### Transport Policy
 
 A `transport_policy` field on the grant key would control enforcement:
 
-| Policy | Behavior | Use Case |
+| Policy | Behaviour | Use Case |
 |--------|----------|----------|
-| `"any"` | No transport check (current behavior) | Public/cloud keys, backward compat |
+| `"any"` | No transport check (current behaviour) | Public/cloud keys, backward compat |
 | `"local"` | Only accepts loopback connections (`127.0.0.0/8`, `::1`) | Claude Code, local dev tools, desktop relay |
 | `"network"` | Only accepts connections from specified CIDR ranges | VPN-bound keys, office network, known infra |
 
@@ -49,8 +46,8 @@ A second field, `allowed_networks`, would hold CIDR strings for the `"network"` 
 ### Enforcement Point
 
 The check would sit in Mantle's `resolve_auth` (`services/dependencies.py`), which is the one place
-every credential is resolved and which already receives the `Request`. It would run **after** the
-grant key authenticates and **before** the `AuthContext` is returned. That would mean:
+every credential is resolved and which already receives the `Request`. It would run after the
+grant key authenticates and before the `AuthContext` is returned. That would mean:
 
 1. Invalid tokens still get 401 (auth failed)
 2. Valid tokens from wrong networks get 403 (auth succeeded, transport context denied)
@@ -185,7 +182,7 @@ routes in `routers/grants_router.py`, the credential resolution in `services/dep
 
 Token security and transport binding for the Agience platform has these layers:
 
-1. **Absolute requirements** (R1–R4 in `../features/transport-bound-auth.md`) — `aud` validation,
+1. Absolute requirements (R1–R4 in `../features/transport-bound-auth.md`) — `aud` validation,
    scoped token issuance, and first-party client routing. These apply to all token types, all
    callers, all environments.
 2. **IP-origin binding** — grant key transport policy (`any` / `local` / `network`). Server-side
@@ -199,7 +196,7 @@ Layers 2–4 are defence-in-depth: they reduce replay risk after a token is stol
 together form the complete security posture. Layers 2–4 are meaningless without layer 1 — `aud`
 validation is the prerequisite for all proof-of-possession mechanisms.
 
-**CORS is not a substitute for any of these.** CORS restricts which origins a browser will permit
+CORS is not a substitute for any of these. CORS restricts which origins a browser will permit
 cross-site requests from. It has no effect on non-browser clients: curl, server processes, and
 stolen tokens replayed via any HTTP client. JWT tokens are bearer credentials and must be
 validated on their own merits.
@@ -281,7 +278,7 @@ path without an exchange: there is no person to exchange it for. Every persona c
 store as-is, and Mantle decides each read and write against the key's grants alone, so a whole
 workflow on a key reaches exactly what the key was granted.
 
-> **R1 applies at step 3.** The delegation JWT must carry `aud=server_client_id`. The first-party
+> R1 applies at step 3. The delegation JWT must carry `aud=server_client_id`. The first-party
 > server must validate `aud` matches its own `client_id` (R2). This is not optional even for
 > first-party servers, and it is met: `ServerAuth.verify_origin_delegation` in `prism.trust`
 > verifies the signature against Origin's JWKS and then requires `aud` and `act.sub` to equal the
@@ -355,8 +352,8 @@ claim level and that transport-level binding sits outside that adapter.
 
 ### What it closes
 
-`aud` validation proves a token was **issued for** a specific audience. It does not prove the
-presenter **is** that audience. A delegation token addressed to `agience-server-iris` that is
+`aud` validation proves a token was issued for a specific audience. It does not prove the
+presenter is that audience. A delegation token addressed to `agience-server-iris` that is
 stolen transit-side passes `aud` validation at Iris and acts with full Iris privileges.
 
 DPoP closes this: the token is cryptographically bound to an ephemeral key pair owned by the
@@ -364,13 +361,13 @@ intended presenter. Presenting the token without the matching private key gets a
 
 ### Mechanism
 
-**At token issuance** (`POST /auth/token`):
+At token issuance (`POST /auth/token`):
 1. Client generates an ephemeral RSA or EC key pair (per-session or per-request)
 2. Client sends a `DPoP` header — a short-lived signed JWT (`typ: dpop+jwt`) containing the public JWK, HTTP method, request URI, `jti`, and `iat`
 3. Core verifies the `DPoP` proof is fresh and well-formed
 4. Core computes the JWK thumbprint (`SHA-256` of canonical JWK) and embeds it in the issued token as `cnf.jkt`
 
-**At each use** (any protected endpoint):
+At each use (any protected endpoint):
 1. Client sends `Authorization: DPoP <token>` plus a fresh `DPoP` proof header bound to the current HTTP method + URI
 2. Receiver verifies: (a) `aud` in token matches this endpoint, (b) `cnf.jkt` in token matches the public key that signed the `DPoP` header, (c) `DPoP` proof is fresh (`iat` within tolerance, `jti` not replayed), (d) `htu` + `htm` in proof match the current request
 
@@ -388,11 +385,11 @@ DPOP_MODE=optional     # accept both bearer and dpop; prefer dpop
 DPOP_MODE=required     # reject bearer tokens without DPoP proof (hardened)
 ```
 
-**Hardened deployment** would set `DPOP_MODE=required`. All OAuth clients must present DPoP proofs.
+Hardened deployment would set `DPOP_MODE=required`. All OAuth clients must present DPoP proofs.
 The platform frontend, VS Code extension, and any registered MCP clients must use DPoP-capable
 OAuth libraries.
 
-**Standard deployment** would use `DPOP_MODE=optional` or `DPOP_MODE=off`. Bearer tokens continue
+Standard deployment would use `DPOP_MODE=optional` or `DPOP_MODE=off`. Bearer tokens continue
 to work. DPoP is opt-in for clients that support it.
 
 ### Replay detection

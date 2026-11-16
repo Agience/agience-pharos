@@ -190,8 +190,8 @@ table.tab td.dim{opacity:0.62}
 </style><section class="slide on" data-act="working">
 <h1>How Many Are Working?</h1>
 <p class="lede">A record has a shape, and the shape gives one count: four sensors, eight companies,
-800 rows. This unit measures a second count &mdash; <strong>how many of them are carrying the
-record</strong> &mdash; and the two are different numbers.</p>
+800 rows. This unit measures a second count &mdash; how many of them are carrying the
+record &mdash; and the two are different numbers.</p>
 <p class="formula">square it &nbsp;&middot;&nbsp; add down the axis &nbsp;&middot;&nbsp; divide by
 the total &nbsp;&rarr;&nbsp; a share per column</p>
 <p>Those shares are what the second count is built from. Three operations, no settings, and nothing
@@ -200,23 +200,23 @@ to choose. Here they are on the EEG's four sensors:</p>
 <tr><td>0.2494</td><td>0.2502</td><td>0.2502</td><td>0.2502</td></tr>
 </tbody></table>
 <p>They are nearly equal, so all four sensors are carrying about a quarter of the record each. Hold
-on to that: <strong>evenly loaded</strong> is the case where the two counts agree, and the next
+on to that: evenly loaded is the case where the two counts agree, and the next
 slides make that exact.</p>
-<p class="note cool">Unit <strong>A1</strong> counted modes standing above a floor and unit
-<strong>A10</strong> asked how much record a read needs. This one asks about the record's
+<p class="note cool">Unit A1 counted modes standing above a floor and unit
+A10 asked how much record a read needs. This one asks about the record's
 <em>width</em>, and the answer is a number between 1 and the number of columns.</p>
 </section>
 
 <section class="slide" data-act="working">
 <h2>The count, and how to know the scale is right</h2>
-<p>Take the shares and ask how spread out they are. The measure is <strong>entropy</strong>, in
-bits, and unit <strong>A5</strong> used the same quantity on letters. The leaning symbol below is a
-<strong>sigma</strong>, and it means <em>add up what follows</em> &mdash; one term per column:</p>
+<p>Take the shares and ask how spread out they are. The measure is entropy, in
+bits, and unit A5 used the same quantity on letters. The leaning symbol below is a
+sigma, and it means <em>add up what follows</em> &mdash; one term per column:</p>
 <p class="formula">H = &minus;&sum; p log<sub>2</sub> p &nbsp;&nbsp;&middot;&nbsp;&nbsp;
 the effective count = 2<sup>H</sup></p>
 <p>On the EEG's four shares that gives <span class="mono">H = 1.999998</span> bits and an effective
-count of <strong>3.999996</strong>. Which raises the only question worth asking of a new scale:
-<strong>how do you know it means anything?</strong></p>
+count of 3.999996. Which raises the only question worth asking of a new scale:
+how do you know it means anything?</p>
 <p>Check it where you already know the answer. Silence one sensor and three equally loaded ones are
 left, so a scale that counts working columns should return exactly three:</p>
 <table class="tab"><thead><tr><th>the record</th><th>sensors left carrying</th>
@@ -225,7 +225,7 @@ left, so a scale that counts working columns should return exactly three:</p>
 </tbody></table>
 <p><strong>3.000000, 2.000000, 1.000000.</strong> The scale lands on whole numbers in every case a
 reader can check by hand, which is what earns it the cases they cannot &mdash; like
-<strong>3.999996</strong> on the record as recorded, where the four shares differ in the fourth decimal
+3.999996 on the record as recorded, where the four shares differ in the fourth decimal
 place and the count comes in just under four.</p>
 <p class="note cool">A scale read against known values is a scale you can use. This one is
 calibrated by construction: give it <em>k</em> equal columns and it returns <em>k</em>.</p>
@@ -239,12 +239,12 @@ the other three sensors are untouched. Then read the count again:</p>
 <th></th></tr></thead><tbody>
 <tr class="hi"><td>&times;1.0</td><td>1.999998</td><td class="hit"><strong>4.0000</strong></td><td>as recorded</td></tr><tr><td>&times;1.5</td><td>1.891878</td><td class="hit"><strong>3.7112</strong></td><td></td></tr><tr><td>&times;2.0</td><td>1.666136</td><td class="hit"><strong>3.1736</strong></td><td></td></tr><tr><td>&times;3.0</td><td>1.209508</td><td class="hit"><strong>2.3126</strong></td><td></td></tr><tr><td>&times;5.0</td><td>0.662543</td><td class="hit"><strong>1.5829</strong></td><td></td></tr><tr><td>&times;10.0</td><td>0.236784</td><td class="hit"><strong>1.1784</strong></td><td></td></tr>
 </tbody></table>
-<p>From <strong>4.0000</strong> to <strong>1.1784</strong>. At a gain of 10 the record behaves as though
-it had barely more than <strong>one</strong> sensor, because one sensor's share has grown until the
+<p>From 4.0000 to 1.1784. At a gain of 10 the record behaves as though
+it had barely more than one sensor, because one sensor's share has grown until the
 other three's have almost vanished.</p>
 <p><strong>Amplifying a channel adds nothing to a record.</strong> A share is a fraction of the
 whole, so raising one lowers the rest &mdash; and the count follows the shares. That is the same
-arithmetic unit <strong>B2</strong> uses when it changes volts to millivolts and the shares do not
+arithmetic unit B2 uses when it changes volts to millivolts and the shares do not
 move: a share cannot see a change that hits every column equally, and it sees nothing else.</p>
 <p class="warn">Which is a practical fact about instruments. A sensor with the gain wound up makes
 the other channels contribute less, and the effective count is where that shows.</p>
@@ -271,7 +271,7 @@ is a fact about this table, and nothing on this slide makes it a fact about reco
 </section>
 
 <section class="slide" data-act="working">
-<h2>Two counts, on one card</h2>
+<h2>Two counts, in one view</h2>
 <table class="tab"><thead><tr><th></th><th>the EEG</th><th>the market</th></tr></thead><tbody>
 <tr><td>columns the file has</td><td>4</td><td>8</td></tr>
 <tr class="hi"><td><strong>columns carrying the record</strong></td>

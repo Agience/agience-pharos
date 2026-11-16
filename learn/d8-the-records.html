@@ -202,7 +202,7 @@ claims are therefore worth.</p>
 <tr><td><code>eeg.dat</code></td><td>25,600 bytes</td><td>3,200 float64 values, no header</td></tr>
 <tr><td><code>Stocks.csv</code></td><td>67,924 bytes</td><td>524 rows, 10 columns, one comment line</td></tr>
 </tbody></table>
-<p class="warn">Both of them live <strong>inside the matplotlib package</strong> &mdash; demo data
+<p class="warn">Both of them live inside the matplotlib package &mdash; demo data
 shipped with a plotting library. Not chosen for their scientific properties. Chosen because they are
 already on the machine of anyone who can run the code.</p>
 </section>
@@ -210,7 +210,7 @@ already on the machine of anyone who can run the code.</p>
 <section class="slide">
 <h2>Why that was the right choice</h2>
 <p>It looks like a shortcut and it is defensible, for one reason that outweighs the rest:
-<strong>every figure in this course can be re-derived by anyone</strong>, on any machine, with no
+every figure in this course can be re-derived by anyone, on any machine, with no
 download, no credentials and no dataset that might move or disappear.</p>
 <p>That is not a small property. A curriculum whose numbers rest on a file only its author can
 reach is a curriculum nobody can check &mdash; and this whole programme is built on the claim that
@@ -223,28 +223,28 @@ established</td></tr>
 their subject matter</td></tr>
 </tbody></table>
 <p class="note cool">The distinction in that last row is the one this unit exists to make explicit.
-The course teaches <strong>reads</strong> &mdash; how to ask a record whether it carries
+The course teaches reads &mdash; how to ask a record whether it carries
 structure. Conclusions about brains or markets belong to whoever owns the subject matter, and the
 next two slides show where the line falls.</p>
 </section>
 
 <section class="slide">
 <h2>The first record does not say what shape it is</h2>
-<p><code>eeg.dat</code> has <strong>no header, no units, no sampling rate and no channel
-names</strong>. It is 3,200 numbers in a row. Every unit in this course reads it as 800 rows of
+<p><code>eeg.dat</code> has no header, no units, no sampling rate and no channel
+names. It is 3,200 numbers in a row. Every unit in this course reads it as 800 rows of
 4 &mdash; and 3,200 divides five ways the instrument will read without complaint:</p>
 <table class="tab"><thead><tr><th>read as</th><th>K signal</th><th>contrast</th><th>coherence</th>
 <th>attenuation</th></tr></thead><tbody><tr><td>(1,600, 2)</td><td>0</td><td>0.956870</td><td>3.456529</td><td class='hit'>0.000000</td></tr><tr class='hi'><td>(800, 4)</td><td>1</td><td>1.319376</td><td>45.937007</td><td class=''>0.277159</td></tr><tr><td>(400, 8)</td><td>3</td><td>2.160879</td><td>22.203340</td><td class=''>0.484397</td></tr><tr><td>(200, 16)</td><td>4</td><td>3.047455</td><td>11.339871</td><td class=''>0.497889</td></tr><tr><td>(160, 20)</td><td>4</td><td>3.056174</td><td>8.557256</td><td class=''>0.473947</td></tr></tbody></table>
-<p class="warn">At <strong>(1,600, 2)</strong> the instrument reports <strong>nothing there</strong>
-&mdash; no modes above the floor, attenuation exactly zero. That zero is the result. At <strong>(200, 16)</strong> it resolves <strong>4 modes</strong>. Same
-bytes. Same instrument. <strong>Nothing in the file says which is right.</strong></p>
+<p class="warn">At (1,600, 2) the instrument reports nothing there
+&mdash; no modes above the floor, attenuation exactly zero. That zero is the result. At (200, 16) it resolves 4 modes. Same
+bytes. Same instrument. Nothing in the file says which is right.</p>
 <p class="note">The highlighted row is the one every other unit uses. It is a reasonable choice
 &mdash; four channels is what an EEG file of this vintage usually holds &mdash; and it remains a
 <em>choice</em>, made by a reader, not a fact read out of the data.</p>
 <p class="note cool">Unit A8 goes one level further, folding that same reading into 100 trials of 8
 steps across 4 electrodes, and says on its own slide that this is <em>&ldquo;a fold nothing in the
-file says is true&rdquo;</em>. This slide is that sentence one level lower down: <strong>the
-two-dimensional shape is an assumption too.</strong></p>
+file says is true&rdquo;</em>. This slide is that sentence one level lower down: the
+two-dimensional shape is an assumption too.</p>
 </section>
 
 <section class="slide">
@@ -258,10 +258,10 @@ record carries in total.</p>
 <tr><td>columns</td><td>10</td><td>8</td></tr>
 <tr><td>span</td><td>1990-01-01 &rarr; 2022-06-28</td><td>2016-09-01 &rarr; 2022-06-28</td></tr>
 </tbody></table>
-<p>The course's <strong>71 &times; 8</strong> is what survives dropping every row where any one of
+<p>The course's 71 &times; 8 is what survives dropping every row where any one of
 the eight companies is missing. That is a defensible rule and it is also a <em>filter</em>: it
 selects the window in which all eight happen to be listed, which is the most recent
-<strong>2016</strong> of a file that starts in <strong>1990</strong>.</p>
+2016 of a file that starts in 1990.</p>
 <p class="warn">Two of the file's 10 columns are not companies at all &mdash; <code>^GSPC, ^IXIC</code> are
 market <em>indices</em>. They are not among the eight used, and a reader who took &ldquo;all the
 columns&rdquo; would be mixing two different kinds of thing on one screen without noticing.</p>
@@ -276,15 +276,15 @@ The course keeps every row where all 8 companies have a price &mdash; defensible
 <em>filter</em>. Leave each company out in turn and watch what the filter keeps:</p>
 <table class="tab"><thead><tr><th>the same rule, minus one company</th><th>rows that survive</th>
 </tr></thead><tbody><tr><td>without IBM</td><td>71</td></tr><tr><td>without AAPL</td><td>71</td></tr><tr><td>without MSFT</td><td>71</td></tr><tr><td>without XRX</td><td>71</td></tr><tr><td>without AMZN</td><td>71</td></tr><tr><td class='hit'>without DELL</td><td class='hit'>215</td></tr><tr><td>without GOOGL</td><td>71</td></tr><tr><td>without ADBE</td><td>71</td></tr></tbody></table>
-<p class="warn">Seven of the eight change nothing at all &mdash; the window stays at <strong>71</strong>
-rows whichever of them is dropped. <strong>Removing DELL alone takes it to 215</strong>, 3.0 times the
+<p class="warn">Seven of the eight change nothing at all &mdash; the window stays at 71
+rows whichever of them is dropped. Removing DELL alone takes it to 215, 3.0 times the
 record, out of a file with 524 rows in it. The course's window is a property of <em>one</em>
 company, and the number 71 carries no record of that.</p>
 <p>So the same file, read four defensible ways:</p>
 <table class="tab"><thead><tr><th>reading</th><th>rows</th><th>cols</th><th>K signal</th>
 <th>coherence</th><th>attenuation</th></tr></thead><tbody><tr class='hi'><td>the course &mdash; 8 tickers, drop any row with a gap</td><td>71</td><td>8</td><td>1</td><td>8.1579</td><td>1.142563</td></tr><tr><td>every column, indices included</td><td>71</td><td>10</td><td>1</td><td>8.0532</td><td>1.372023</td></tr><tr><td>carry the last price forward, then drop</td><td>95</td><td>8</td><td>1</td><td>9.5494</td><td>1.220446</td></tr><tr><td>4 of the 8 tickers</td><td>391</td><td>4</td><td>1</td><td>20.2370</td><td>0.685292</td></tr></tbody></table>
 <p><strong>The structural answer does not move.</strong> Every reading resolves
-<strong>1</strong> mode. Whatever else the choice of columns does, it does not change the count of
+1 mode. Whatever else the choice of columns does, it does not change the count of
 things the instrument finds in this record.</p>
 <p class="warn"><strong>The quantities do move, and by a lot.</strong> Attenuation runs from
 0.685292 to 1.372023 across those four rows &mdash; a factor of 2.0, on one file, with no row of it
@@ -298,14 +298,14 @@ neither is visible in the number that comes out the other end unless someone wri
 
 <section class="slide">
 <h2>What the course's numbers are worth</h2>
-<p>Every figure in every one of these units is <strong>reproducible</strong>: re-derived from the
+<p>Every figure in every one of these units is reproducible: re-derived from the
 running code each time a page is built, checked against the rendered page by a script that ships
 beside it, on data that anyone reading this already has.</p>
-<p class="formula">reproducible &nbsp;&ne;&nbsp; a claim about the <b>world</b></p>
+<p class="formula">reproducible &nbsp;&ne;&nbsp; a claim about the world</p>
 <p>The reads say what they say about <em>these arrays of numbers</em>. That the first record
 resolves 1 mode at (800,&nbsp;4) is a fact about a file. It is not a finding about brain activity,
 and this course has never asked it to be &mdash; which is why every unit teaches a
-<strong>read</strong> and none teaches a conclusion.</p>
+read and none teaches a conclusion.</p>
 <table class="tab"><thead><tr><th>claim</th><th>standing</th></tr></thead><tbody>
 <tr><td>the arithmetic on these slides</td><td>checked, and re-checked on every build</td></tr>
 <tr><td>that these reads behave this way on these records</td><td>measured</td></tr>
@@ -314,8 +314,8 @@ and this course has never asked it to be &mdash; which is why every unit teaches
 <tr><td>anything about electroencephalography, or markets</td><td><strong>not claimed</strong></td></tr>
 </tbody></table>
 <p class="note">Which is the fitting end of a course that spent every unit insisting on the
-difference between a measurement and a claim. <strong>The records were chosen so you could
-disagree.</strong> Reading as at 2026-08-30 12:53 Eastern Daylight Time.</p>
+difference between a measurement and a claim. The records were chosen so you could
+disagree. Reading as at 2026-08-30 12:53 Eastern Daylight Time.</p>
 </section>
 
 </div></main>

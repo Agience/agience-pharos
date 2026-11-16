@@ -194,11 +194,11 @@ still arrive as two. Closer than that and they arrive as one, and no amount of c
 separates them again. This unit measures it on a record.</p>
 <p class="formula">a<sub>&delta;</sub> = 1 &divide; 2<sup>H</sup>
 &nbsp;&nbsp;&middot;&nbsp;&nbsp; spots = 1 &divide; a<sub>&delta;</sub> = 2<sup>H</sup></p>
-<p><strong>You have already built this.</strong> Unit <strong>A12</strong> took the power share
+<p><strong>You have already built this.</strong> Unit A12 took the power share
 across the columns, measured its entropy in bits, and raised two to it to get the number of columns
 carrying the record. This is the same three steps on a different subject: the entropy is of the
-record's own <em>decay</em>, and 2<sup>H</sup> counts <strong>how many things along it can be told
-apart</strong>.</p>
+record's own <em>decay</em>, and 2<sup>H</sup> counts how many things along it can be told
+apart.</p>
 <table class="tab"><thead><tr><th>record</th><th>H bits</th><th>2<sup>H</sup></th>
 <th>a<sub>&delta;</sub></th></tr></thead><tbody>
 <tr class="hi"><td>the EEG</td><td>4.569185</td><td class="hit"><strong>23.738960</strong></td>
@@ -208,7 +208,7 @@ apart</strong>.</p>
 </tbody></table>
 <p class="note cool">The instrument publishes this as <code>diffraction_limit</code>, and the two
 numbers it carries are <code>a_delta</code> and the shape factor <code>xi</code>. Unit
-<strong>B3</strong> measured how fast influence falls off; this asks what that decay <em>costs</em> you in
+B3 measured how fast influence falls off; this asks what that decay <em>costs</em> you in
 resolution, which is the same measurement read as a limit.</p>
 </section>
 
@@ -216,45 +216,45 @@ resolution, which is the same measurement read as a limit.</p>
 <h2>What it separates</h2>
 <p>Eight records: four this course has found order in, three draws of pure noise, and the market's
 monthly changes, which every read in this course has put with the noise. The last column is unit
-<strong>A4</strong>'s verdict, and it is here so the two can be compared:</p>
+A4's verdict, and it is here so the two can be compared:</p>
 <table class="tab"><thead><tr><th>record</th><th>a<sub>&delta;</sub></th><th>spots</th>
 <th>coherence z</th><th>A4's verdict</th></tr></thead><tbody>
 <tr class="hi"><td>the terrain grid, 344&times;403</td><td>0.014976</td><td class="hit"><strong>66.77</strong></td><td>+43.390</td><td>order</td></tr><tr class="hi"><td>the market's prices</td><td>0.033609</td><td class="hit"><strong>29.75</strong></td><td>+9.304</td><td>order</td></tr><tr class="hi"><td>the EEG</td><td>0.042125</td><td class="hit"><strong>23.74</strong></td><td>+41.287</td><td>order</td></tr><tr class="hi"><td>the EEG read as 8 columns</td><td>0.092534</td><td class="hit"><strong>10.81</strong></td><td>+19.543</td><td>order</td></tr><tr><td>noise, seed 0, 800&times;4</td><td>0.353752</td><td class="hit"><strong>2.83</strong></td><td>+1.026</td><td>nothing there</td></tr><tr><td>noise, seed 1, 800&times;4</td><td>0.341441</td><td class="hit"><strong>2.93</strong></td><td>-0.047</td><td>nothing there</td></tr><tr><td>noise, seed 2, 70&times;8</td><td>0.701600</td><td class="hit"><strong>1.43</strong></td><td>+0.288</td><td>nothing there</td></tr><tr><td>the market's monthly changes</td><td>0.484929</td><td class="hit"><strong>2.06</strong></td><td>+0.127</td><td>nothing there</td></tr>
 </tbody></table>
 <p><strong>The split is not gradual.</strong> Every record with order in it resolves at least
-<strong>10.81</strong> spots. Every record with nothing in it resolves under <strong>2.93</strong>.
+10.81 spots. Every record with nothing in it resolves under 2.93.
 There is nothing between 2.93 and 10.81 on this table.</p>
 <p>And the two columns agree without being connected. The coherence read looks along the ordered
 axis and asks whether the row order matters; the spot count looks at the decay spectrum and asks how
-finely the record can be divided. <strong>They are different measurements and they sort the eight
-records the same way.</strong></p>
-<p class="note cool">The market's monthly changes resolve <strong>2.06</strong> spots, which puts
-them <strong>inside</strong> the noise band. That is the same answer units A3, A4 and A5 reach by
+finely the record can be divided. They are different measurements and they sort the eight
+records the same way.</p>
+<p class="note cool">The market's monthly changes resolve 2.06 spots, which puts
+them inside the noise band. That is the same answer units A3, A4 and A5 reach by
 three other routes, and this is a fourth.</p>
 </section>
 
 <section class="slide" data-act="apart">
 <h2>The floor, and the four records that establish it</h2>
 <p>The limit carries a second number, the shape factor <span class="mono">&xi;</span>, and it is
-<strong>bounded below by 1</strong>. A record with nothing to resolve sits on that floor:</p>
+bounded below by 1. A record with nothing to resolve sits on that floor:</p>
 <table class="tab"><thead><tr><th>record with nothing in it</th><th>&xi;</th><th>spots</th>
 </tr></thead><tbody>
 <tr class="hi"><td>noise, seed 0, 800&times;4</td><td class="hit"><strong>1</strong></td><td>2.83</td></tr><tr><td>noise, seed 1, 800&times;4</td><td class="hit"><strong>1.0089274970520561</strong></td><td>2.93</td></tr><tr class="hi"><td>noise, seed 2, 70&times;8</td><td class="hit"><strong>1</strong></td><td>1.43</td></tr><tr class="hi"><td>the market's monthly changes</td><td class="hit"><strong>1</strong></td><td>2.06</td></tr>
 </tbody></table>
 <p><strong>3 of the 4 sit at exactly 1</strong> &mdash; not near it, but 1 to every digit a double
-carries. The remaining one reads <strong>1.0089</strong>.</p>
+carries. The remaining one reads 1.0089.</p>
 <p>Which is what the fourth draw establishes. With only the market's changes and a
 single noise draw, every unstructured record on the table would have read exactly 1, and the accurate
-description of that is <em>a constant</em>. A fourth draw shows it is a <strong>floor</strong>, and
+description of that is <em>a constant</em>. A fourth draw shows it is a floor, and
 the difference matters: a constant that turns out to vary is a broken instrument, and a floor that
 is reached is an instrument saying there is nothing here.</p>
 <table class="tab"><thead><tr><th>record with order in it</th><th>&xi;</th><th>spots</th>
 </tr></thead><tbody>
 <tr><td>the terrain grid, 344&times;403</td><td>23.3998</td><td>66.77</td></tr><tr><td>the market's prices</td><td>10.6789</td><td>29.75</td></tr><tr><td>the EEG</td><td>4.4676</td><td>23.74</td></tr><tr><td>the EEG read as 8 columns</td><td>2.4873</td><td>10.81</td></tr>
 </tbody></table>
-<p class="note">Unit <strong>A7</strong> asked what nothing looks like, and found exact zeros. This
-is the same shape of answer on a scale whose bottom is one: <strong>an exact value,
-reached</strong>, on records built to contain nothing.</p>
+<p class="note">Unit A7 asked what nothing looks like, and found exact zeros. This
+is the same shape of answer on a scale whose bottom is one: an exact value,
+reached, on records built to contain nothing.</p>
 </section>
 
 <section class="slide" data-act="apart">
@@ -267,13 +267,13 @@ columns and as 8 &mdash; the same bytes, no value changed:</p>
 <td class="hit"><strong>23.74</strong></td></tr>
 <tr><td>400 &times; 8</td><td>3.433872</td><td>0.092534</td><td class="hit"><strong>10.81</strong></td></tr>
 </tbody></table>
-<p>Reading them eight at a time <strong>more than halves</strong> what can be told apart: 23.74 spots
+<p>Reading them eight at a time more than halves what can be told apart: 23.74 spots
 becomes 10.81. Both readings are correct arithmetic on the record they were given, and they answer
-different questions &mdash; unit <strong>D8</strong> reads the same file at six shapes and unit
-<strong>E3</strong> reads a terrain grid in two directions, both reaching this from their own side.</p>
+different questions &mdash; unit D8 reads the same file at six shapes and unit
+E3 reads a terrain grid in two directions, both reaching this from their own side.</p>
 <p><strong>So the resolution belongs to the reading, not to the file.</strong> A spot count quoted
 without the shape it was read at is a number with its question removed, which is the same rule unit
-<strong>A11</strong> arrives at for every read in this course.</p>
+A11 arrives at for every read in this course.</p>
 <p class="note cool">This is the practical use of the limit. Before asking whether two things in a
 record are distinguishable, count the spots the reading resolves. If the answer is 23.74, then
 23.74 is how many separable things the record can hold, and looking for more of them is looking for
@@ -281,7 +281,7 @@ something the reading cannot carry.</p>
 </section>
 
 <section class="slide" data-act="apart">
-<h2>The limit, on one card</h2>
+<h2>The limit, in one view</h2>
 <p class="formula">H of the decay &nbsp;&rarr;&nbsp; 2<sup>H</sup> spots
 &nbsp;&rarr;&nbsp; a<sub>&delta;</sub> = 1 &divide; 2<sup>H</sup></p>
 <table class="tab"><thead><tr><th></th><th>spots</th><th>&xi;</th></tr></thead><tbody>
@@ -305,7 +305,7 @@ columns and 10.81 at eight.</li>
 <p class="note">Three relations the instrument documents were checked before this deck was written
 and all three hold: <span class="mono">a<sub>&delta;</sub> = 1/2<sup>H</sup></span>,
 <span class="mono">shape_factor = a<sub>&delta;</sub>/&phi;<sub>F</sub></span> &mdash; where
-<span class="mono">&phi;</span> is the Greek letter <strong>phi</strong>, unit A12's fill fraction
+<span class="mono">&phi;</span> is the Greek letter phi, unit A12's fill fraction
 &mdash; and
 <span class="mono">rayleigh_shape_factor = &xi;&middot;a<sub>&delta;</sub></span>. The audit re-checks them on
 every build, because a formula in a docstring is a claim and the value beside it is the

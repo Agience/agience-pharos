@@ -1,33 +1,33 @@
 # Learn — the Entroptics course
 
-**The Entroptics course, as files.** 49 lessons that start at grade-ten mathematics and end at a working instrument: what a read measures, what it costs to move a signal, and how far the method carries outside the place it was built.
+The Entroptics course, as files. 49 lessons that start at grade-ten mathematics and end at a working instrument: what a read measures, what it costs to move a signal, and how far the method carries outside the place it was built.
 
-**This course is a work in progress and still needs refinement.** It is published because it is useful to read, not because it is finished: expect rough edges, uneven depth between sections, and lessons that will be revised.
+This course is a work in progress and still needs refinement. It is published because it is useful to read, not because it is finished: expect rough edges, uneven depth between sections, and lessons that will be revised.
 
 The table below is the complete set. [`index.html`](index.html) is the browsable door and lists the lessons published as artifacts, which is a subset — where the two disagree, this table is the whole course. Every page is a plain file in this directory — no server, no account, no network except the typefaces, which fall back to a system stack if they do not load.
 
 | | |
 |---|---|
-| lessons | **49** |
-| slides | **363** |
-| figures re-derived from live code | **3007** |
-| exercises | **34** |
-| reads in the reference | **49** |
+| lessons | 49 |
+| slides | 363 |
+| figures re-derived from live code | 3007 |
+| exercises | 34 |
+| reads in the reference | 49 |
 
 *These lessons teach the instrument. For what is running today versus designed, the canonical page
 is [`../vision/roadmap.md`](../vision/roadmap.md).*
 
 ## What makes these different from documentation
 
-**Every number on every slide is recomputed from the running code each time a page is built**, by the build that produces them, which fails if a single value has moved. The builders and the audits are held with the research code; `shared/verify_all.py` re-runs every audit.
+Every number on every slide is recomputed from the running code each time a page is built, by the build that produces them, which fails if a single value has moved. The builders and the audits are held with the research code; `shared/verify_all.py` re-runs every audit.
 
 Three disciplines are enforced mechanically rather than by care:
 
 - no mathematical symbol is drawn before it has been named in words
 - quantitative figures are generated from the audited values, never hand-placed
-- an audit compares against the **rendered page**, not the builder's variables — which is how a slide showing a literal `%s` placeholder was caught
+- an audit compares against the rendered page, not the builder's variables — which is how a slide showing a literal `%s` placeholder was caught
 
-**Where something could not be measured, the lesson says so** rather than borrowing credibility from the rest. Six mistakes made while building the course are kept on slides instead of corrected away; they are the most useful part.
+Where something could not be measured, the lesson says so rather than borrowing credibility from the rest. Six mistakes made while building the course are kept on slides instead of corrected away; they are the most useful part.
 
 ## The lessons
 
@@ -96,4 +96,4 @@ Three disciplines are enforced mechanically rather than by care:
 
 ## Provenance
 
-These pages are also published as artifacts on claude.ai. **This directory is the record** — the artifacts are a convenience.
+These pages are also published as artifacts on claude.ai. This directory is the record — the artifacts are a convenience.

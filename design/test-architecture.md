@@ -1,6 +1,6 @@
 # Test architecture — beyond "we ran it and it worked"
 
-***The testing standard.** The strategy and the pattern,
+*The testing standard. The strategy and the pattern,
 realized and proven on the communication plane: `agience-chorus/src/agience_chorus/iris/tests/test_comm_plane.py`
 implements the `World(seed)` harness + independent oracle + named-invariant properties + adversarial
 roster + multi-node partition→heal. It generalizes to every subsystem (§8).*
@@ -14,7 +14,7 @@ amounts to more than "we ran the test and it worked".*
 
 "It ran and it worked" checks ONE path with ONE input. That proves almost nothing about a distributed,
 multi-user, encrypted system, where the failures live in the *combinations* — the third user, the
-out-of-order delivery, the wrong key, the partition. A real test architecture asserts **INVARIANTS** —
+out-of-order delivery, the wrong key, the partition. A real test architecture asserts INVARIANTS —
 properties that must hold for ALL inputs — and proves them over a *generated space* of scenarios, plus a
 roster of *adversarial* cases that must fail safely. The unit of confidence is the invariant, not the
 example.
@@ -37,19 +37,19 @@ change (the `node-repair`-is-the-gate discipline). L4 is the slow, real-fleet co
 For the communication plane these are the contract. A test that does not assert one of these is not
 testing comms; it is watching it run.
 
-1. **ISOLATION.** A principal NOT in a group's lightcone never obtains a signal sent to that group —
+1. ISOLATION. A principal NOT in a group's lightcone never obtains a signal sent to that group —
    under any polling order, any number of re-polls. (Enforced by key derivation, not by a filter that
    could be bypassed.)
-2. **DELIVERY.** Every principal whose lightcone reaches a target receives every signal sent to it —
+2. DELIVERY. Every principal whose lightcone reaches a target receives every signal sent to it —
    eventually, even across a partition (store-and-forward), and regardless of the order leaves arrive.
-3. **IDEMPOTENCE.** Duplicate leaves / re-delivery / re-poll never yield a duplicate received message
+3. IDEMPOTENCE. Duplicate leaves / re-delivery / re-poll never yield a duplicate received message
    (content-addressed leaf id dedups).
-4. **ORDER.** Received messages are ordered deterministically by HLC, independent of arrival order.
-5. **PROPAGATION (absorb + propagate).** Addressing a collection reaches its members AND the members of
+4. ORDER. Received messages are ordered deterministically by HLC, independent of arrival order.
+5. PROPAGATION (absorb + propagate). Addressing a collection reaches its members AND the members of
    any collection it contains (containment propagates the lightcone down); an agent target is terminal.
-6. **CARRIER-AGNOSTIC.** Invariants 1–5 hold identically across carriers (in-memory, NAS, S3) — the
+6. CARRIER-AGNOSTIC. Invariants 1–5 hold identically across carriers (in-memory, NAS, S3) — the
    plane never depends on which substrate delivered the leaf.
-7. **CONSERVATION / no-leak.** A receiver obtains exactly the set `{signals it was in-lightcone for}` —
+7. CONSERVATION / no-leak. A receiver obtains exactly the set `{signals it was in-lightcone for}` —
    never a signal it wasn't sent, never a decryptable form of a sealed one it can't open.
 
 Each invariant maps to L1 property tests (hold over the generated space) AND L3 adversarial tests (the
@@ -57,7 +57,7 @@ negation fails safely).
 
 ## 3. The HARNESS — a `World` you build and run
 
-The multi-user test is not many hand-written cases; it is one **harness** parameterized over a *world*:
+The multi-user test is not many hand-written cases; it is one harness parameterized over a *world*:
 
 ```
 World(seed) builds:
@@ -77,7 +77,7 @@ sharing a bug. Plane-says == oracle-says, for all principals, all seeds.
 
 ## 4. Property-based, without a framework
 
-`hypothesis` is not installed, so properties are proven with a **seeded generator**: run the harness over
+`hypothesis` is not installed, so properties are proven with a seeded generator: run the harness over
 `range(N)` seeds (the comms suite uses `SEEDS = range(150)`), each producing a distinct random world +
 event script, asserting every
 invariant. A failure prints the seed → the exact world is reproducible (deterministic from the seed).
@@ -86,9 +86,9 @@ This is property-based testing's core (generate → assert invariant → shrink-
 
 ## 5. Multi-user AND multi-node
 
-- **Multi-user** = many principals in one world (the harness already is this). The oracle covers who-sees-
+- Multi-user = many principals in one world (the harness already is this). The oracle covers who-sees-
   what across all of them.
-- **Multi-node** = the SAME logical feed reached through DIFFERENT carriers that reconcile (anti-entropy).
+- Multi-node = the SAME logical feed reached through DIFFERENT carriers that reconcile (anti-entropy).
   Model it with two carriers + a `sync(a, b)` (Merkle-diff stand-in): send on node A's carrier, sync,
   assert a principal polling node B's carrier receives identically (DELIVERY + CARRIER-AGNOSTIC across
   nodes). Partition = withhold `sync`; heal = `sync` later; assert eventual delivery (no message lost,
@@ -96,15 +96,14 @@ This is property-based testing's core (generate → assert invariant → shrink-
 
 ## 6. Adversarial roster (L3) — each must fail SAFELY, with the failure named
 
-- **wrong key / non-member** → `receive` yields nothing (ISOLATION); never a decrypt.
-- **tampered leaf** (sealed body edited) → does not open / integrity check fails; never silently accepted.
-- **replay** (same leaf delivered twice, or an old leaf re-injected) → idempotent; HLC keeps order.
-- **spoofed sender** (`frm` forged) → detected at the signature boundary (when signing lands); until
+- wrong key / non-member → `receive` yields nothing (ISOLATION); never a decrypt.
+- tampered leaf (sealed body edited) → does not open / integrity check fails; never silently accepted.
+- replay (same leaf delivered twice, or an old leaf re-injected) → idempotent; HLC keeps order.
+- spoofed sender (`frm` forged) → detected at the signature boundary (when signing lands); until
   then, asserted as a known gap, not a silent pass.
-- **partition** → messages queue on the carrier and deliver on heal; none lost.
-- **out-of-order arrival** → order by HLC is unchanged (ORDER).
-- **malformed leaf** → skipped/quarantined, never halts the receiver (total, idempotent apply — the
-  `GENESIS-PLAN-OF-RECORD` rock).
+- partition → messages queue on the carrier and deliver on heal; none lost.
+- out-of-order arrival → order by HLC is unchanged (ORDER).
+- malformed leaf → skipped/quarantined, never halts the receiver (total, idempotent apply).
 
 ## 7. What a green run MEANS (the standard)
 
@@ -115,7 +114,7 @@ sufficient. This is the bar for comms, and the template for the mesh, the reach,
 
 ## 8. Applying it elsewhere (the template)
 
-- **The signal-native reach** (lumen→sage): invariants = grounding is cited-or-refused, the reach is
+- The signal-native reach (lumen→sage): invariants = grounding is cited-or-refused, the reach is
   idempotent, silence stays silence; oracle = the corpus's own answer set.
 - **Economics/settlement**: invariants = conservation (nothing minted without a residual), no double-
   spend; oracle = the ledger sum.

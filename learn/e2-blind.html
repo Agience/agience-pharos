@@ -197,12 +197,12 @@ p.formula b{color:var(--teal)}
 <h1>Where the Instrument<br>Is <em>Blind</em></h1>
 <p class="lead">Every unit so far has shown what these reads can see. This one is the other half,
 and a course that never wrote it would be a sales brochure.</p>
-<p>Here are two records. The second is a <strong>perfect deterministic function</strong> of the
+<p>Here are two records. The second is a perfect deterministic function of the
 first &mdash; no noise, nothing hidden, every value of the second computable exactly from the
 first. Ask the instrument whether they are coupled.</p>
-<p class="formula">B = |A| &nbsp;&rarr;&nbsp; coupling <b>0.000000</b>, nothing resolved</p>
-<p class="warn">That is what <strong>independent noise</strong> reads on the same instrument, on
-<strong>58 of 60</strong> draws. The relationship is total, and the read returns the same number it
+<p class="formula">B = |A| &nbsp;&rarr;&nbsp; coupling 0.000000, nothing resolved</p>
+<p class="warn">That is what independent noise reads on the same instrument, on
+58 of 60 draws. The relationship is total, and the read returns the same number it
 returns for two records with nothing between them at all.</p>
 </section>
 
@@ -215,7 +215,7 @@ no randomness whatever:</p>
 <tr class="sep"><td>independent noise, over 60 draws</td><td>never above 0.055855</td>
 <td class="hit">resolved 2/60</td></tr>
 </tbody></table>
-<p class="note">That last row is a <strong>band, not a draw</strong>. It was one draw until
+<p class="note">That last row is a band, not a draw. It was one draw until
 2026-08-28, reading an exact 0.000000 &mdash; and the very next draw from the same generator
 resolved at 0.06. Noise is resolved 2 times in 60 here, always small; a single sample of it is a
 coin toss reported as a constant.</p>
@@ -229,18 +229,18 @@ connected. Being wrong quietly in the other direction would be worse.</p>
 
 <section class="slide">
 <h2>What decides visibility</h2>
-<p>Measure the <strong>linear part</strong> of each relationship instead &mdash; the plain
+<p>Measure the linear part of each relationship instead &mdash; the plain
 correlation between matched columns, computed outside the library and owing it nothing &mdash; and
 put it beside what the instrument reported:</p>
 <table class="tab"><thead><tr><th>relationship</th><th>linear part</th><th>coupling</th><th></th>
 </tr></thead><tbody><tr><td>B = A</td><td>1.000000</td><td>1.000000</td><td class=''>resolved</td></tr><tr><td>B = sign(A)</td><td>0.799723</td><td>0.799267</td><td class=''>resolved</td></tr><tr><td>B = A&sup3;</td><td>0.755146</td><td>0.740276</td><td class=''>resolved</td></tr><tr><td>B = A&#8309;</td><td>0.495020</td><td>0.441528</td><td class=''>resolved</td></tr><tr><td>B = e&#7491;</td><td>0.818574</td><td>0.801507</td><td class=''>resolved</td></tr><tr><td>B = A&sup2;</td><td>0.143451</td><td>-0.064770</td><td class=''>resolved</td></tr><tr><td>B = A&#8308;</td><td>0.164584</td><td>-0.130856</td><td class=''>resolved</td></tr><tr><td>B = |A|</td><td>0.110100</td><td>0.000000</td><td class='hit'>nothing resolved</td></tr><tr><td>B = sin(3A)</td><td>0.047891</td><td>0.000000</td><td class='hit'>nothing resolved</td></tr><tr><td>B = cos(3A)</td><td>0.033994</td><td>0.000000</td><td class='hit'>nothing resolved</td></tr></tbody></table>
-<p class="formula">correlation between the two columns: <b>r = 0.9832</b></p>
-<p><strong>The reads see the linear part of a relationship</strong>, and read zero when that part falls
+<p class="formula">correlation between the two columns: r = 0.9832</p>
+<p>The reads see the linear part of a relationship, and read zero when that part falls
 under the floor &mdash; however completely the relationship determines the answer. The correlation
 column above tracks the coupling column across every row.</p>
 <p class="note">This is the instrument's stated scope. These reads are linear-algebraic by
 construction, which is why they carry no trained model, need no fitting, and return in milliseconds.
-<strong>The blindness is what that buys</strong>, and a reader is owed the price alongside the
+The blindness is what that buys, and a reader is owed the price alongside the
 goods.</p>
 <svg class="fig-bars" viewBox="0 0 560 292" width="560" height="292" role="img" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;display:block"><text x="8.0" y="14.0" font-family="'Libre Franklin',system-ui,sans-serif" font-size="12.5" font-weight="600" fill="var(--ink,#1b1d22)" text-anchor="start">the linear part of each relationship</text><rect x="60.8" y="28" width="437.2" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="52.8" y="41.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">A</text><text x="504.0" y="41.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">1.000</text><rect x="60.8" y="54" width="349.6" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="52.8" y="67.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">sign(A)</text><text x="504.0" y="67.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.800</text><rect x="60.8" y="80" width="330.2" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="52.8" y="93.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">A&amp;sup3;</text><text x="504.0" y="93.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.755</text><rect x="60.8" y="106" width="216.4" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="52.8" y="119.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">A&amp;#8309;</text><text x="504.0" y="119.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.495</text><rect x="60.8" y="132" width="357.9" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="52.8" y="145.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">e&amp;#7491;</text><text x="504.0" y="145.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.819</text><rect x="60.8" y="158" width="62.7" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="52.8" y="171.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">A&amp;sup2;</text><text x="504.0" y="171.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.143</text><rect x="60.8" y="184" width="72.0" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="52.8" y="197.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">A&amp;#8308;</text><text x="504.0" y="197.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.165</text><rect x="60.8" y="210" width="48.1" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="52.8" y="223.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">|A|</text><text x="504.0" y="223.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.110</text><rect x="60.8" y="236" width="20.9" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="52.8" y="249.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">sin(3A)</text><text x="504.0" y="249.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.048</text><rect x="60.8" y="262" width="14.9" height="17" fill="var(--teal,#20635f)" opacity="0.45"/><text x="52.8" y="275.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="end">cos(3A)</text><text x="504.0" y="275.0" font-family="'IBM Plex Mono',ui-monospace,monospace" font-size="11" font-weight="normal" fill="var(--ink,#1b1d22)" text-anchor="start" opacity="0.9">0.034</text></svg>
 </section>
@@ -252,25 +252,25 @@ they see is the thing that decides <em>what counts as a coordinate</em> &mdash; 
 built lenses back in unit B1. So here is the whole table again, with a lens on the A side and
 nothing else altered.</p>
 <p class="note">First, what a reading has to beat. Independent noise was run against a fresh record
-<strong>60 times under every lens</strong>, and the two rows below the rule are what it did: how
-often it was resolved at all, and the largest reading it ever produced. <strong>A cell counts here
-only if it clears that line.</strong></p>
+60 times under every lens, and the two rows below the rule are what it did: how
+often it was resolved at all, and the largest reading it ever produced. A cell counts here
+only if it clears that line.</p>
 <table class="tab"><thead><tr><th>relationship &nbsp; &nbsp; lens &rarr;</th><th>identity</th><th>|x|</th><th>x&sup2;</th><th>cos(3x)</th></tr></thead>
 <tbody><tr><td>B = A</td><td class='ok'>1.000000</td><td class='hit'>0.000000</td><td class='ok'>-0.064770</td><td class='hit'>0.000000</td></tr><tr><td>B = sign(A)</td><td class='ok'>0.799267</td><td class='hit'>0.000000</td><td class='hit'>0.000000</td><td class='hit'>0.000000</td></tr><tr><td>B = A&sup3;</td><td class='ok'>0.740276</td><td class='ok'>-0.127567</td><td class='ok'>-0.238559</td><td class='hit'>0.000000</td></tr><tr><td>B = A&#8309;</td><td class='ok'>0.441528</td><td class='ok'>-0.192267</td><td class='ok'>-0.350858</td><td class='hit'>0.000000</td></tr><tr><td>B = e&#7491;</td><td class='ok'>0.801507</td><td class='ok'>0.448817</td><td class='ok'>0.461978</td><td class='hit'>0.000000</td></tr><tr><td>B = A&sup2;</td><td class='ok'>-0.064770</td><td class='ok'>0.928058</td><td class='ok'>1.000000</td><td class='ok'>-0.132802</td></tr><tr><td>B = A&#8308;</td><td class='ok'>-0.130856</td><td class='ok'>0.635414</td><td class='ok'>0.849115</td><td class='hit'>0.000000</td></tr><tr><td>B = |A|</td><td class='hit'>0.000000</td><td class='ok'>1.000000</td><td class='ok'>0.928058</td><td class='ok'>-0.397723</td></tr><tr><td>B = sin(3A)</td><td class='hit'>0.000000</td><td class='hit'>0.000000</td><td class='hit'>0.000000</td><td class='hit'>0.000000</td></tr><tr><td>B = cos(3A)</td><td class='hit'>0.000000</td><td class='ok'>-0.397723</td><td class='ok'>-0.132802</td><td class='ok'>1.000000</td></tr>
 <tr class="sep"><td>noise, resolved in</td><td>2/60</td><td>5/60</td><td>6/60</td><td>3/60</td></tr>
 <tr><td>noise, largest reading</td><td>0.055855</td><td>0.070633</td><td>0.063901</td><td>0.062865</td></tr></tbody></table>
 <p><strong>It works.</strong> B = |A| reads 0.000000 under the plain identity &mdash; nothing &mdash; and
-<strong>1.000000</strong> through the |x| lens, which is more than ten times anything noise reached. The
+1.000000 through the |x| lens, which is more than ten times anything noise reached. The
 relationship was always total; the coordinates were wrong.</p>
-<p class="warn">And <strong>the lens sells as well as buys</strong>. B = A stands at 1.000000 under the
-identity and falls to <strong>0.000000</strong> through the |x| lens, inside the noise band. Choosing a
+<p class="warn">And the lens sells as well as buys. B = A stands at 1.000000 under the
+identity and falls to 0.000000 through the |x| lens, inside the noise band. Choosing a
 lens is choosing what to be blind to, and the choice is not free in one direction only.</p>
 <p>It is also not a universal solvent. B = sin(3A) is below the band under <em>every</em> lens here,
 including the one built for the shape next to it. A lens matched to the wrong nonlinearity buys
 nothing.</p>
-<p class="warn">Every cell in the table either clears its band or reads an <strong>exact
-zero</strong>. The instrument is not handing back small ambiguous numbers here &mdash; with one
-exception. <strong>B = A through the x&sup2; lens reads 0.064770 against a band ceiling of 0.063901</strong>: it
+<p class="warn">Every cell in the table either clears its band or reads an exact
+zero. The instrument is not handing back small ambiguous numbers here &mdash; with one
+exception. B = A through the x&sup2; lens reads 0.064770 against a band ceiling of 0.063901: it
 clears by 1%. That cell is the one place where the verdict and the evidence part company, and
 nothing but a measured band would show it.</p>
 <p class="note cool"><strong>So the blind spot moves; it does not go away.</strong> To choose the
@@ -291,12 +291,12 @@ cleanliness</td><td>A10</td></tr>
 <tr><td>tell you the shape of a file that does not describe itself</td><td>D8</td></tr>
 <tr><td>know that a substitution happened upstream of it</td><td>E1</td></tr>
 </tbody></table>
-<p class="warn">Every one of those is a <strong>silent</strong> limit. None of them raises an error;
+<p class="warn">Every one of those is a silent limit. None of them raises an error;
 each returns a perfectly well-formed answer to a question slightly different from the one you asked.
 That is what makes the list worth keeping, and what makes an exact zero valuable &mdash;
 it is the case where the instrument <em>can</em> tell.</p>
-<p class="note cool">How to know whether you are inside the blind spot: <strong>plant the answer and
-look for it.</strong> Build a record where you know what the relationship is, hand it to the read,
+<p class="note cool">How to know whether you are inside the blind spot: plant the answer and
+look for it. Build a record where you know what the relationship is, hand it to the read,
 and see whether it comes back. It is the same move unit A7 makes with the noise floor and unit A10
 with the shape &mdash; and it is the cheapest check in this course.</p>
 </section>
