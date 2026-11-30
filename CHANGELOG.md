@@ -5,6 +5,15 @@ All notable changes to `agience-pharos` are recorded here. The format follows
 
 ## [Unreleased]
 
+## [202611.29.1] - 2026-11-30
+
+### Changed
+- The design, feature, learn, vision and use-case documents state only what is true now, with no change history.
+- The documents say "artifact" for a stored item throughout.
+- `design/architecture.md` describes an install bundle as a signed collection of crystals and the artifacts they serve.
+- `design/architecture.md` §29's module counts: mantle imports prism from 40 import sites across 26 non-test modules.
+- `design/retrieval.md` and `research/paper-1-the-instrument.md` cite the Entroptics library and its research benchmarks by name, not by file path.
+
 ## [2026.11.0] - 2026-11-08
 
 ### Changed

@@ -391,7 +391,7 @@ both are stated so neither has to be inferred from the other.
 chorus  -> crystal 36   mantle 31   prism 48
 ember   -> crystal 14   mantle 24   prism 30   entroptics 1
 crystal -> prism   15
-mantle  -> prism   39
+mantle  -> prism   40
 origin  -> prism   14
 ```
 
@@ -536,9 +536,9 @@ A transducer is a fractal 0 → 0 system, or a component of one. It is self-bala
 | what | a crystal plus a prism — portable structure grounded on a specific environment | a shippable signed SET of crystals — the structure alone | content-addressed operator SOURCE, sha-verified |
 | purpose | a LIVE, lit ember: which organons activate HERE | DISTRIBUTION: hand someone the structure to ground | a fully-offline ember can `exec` operators locally |
 | lifetime | the running pairing | the artifact you install FROM | the shipped code |
-| identity | crystal.sha $\times$ prism.node_id | the hash over the SORTED member crystal shas | content hash |
+| identity | crystal.sha $\times$ prism.node_id | the hash over the SORTED member shas | content hash |
 
-An install bundle is a signed set of crystals, and nothing else. A bundle of one and a bundle of forty address the same way. Three rules:
+An install bundle is a signed collection of crystals and the artifacts they serve. A bundle of one and a bundle of forty address the same way. Three rules:
 
 1. The needed capabilities are DERIVED, not restated. Each member crystal already declares each organon's `requires`; the whole set is computed from the members. A second copy can drift from the first.
 2. The install "kind" collapses to one case. A crystal is always grounded. pip, npm, cmake and compose are environment provisioning — how a prism *acquires* a capability — and belong to the prism under host policy. Keeping them out of the crystal installer keeps the RCE surface out of the wrong layer.
@@ -1313,7 +1313,7 @@ divergences — where the design and the shipped behaviour disagree.
 | 1 | Node identity is not fail-closed (§46): a node started with no explicit id publishes under its hostname and forks the mesh. | An operator-maintained ignore list, `EMBER_MESH_IGNORE`, naming the phantom publisher ids to skip. |
 | 2 | Two sync routes where the design has one (§46). The second carries the per-peer cursor the first exists to remove. | `mesh/sync.py` reconciles by Merkle anti-entropy with no cursor; `mesh/federation.py` pages peers behind one, gated on an explicit peer list. |
 | 3 | `prism install` refuses a whole crystal on a capability gap, where the design grounds it and marks the affected organons dormant (§33, §34.1). | Per-organon discharge with three distinguishable refusals exists in the crystal base; the installer calls a whole-crystal, exact-match junction gate instead. |
-| 4 | Mantle's manifest does not declare its edge on prism (§29). | 36 import sites across 24 modules. The declaration that *is* enforced covers the embeddable store surface, which genuinely has no sibling import. |
+| 4 | Mantle's manifest does not declare its edge on prism (§29). | 40 import sites across 26 non-test modules. The declaration that *is* enforced covers the embeddable store surface, which genuinely has no sibling import. |
 | 5 | The reasoning substrate has two homes on opposite sides of the licence line (§28, §113 item 3). | `crystal.ontology` imported directly by chorus; `ember.ontology` reachable only as a seam registered with `prism.runner`. |
 | 6 | `requires_identity` does not reject an anonymous presenter on a write or an invoke (§51). | The field and its three per-verb overrides are stored and settable; only the read override is read, in collection listing for a grant-key presenter. |
 | 7 | Refresh tokens are stateless, unrotated and unrevocable for their full 30 days (§52, §56). | Short-lived access tokens, audience binding, and a derived access TTL of half a working day. |
