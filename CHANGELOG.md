@@ -5,6 +5,11 @@ All notable changes to `agience-pharos` are recorded here. The format follows
 
 ## [Unreleased]
 
+## [202612.02.1] - 2026-12-02
+
+### Changed
+- `design/architecture.md` §29's module counts: 41 non-test mantle modules import prism, in 65 import statements, 16 of them at module scope.
+
 ## [202611.29.1] - 2026-11-30
 
 ### Changed
@@ -28,7 +33,7 @@ All notable changes to `agience-pharos` are recorded here. The format follows
 
 ### Changed
 
-- `design/spine.md` §5 places the ethos on ikailo.com, where the nine values now appear.
+- `design/spine.md` §5 places the ethos on the company's site, where the nine values appear.
 - `design/architecture.md` §29's module counts: chorus, ember and mantle each import prism from one more module, for the node-key sealing (`mantle.db.node_seal`) and the keyed-token lexical index.
 
 ## [2026.10.16] - 2026-10-30
@@ -60,16 +65,16 @@ All notable changes to `agience-pharos` are recorded here. The format follows
 
 ### Changed
 - `vision/roadmap.md` §2 and `research/paper-2` §98: `mantle.agience.ai` serves the hosted store (870 records, 6.3 MB, no ontology); the 6.49M-record lattice is archived in object storage and not served. `start/overview.md`: Lumen runs workflows and timers and answers with cited evidence.
-- `vision/information-model.md` and `use-cases/`: every workflow run is a Run card in the workflow's Runs collection, and a step's inputs can name an earlier step's output (`$.previous`, `$.steps.<name>`).
+- `vision/information-model.md` and `use-cases/`: every workflow run is a Run in the workflow's Runs collection, and a step's inputs can name an earlier step's output (`$.previous`, `$.steps.<name>`).
 - `use-cases/`: use case 11 is checked by a harness (Lumen's `reconcile`, built from a recipe in the workflow builder); the README says how a person makes their own use case in the app; the reconciliation operator is built for stated facts.
 - `design/architecture.md` and `use-cases/`: the title is part of an artifact's content, sealed at rest; the other context fields remain plaintext.
-- `use-cases/13`: a connection's key leaves the store only sealed to Lumen's own key, for that card.
-- `use-cases/13`: an LLM connection card can be invoked (it calls the model it names on the caller's grant to its key); a composed answer from `synthesize` through it is what remains.
+- `use-cases/13`: a connection's key leaves the store only sealed to Lumen's own key, for that artifact.
+- `use-cases/13`: an LLM connection can be invoked (it calls the model it names on the caller's grant to its key); a composed answer from `synthesize` through it is what remains.
 - `use-cases/` and `vision/information-model.md`: the Inbox is built (an Inbox item moves new → triaged → resolved; approving runs its action as the approver; a timer raises a failed run into its owner's Inbox); use cases 01, 02, 04 and 05 list the Timer and the Inbox under what they use today.
-- `use-cases/`: the History view is built (a card's commits and its access log, in the card's window); use cases 07–11 list it under what they use today.
-- `use-cases/13`: a composed answer is to come through an LLM connection card (the type exists; it declares no operation yet), and reach ranking needs the ontology on the node and a public-set measurement first; predicting embeddings is not the route (`research/paper-2` §65).
+- `use-cases/`: the History view is built (an artifact's commits and its access log, in the artifact's window); use cases 07–11 list it under what they use today.
+- `use-cases/13`: a composed answer is to come through an LLM connection (the type exists; it declares no operation yet), and reach ranking needs the ontology on the node and a public-set measurement first; predicting embeddings is not the route (`research/paper-2` §65).
 - `use-cases/13`: what `synthesize` returns today (cited extracts from what the asker can read, or a refusal) and what is to build; `vision/transport-security-roadmap.md`: a persona calling another sends the caller's own credential.
-- `vision/information-model.md`: the workflow runner's step types are the three that exist (`mcp-tool`, `transform-ref`, `workflow`), and a Timer card runs a workflow on a grant key; `vision/transport-security-roadmap.md`: a grant key travels the persona path without an exchange.
+- `vision/information-model.md`: the workflow runner's step types are the three that exist (`mcp-tool`, `transform-ref`, `workflow`), and a Timer runs a workflow on a grant key; `vision/transport-security-roadmap.md`: a grant key travels the persona path without an exchange.
 - `vision/transport-security-roadmap.md`: a viewer's view and tool calls go through `POST /personas/{server}/...` on Crystal to the persona that served it, which exchanges the forwarded user token for a delegation.
 
 - `vision/roadmap.md` records G1 and G2 as met and G3 as armed, with the 2026-10-14 restore of the newest backups to scratch; Stage 2 states that the largest corpus is on a local node outside the platform's backups.
@@ -77,8 +82,8 @@ All notable changes to `agience-pharos` are recorded here. The format follows
 - `features/prism-protocol.md` places the builtin types inside Crystal's package and describes the root type, `*/*` (Artifact), that every type inherits from.
 - `features/prism-protocol.md` describes a type's `offer` (the paths that give its artifacts their title, description and tags) and how Crystal publishes type definitions to Mantle's indexer.
 - `use-cases/README.md`, use case 11 and `vision/information-model.md` §4.2: a workflow's steps are operators invoked through their grants, the platform's own granted to every account one by one; an artifact a step works on is a typed link from the workflow; a timer's key reaches each operator and link, narrowed at each use to what its owner holds.
-- `vision/information-model.md` §4.2: a platform operator's tool is reached only by those granted the operator, directly or through any operator card; running a person's own MCP server needs `invoke` on its card; removing a step removes its links.
-- Use cases 05 and 07 are checked by harnesses; 07 states that a single card can be shared on its own and that History names each reader by the name the clinic gave them.
+- `vision/information-model.md` §4.2: a platform operator's tool is reached only by those granted the operator, directly or through any operator artifact; running a person's own MCP server needs `invoke` on its artifact; removing a step removes its links.
+- Use cases 05 and 07 are checked by harnesses; 07 states that a single artifact can be shared on its own and that History names each reader by the name the clinic gave them.
 - Use case 14 is checked by a harness; its page names the Upload button and the operator it answers through, and what is not built (label reading, ranking by taste and price).
 - Use case 08 is checked by a harness; its page names the `contributor` role and the access log as the record of who added what, in place of a commit history the current paths do not write.
 - Use cases 10 and 11 name versions and the access log where they named commits, which are not part of the model; 10 no longer describes specifications as committed.

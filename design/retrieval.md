@@ -609,3 +609,97 @@ were tried and measured.
 So the four misses are the price of a gate that is otherwise perfect, and the price is worth
 paying. What would change the answer is a gate that is not lexical silence — and nothing measured
 so far is one.
+
+## 17. Recall on a standalone node, measured 2026-12-01 — the numbers for whitepaper section 11
+
+Measured on a standalone test node at agience-mantle `57e3714` (2026-12-01 05:04Z). One command reproduces it
+from an agience-mantle checkout with model2vec installed:
+
+    python -m mantle.scripts.bench_recall --out recall.json
+
+The node is the standalone one: a lattice file and local index directories in a temporary
+directory, no object storage. It holds 250 artifacts, the repository's own files, one per file,
+across 8 collections. Each is written through `create_artifact` with its model2vec vector
+(`minishlab/potion-base-8M`, 256 dimensions), over a 16-anchor set. Every recall goes through
+`recall_artifacts`, the route's own handler, signed in as the owner. Each row is 30 timed calls
+after 3 untimed ones: median and 95th percentile, in milliseconds.
+
+Collection-key release is `python -m mantle.scripts.bench_whitepaper` (B-3143). At `74a7b44` on
+the same node it is 0.28 ms median cold (p95 0.41) and 0.11 ms warm (p95 0.16), over 200
+collections.
+
+### The August rows, then and now
+
+| row | 2026-08-15 median (§11, §12) | 2026-12-01 median | p95 |
+|---|---|---|---|
+| no match, 1 term | 103 | 20.3 | 23.4 |
+| no match, 10 terms | 245 | 25.3 | 27.7 |
+| one word repeated 10 times | 251 | 135.5 | 146.8 |
+| vector only | 201 | 62.1 | 65.5 |
+| text only | 355 | 240.1 | 249.3 |
+| text + vector | 498 | 79.9 | 85.2 |
+| size 1 | 376 | 26.5 | 27.7 |
+| size 5 | 346 | 52.9 | 55.5 |
+| size 20 | 368 | 125.4 | 133.1 |
+| size 100 | 2362 | 421.8 | 449.8 |
+| 1 real term, 20 hits | 44.0, then 35.3 (§12) | 126.1 | 133.1 |
+| 10 real terms, 20 hits | 217.7, then 184.2 (§12) | 196.9 | 204.5 |
+| write (`create_artifact` with vector) | not measured | 16.6 | 33.0 |
+
+The stores differ. August was the hooks store on a running Mantle (202 owners, about 107
+artifacts, timed at the server); this is a fresh standalone node with 250 artifacts. Read the
+shape, not the ratio.
+
+The probe floor is gone. Ten nonsense terms cost 245 ms in August, because every term was blinded
+and probed once per owner (§12). Now they cost 25 ms, and one term costs 20 ms: query length has
+stopped mattering for a query that matches nothing.
+
+What remains is linear in results returned. Size 1, 5, 20 and 100 cost 27, 53, 125 and 422 ms,
+about 4 to 5 ms per hit. The repeated word and the real-term rows return 20 hits, so they sit at
+the size-20 cost plus their probes. Text + vector is no longer additive: the vector narrows the
+text arm's hits to 4, so it costs less than text alone.
+
+### Lexical cost against collection count
+
+| collections in scope | no match | common term, size 100 | hits |
+|---|---|---|---|
+| 1 | 20.3 | 123.4 | 13 |
+| 2 | 19.8 | 167.5 | 22 |
+| 4 | 20.5 | 288.9 | 45 |
+| 8 | 20.5 | 440.2 | 79 |
+
+The probes alone are flat at about 20 ms from 1 to 8 collections. The matching row grows with the
+hits it returns (about 5 ms each), not with the collections searched.
+
+This measurement found a defect, fixed at `0e7c28f`. A scoped recall narrowed the contexts it
+returned but not the artifacts, so a hit from outside the scope came back, and the candidate
+budget was spent before the scope applied. Scope now narrows the artifact set before ranking and
+before the budget, with a test for each.
+
+### Light cone against grant count
+
+| artifacts granted | cold median | cold p95 | warm median |
+|---|---|---|---|
+| 1 | 0.059 | 0.095 | 0.005 |
+| 10 | 0.173 | 0.285 | 0.005 |
+| 100 | 1.145 | 1.35 | 0.005 |
+| 250 | 2.853 | 3.2 | 0.005 |
+
+Cold resolution is linear in grants, about 11 µs each. The held cone costs the same at any size.
+
+### Quality on the held-out questions
+
+The eight body questions of agience-cloud's `.agience-build/hooks/eval_real.py`, each with one
+target file. A hit is a result whose title carries the target's file name.
+
+| arm | hit@1 | hit@3 | targets found, at rank |
+|---|---|---|---|
+| text | 0/8 | 0/8 | narrowing.py 11, anchors/repo.py 5 |
+| vector | 0/8 | 1/8 | anchors/repo.py 2 |
+| text + vector | 0/8 | 1/8 | posting.py 4, anchors/repo.py 2 |
+| union | 0/8 | 1/8 | narrowing.py 11, anchors/repo.py 2 |
+
+August's 4/7 and 7/7 (§7, §8) were seven different questions over the hooks store. These are
+eight questions over source files, and one target (CLAUDE.md) is not in the corpus. The arms keep
+their order: vector and union lead, text alone trails. On this corpus quality is low, and that is
+the measurement.

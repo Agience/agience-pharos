@@ -1,6 +1,6 @@
 # For the testing plan: what replicates across samples, and what does not
 
-`bench_resolution.py` asks whether a difference would survive a DIFFERENT set of questions, and
+The resolution bench asks whether a difference would survive a DIFFERENT set of questions, and
 answers it by exchanging outcomes within the SAME fixed set. That is the right question and the
 null is well constructed. This note is a bound on it, not a correction: a within-sample null
 cannot see between-sample variation, and on three benchmarks measured twice today the second is
@@ -67,7 +67,7 @@ stable. Claim the rate. Report the mean. The four rate pairs below still hold (7
    split for tuning -- a replication half, opened once, after the claim is written down. Today it
    cost one extra run per claim and it falsified one result, confirmed two, and narrowed a third.
 
-4. A within-sample null bounds the wrong thing. `bench_resolution`'s exchange null says whether
+4. A within-sample null bounds the wrong thing. The resolution bench's exchange null says whether
    a difference is bigger than the noise inside one question set. Measured here, between-set
    variation on the same corpus exceeded that: a 2.7-sigma result by the within-sample standard was
    a 1.4-sigma result of the opposite sign on the next 246 articles. Keep the tool and add the
@@ -80,7 +80,8 @@ stable. Claim the rate. Report the mean. The four rate pairs below still hold (7
 
 ## Provenance
 
-Measured in `entroptics-jlens`, in `exp42_model_places_prose.py`; the full records are in that
-repository's `FINDINGS.md` under 2026-08-22bp, 2026-08-23a and 2026-08-23b. The placement experiment
+The placement repeat is the jlens placement experiment (exp42), run on 300 and then 246 Wikipedia
+articles; the containment and composition repeats are the part-of and store-composition benches,
+each on disjoint halves of its item pool, with the same code and configuration. The placement experiment
 gives five different answers across five runs before the disjoint half settles it, which is the
 argument for point 3.

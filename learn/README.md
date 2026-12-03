@@ -19,7 +19,7 @@ is [`../vision/roadmap.md`](../vision/roadmap.md).*
 
 ## What makes these different from documentation
 
-Every number on every slide is recomputed from the running code each time a page is built, by the build that produces them, which fails if a single value has moved. The builders and the audits are held with the research code; `shared/verify_all.py` re-runs every audit.
+Every number on every slide is recomputed from the running code each time a page is built, by the build that produces them, which fails if a single value has moved. The builders and the audits are held with the research code, where a single command re-runs every audit.
 
 Three disciplines are enforced mechanically rather than by care:
 

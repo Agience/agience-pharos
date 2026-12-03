@@ -230,6 +230,18 @@ Everything content-related is sealed. Content and every field of it are sealed p
 - Bulk import requires a periodic WAL checkpoint or the WAL fills the disk.
 - Versioning is immutable: a change of content decides — the body (`content_ref`, or inline text) or any sealed field — `root_id` is indexed, reads are head-only, and each version names its parent.
 
+### 24.1 Stewardship of an object's state
+
+An artifact's state is real-time. Whoever changes it holds its state at that moment, records the change in the same act, and reports it at once. If two writers reach for the same version, the first to commit wins, and the second sees the first one's change before it can make its own. Change events are part of the fabric: every committed change has its event, in the order the changes happened.
+
+Held. A writer names the version it read. An update carries `If-Match` with the `ETag` a read or an earlier update returned (`if_match` on the MCP tool). The check and the write run in one transaction, so of two writers at one version exactly one commits. The other gets 412 with the current `ETag` and, as `detail.current`, the artifact as the first write left it (MCP returns it as structured content). Nothing it sent is written. It now holds the newer state and decides again from there. An update with no `If-Match` is not checked, so a client that edits must send it.
+
+Recorded. The change and its event commit together. Every artifact write goes through `LatticeConn.write`, and the event is redacted, addressed and appended to the event log by a before-commit step inside that write. The log row commits with the change or not at all: a rolled-back write leaves no row. Because the row is written while the write lock is held, the log's sequence order is the order the writes commit in. Each event names its `actor_id`, so the record says who changed the object as well as what changed.
+
+Reported. Distribution runs once the write has committed: the back-plane to peers, then the local fan-out to live subscribers. A subscriber holds a durable cursor into the log. On connect it is replayed what the cursor is owed, oldest first, under the same access check as the live feed, and then follows live. Because the log is in commit order, a subscriber reading it sees a change before any change that committed after it.
+
+Enforced and rewarded. Stewardship is enforced by refusal: a stale write is refused whole, and the single write path is the only way an artifact changes, so every change passes the step that logs its event. A failure inside that step never breaks the write that made it; it is logged as a warning and the change stands without its row. The reward is provenance: the change is on record under the principal who made it, first and in order. No path turns that record into mass (§23).
+
 ## 25. The type system is open
 
 Vertex types, edge types, and collections are unbounded. The seed sets that follow are a *starting basis*, not a fence.
@@ -356,7 +368,7 @@ them:
 | node | licence | depends on |
 |---|---|---|
 | **prism** | Apache-2.0 | *nothing* — the base install declares zero dependencies and the contract is pure stdlib, with `trust`, `host`, `server`, `cli`, `vector` and `wire` as extras. Sixteen wire modules; nine of them import on the bare base, and a subprocess test with numpy and cryptography blocked holds that |
-| **mantle** | Apache-2.0 | prism — 40 import sites across 26 non-test modules, 13 of them at module scope: `prism.canonical` for the mesh manifest, `prism.mass` and `prism.grounding` for the provenance vocabulary, `prism.envelope` for the resource envelope, `prism.trust.key_manager` for the keys, `prism.rounding` and `prism.instrument` for the spectral read under `mantle/search/beacon/`, `prism.runner` for the ranking seams. The manifest does not declare it — it lists only `cryptography`. What that declaration actually covers is the embeddable store surface, `mantle/db/*` plus `services/acting_principal.py`, which an AST scan, a runtime import and a functional round trip hold to stdlib plus `cryptography` with no sibling Agience import. The mesh, the search stack and the HTTP app sit outside that surface |
+| **mantle** | Apache-2.0 | prism — 41 non-test modules import it, in 65 import statements, 16 of them at module scope: `prism.canonical` for the mesh manifest, `prism.mass` and `prism.grounding` for the provenance vocabulary, `prism.envelope` for the resource envelope, `prism.trust.key_manager` for the keys, `prism.rounding` and `prism.instrument` for the spectral read under `mantle/search/beacon/`, `prism.runner` for the ranking seams. The manifest does not declare it — it lists only `cryptography`. What that declaration actually covers is the embeddable store surface, `mantle/db/*` plus `services/acting_principal.py`, which an AST scan, a runtime import and a functional round trip hold to stdlib plus `cryptography` with no sibling Agience import. The mesh, the search stack and the HTTP app sit outside that surface |
 | **crystal** | Apache-2.0 | prism, 20 sites, and that is the whole set. Storage arrives on an injected mantle handle or over HTTP, so crystal takes no import edge on mantle |
 | **bundle** | Apache-2.0 | *not a distribution* — a bundle is an artifact shape, not a package, and no manifest declares it |
 | **entroptics** | Apache-2.0 | *its own repository; the instrument these nouns are built on*, reached only through `ember.optics` |
@@ -391,7 +403,7 @@ both are stated so neither has to be inferred from the other.
 chorus  -> crystal 36   mantle 31   prism 48
 ember   -> crystal 14   mantle 24   prism 30   entroptics 1
 crystal -> prism   15
-mantle  -> prism   40
+mantle  -> prism   41
 origin  -> prism   14
 ```
 
@@ -1313,7 +1325,7 @@ divergences — where the design and the shipped behaviour disagree.
 | 1 | Node identity is not fail-closed (§46): a node started with no explicit id publishes under its hostname and forks the mesh. | An operator-maintained ignore list, `EMBER_MESH_IGNORE`, naming the phantom publisher ids to skip. |
 | 2 | Two sync routes where the design has one (§46). The second carries the per-peer cursor the first exists to remove. | `mesh/sync.py` reconciles by Merkle anti-entropy with no cursor; `mesh/federation.py` pages peers behind one, gated on an explicit peer list. |
 | 3 | `prism install` refuses a whole crystal on a capability gap, where the design grounds it and marks the affected organons dormant (§33, §34.1). | Per-organon discharge with three distinguishable refusals exists in the crystal base; the installer calls a whole-crystal, exact-match junction gate instead. |
-| 4 | Mantle's manifest does not declare its edge on prism (§29). | 40 import sites across 26 non-test modules. The declaration that *is* enforced covers the embeddable store surface, which genuinely has no sibling import. |
+| 4 | Mantle's manifest does not declare its edge on prism (§29). | 41 non-test modules import it. The declaration that *is* enforced covers the embeddable store surface, which genuinely has no sibling import. |
 | 5 | The reasoning substrate has two homes on opposite sides of the licence line (§28, §113 item 3). | `crystal.ontology` imported directly by chorus; `ember.ontology` reachable only as a seam registered with `prism.runner`. |
 | 6 | `requires_identity` does not reject an anonymous presenter on a write or an invoke (§51). | The field and its three per-verb overrides are stored and settable; only the read override is read, in collection listing for a grant-key presenter. |
 | 7 | Refresh tokens are stateless, unrotated and unrevocable for their full 30 days (§52, §56). | Short-lived access tokens, audience binding, and a derived access TTL of half a working day. |
